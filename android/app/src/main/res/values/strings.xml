@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">WortBlitz</string>
+    <string name="title_activity_main">WortBlitz</string>
+    <string name="package_name">com.wortblitz.aleman</string>
+    <string name="custom_url_scheme">com.wortblitz.aleman</string>
+    <string name="widget_desc">Tu racha de alemán y los minutos de hoy</string>
+</resources>

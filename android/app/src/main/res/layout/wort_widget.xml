@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:gravity="center_vertical"
+    android:background="@drawable/widget_bg">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="WortBlitz ⚡ Deutsch" android:textColor="#FFCE3A" android:textSize="12sp" android:textStyle="bold" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="bottom" android:layout_marginTop="2dp">
+        <TextView android:id="@+id/wStreak" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="🔥 0" android:textColor="#FFFFFF" android:textSize="28sp" android:textStyle="bold" />
+        <TextView android:id="@+id/wDays" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="6dp" android:layout_marginBottom="5dp"
+            android:text="días de racha" android:textColor="#C9C4EA" android:textSize="13sp" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/wMin" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="⏱️ 0 / 15 min hoy" android:textColor="#FFFFFF" android:textSize="13sp" />
+
+    <ProgressBar android:id="@+id/wBar" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="4dp"
+        android:max="15" android:progress="0" android:progressDrawable="@drawable/widget_progress" />
+
+    <TextView android:id="@+id/wMsg" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:text="¡No pierdas tu racha!" android:textColor="#C9C4EA" android:textSize="12sp" />
+
+    <TextView android:id="@+id/wBtn" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:background="@drawable/widget_btn" android:gravity="center"
+        android:paddingTop="6dp" android:paddingBottom="6dp"
+        android:text="▶ ¡A jugar!" android:textColor="#1A1530" android:textSize="14sp" android:textStyle="bold" />
+</LinearLayout>

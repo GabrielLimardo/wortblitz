@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, interactive-widget=resizes-content">
+<title>WortBlitz · Alemán</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14121f;--card:#1f1c30;--card2:#2a2642;--line:#15122a;--txt:#f3f1ff;--mut:#9d98bf;--acc:#ffce3a;--accd:#c99a10;--ok:#3ddc84;--bad:#ff5470;--blue:#5ab0ff;--der:#5ab0ff;--die:#ff6b8a;--das:#3ddc84;--pl:#c9a7ff}
+body.light{--bg:#f4f2fb;--card:#ffffff;--card2:#e9e6f5;--line:#cfc9e6;--txt:#1d1933;--mut:#6b6690;--der:#1f7fe0;--die:#e03a62;--das:#16a85a;--pl:#7c4dff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;min-height:100%}
+body{display:flex;justify-content:center}
+#app{width:100%;max-width:480px;padding:16px 14px 60px;min-height:100vh}
+h1,h2,h3,.big,.btn,.opt,.word,.mode,.hud{font-family:Fredoka,Inter,sans-serif}
+h1{font-size:32px;margin:4px 0 0}
+h1 span{color:var(--acc)}
+h2{font-size:24px;margin:6px 0 10px}
+h3{font-size:17px;margin:4px 0 8px}
+.sub{color:var(--mut);margin:2px 0 12px;font-size:13px;line-height:1.4}
+.row{display:flex;gap:8px}
+.between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stat{flex:1;background:var(--card);border-radius:16px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-family:Fredoka;font-size:22px}
+.stat small{color:var(--mut);font-size:11px}
+.bar{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#ff8a3a);border-radius:99px;transition:width .4s}
+.bar.b2 i{background:linear-gradient(90deg,#5ab0ff,#a97bff)}
+.bar.b3 i{background:linear-gradient(90deg,#3ddc84,#a3f05a)}
+.panel{background:var(--card);border-radius:18px;padding:12px 14px;margin:10px 0}
+.lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);gap:6px}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:15px;font-size:20px;font-weight:700;color:#1a1530;background:var(--acc);margin:10px 0;cursor:pointer;box-shadow:0 5px 0 var(--accd);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--accd)}
+.btn small{display:block;font-family:Inter;font-weight:400;font-size:12px;opacity:.8}
+.btn.blue{background:var(--blue);box-shadow:0 5px 0 #2f7cc4}
+.btn.red{background:var(--bad);box-shadow:0 5px 0 #b22a44;color:#fff}
+.btn.green{background:var(--ok);box-shadow:0 5px 0 #1f9a55}
+.btn.ghost{background:var(--card2);color:var(--txt);box-shadow:0 5px 0 var(--line);font-size:16px}
+.btn.sm{padding:10px;font-size:15px;margin:6px 0}
+.btn:disabled{opacity:.4}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode{background:var(--card);border:0;color:var(--txt);border-radius:16px;padding:12px 8px;text-align:center;cursor:pointer;box-shadow:0 4px 0 var(--line);font-size:16px;font-weight:600}
+.mode:active{transform:translateY(3px)}
+.mode em{display:block;font-style:normal;font-size:26px}
+.mode small{display:block;font-family:Inter;color:var(--mut);font-size:11px;font-weight:400;margin-top:2px}
+.mode.off{opacity:.4}
+.toggle{display:flex;background:var(--card2);border-radius:14px;padding:4px;margin:8px 0}
+.toggle button{flex:1;border:0;background:none;color:var(--mut);padding:9px 4px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer}
+.toggle button.on{background:var(--card);color:var(--txt)}
+.hidden{display:none!important}
+.banner{background:#3a2a10;color:#ffd98a;border-radius:14px;padding:10px 12px;font-size:13px;margin:8px 0;line-height:1.4}
+body.light .banner{background:#fff1cf;color:#6b4a00}
+.chestb{background:linear-gradient(90deg,#ffce3a,#ff8a3a);color:#1a1530;border:0;width:100%;border-radius:16px;padding:12px;font-family:Fredoka;font-size:18px;font-weight:700;cursor:pointer;margin:8px 0;animation:wob 2s infinite}
+@keyframes wob{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-2deg)}96%{transform:rotate(2deg)}}
+.boss{background:linear-gradient(90deg,#ff5470,#a97bff);box-shadow:0 5px 0 #6b2a7a;color:#fff;animation:pulse2 1.6s infinite}
+@keyframes pulse2{50%{transform:scale(1.02)}}
+.mis{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px}
+.mis .t{flex:1}
+.mis .p{color:var(--mut);font-size:12px;min-width:56px;text-align:right}
+.mis.done .t{text-decoration:line-through;color:var(--mut)}
+.tip{font-size:13px;line-height:1.45}
+/* play */
+.hud{display:flex;justify-content:space-between;align-items:center;font-size:18px;gap:8px}
+.combo{text-align:center;height:26px;font-family:Fredoka;font-size:19px;color:var(--acc);margin-top:4px}
+.qcard{background:var(--card);border-radius:24px;padding:28px 14px 18px;text-align:center;margin:8px 0 14px;position:relative;min-height:150px}
+.word{font-size:38px;font-weight:700;line-height:1.15;word-break:break-word}
+body.big .word{font-size:46px}
+.esw{font-size:30px}
+.hint{color:var(--mut);font-size:13px;margin-top:8px}
+.spk{position:absolute;top:10px;right:10px;background:var(--card2);border:0;color:var(--txt);border-radius:12px;width:40px;height:40px;font-size:18px;cursor:pointer}
+.tbar{height:6px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:16px}
+.tbar i{display:block;height:100%;background:var(--blue);width:100%}
+.opts{display:grid;gap:9px}
+.opt{border:0;border-radius:16px;padding:15px 10px;font-size:19px;font-weight:600;background:var(--card2);color:var(--txt);cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .08s,background .15s}
+body.big .opt{font-size:22px;padding:18px 10px}
+.opt:active{transform:translateY(3px)}
+.opt.ok{background:var(--ok)!important;color:#06230f!important}
+.opt.bad{background:var(--bad)!important;color:#2b0610!important;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.arts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.arts .opt{font-size:24px;color:#fff;padding:22px 4px}
+.a-der{color:var(--der)}.a-die{color:var(--die)}.a-das{color:var(--das)}.a-pl{color:var(--pl)}
+.bg-der{background:var(--der)!important}.bg-die{background:var(--die)!important}.bg-das{background:var(--das)!important}
+input.txt{width:100%;font-size:22px;padding:14px;border-radius:14px;border:2px solid var(--card2);background:var(--card);color:var(--txt);font-family:Fredoka;outline:none}
+input.txt:focus{border-color:var(--blue)}
+.uml{display:flex;gap:8px;margin:8px 0}
+.uml button{flex:1;border:0;border-radius:12px;padding:10px;font-size:20px;background:var(--card2);color:var(--txt);font-family:Fredoka;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:52px;padding:8px;border-radius:14px}
+.chips.line{background:var(--card);border:2px dashed var(--card2);margin-bottom:10px}
+.chip{border:0;border-radius:12px;padding:10px 13px;font-size:18px;font-family:Fredoka;background:var(--card2);color:var(--txt);cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.fb{border-radius:16px;padding:12px 14px;margin-top:12px;font-size:15px;line-height:1.45}
+.fb.ok{background:#123a24;color:#bff5d4}
+.fb.bad{background:#3d1520;color:#ffd0da}
+body.light .fb.ok{background:#d6f7e4;color:#0b4a26}
+body.light .fb.bad{background:#ffe0e7;color:#6a0f25}
+.fb b{font-family:Fredoka;font-size:18px}
+.pop{position:fixed;left:50%;top:36%;transform:translate(-50%,-50%);font-family:Fredoka;font-size:30px;font-weight:700;color:var(--acc);pointer-events:none;animation:float .9s forwards;text-shadow:0 3px 12px #000;z-index:7}
+@keyframes float{from{opacity:1;transform:translate(-50%,-50%) scale(.8)}to{opacity:0;transform:translate(-50%,-150%) scale(1.2)}}
+.over{text-align:center}
+.over .big{font-size:64px;color:var(--acc);margin:4px 0}
+.badge{display:inline-block;background:var(--card2);border-radius:99px;padding:6px 11px;margin:3px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--acc);color:#1a1530;font-family:Fredoka;font-weight:700;padding:12px 18px;border-radius:16px;font-size:16px;box-shadow:0 8px 30px #0008;z-index:20;animation:tin .3s;max-width:92vw;text-align:center}
+.toast.top{top:calc(52px + env(safe-area-inset-top));bottom:auto;font-size:14px;padding:8px 14px;opacity:.95;pointer-events:none}
+@keyframes tin{from{opacity:0;transform:translate(-50%,20px)}}
+.list{max-height:62vh;overflow:auto}
+.li{display:flex;justify-content:space-between;align-items:center;padding:9px 4px;border-bottom:1px solid var(--card2);font-size:15px;gap:8px;cursor:pointer}
+.li .d{font-weight:700}
+.li .r{text-align:right;color:var(--mut);font-size:14px}
+.lockd{opacity:.35}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+.filters button{border:0;border-radius:99px;padding:7px 11px;background:var(--card2);color:var(--txt);font-size:12px;cursor:pointer}
+.filters button.on{background:var(--acc);color:#1a1530}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:15;padding:18px}
+.modal .box{background:var(--card);border-radius:24px;padding:22px;max-width:420px;width:100%;text-align:center}
+.chest{font-size:90px;display:inline-block}
+.chest.shake{animation:cshake .12s infinite}
+@keyframes cshake{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.set{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid var(--card2);font-size:15px}
+.sw{width:50px;height:28px;border-radius:99px;background:var(--card2);border:0;position:relative;cursor:pointer}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on{background:var(--ok)}
+.sw.on::after{left:25px}
+textarea{width:100%;min-height:70px;border-radius:12px;background:var(--card2);color:var(--txt);border:0;padding:10px;font-size:12px}
+select,input.f{width:100%;font-size:16px;padding:11px;border-radius:12px;border:0;background:var(--card2);color:var(--txt);margin:4px 0}
+.msgs{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;padding:4px 0}
+.msg{border-radius:16px;padding:10px 12px;max-width:88%;font-size:16px;line-height:1.4}
+.msg.me{align-self:flex-end;background:var(--blue);color:#06203a}
+.msg.ai{align-self:flex-start;background:var(--card)}
+.msg .es{color:var(--mut);font-size:13px;margin-top:4px}
+.msg .fix{background:#3a2a10;color:#ffd98a;border-radius:10px;padding:7px 9px;margin-top:6px;font-size:13px}
+body.light .msg .fix{background:#fff1cf;color:#6b4a00}
+.mini{border:0;background:var(--card2);color:var(--txt);border-radius:10px;padding:5px 9px;font-size:12px;cursor:pointer;margin:4px 4px 0 0}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:18}
+.league{font-size:12px;background:var(--card2);border-radius:99px;padding:5px 10px;display:inline-block}
+.small{font-size:12px;color:var(--mut)}
+.btn.inv{background:linear-gradient(90deg,#7b4dff,#ff4fa3);color:#fff;box-shadow:0 5px 0 #4a2a9a;font-size:22px}
+#iCv{width:100%;border-radius:18px;display:block;background:#0b0a16;touch-action:manipulation}
+#iIn.err,#zIn.err{border-color:var(--bad)}
+#zIn.near{border-color:var(--acc)}
+.btn.zom{background:linear-gradient(90deg,#2f8f4e,#9acd32);color:#0c1f10;box-shadow:0 5px 0 #1d5a31;font-size:22px}
+#zomb{position:fixed;left:0;right:0;top:0;margin:0 auto;max-width:480px;height:100vh;display:flex;flex-direction:column;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--bg);z-index:5;box-sizing:border-box}
+.zbar{display:flex;align-items:center;gap:5px;font-family:Fredoka;font-size:14px;flex:none;white-space:nowrap}
+.zbar #zNight{flex:1;text-align:center}
+.zib{border:0;background:var(--card2);color:var(--txt);border-radius:10px;padding:6px 7px;font-size:13px;cursor:pointer}
+.zib:disabled{opacity:.4}
+#zCv{flex:1 1 0;min-height:0;height:0;width:100%;border-radius:16px;display:block;background:#0d1a14;touch-action:manipulation}
+.zrow{display:flex;gap:6px;align-items:center;flex:none}
+.zrow input.txt{flex:1;font-size:20px;padding:10px 12px;min-width:0}
+.uml.mini{margin:0;gap:4px;flex:none}
+.uml.mini button{flex:none;width:34px;padding:9px 0;font-size:17px}
+#zOpts{flex:none}
+.zopts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.zopts .opt{padding:11px 6px;font-size:16px}
+.zopts.three{grid-template-columns:1fr 1fr 1fr}
+.shop{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--card2);text-align:left}
+.shop .t{flex:1;font-size:14px}.shop .t small{display:block;color:var(--mut);font-size:12px}
+.shop button{border:0;border-radius:12px;padding:9px 12px;background:var(--acc);color:#1a1530;font-weight:700;cursor:pointer;min-width:74px}
+.shop button:disabled{background:var(--card2);color:var(--mut)}
+#iIn.near{border-color:var(--acc)}
+</style>
+</head>
+<body>
+<canvas id="cf"></canvas>
+<div id="app">
+
+<!-- ============ HOME ============ -->
+<section id="home">
+  <div class="between">
+    <h1>Wort<span>Blitz</span> ⚡</h1>
+    <span class="small" id="hSync"></span>
+  </div>
+  <div class="between" style="margin:4px 0 10px"><span class="league" id="hLeague"></span><span class="small" id="hLeagueNext"></span></div>
+  <div class="row">
+    <div class="stat"><b id="hStreak">0🔥</b><small id="hFreeze">días seguidos</small></div>
+    <div class="stat"><b id="hLvl">1</b><small>nivel</small></div>
+    <div class="stat"><b id="hMast">0</b><small>dominadas 🥇</small></div>
+  </div>
+  <div class="panel">
+    <div class="lbl"><span>⏱️ Meta diaria · tu racha 🔥 sube al cumplirla</span><span id="hGoalTxt"></span></div>
+    <div class="bar"><i id="hGoal"></i></div>
+    <div class="lbl" style="margin-top:8px"><span id="hLvlTxt"></span><span id="hXp"></span></div>
+    <div class="bar b2"><i id="hLvlBar"></i></div>
+    <div class="lbl" style="margin-top:8px"><span>🧠 Alemán cotidiano que entiendes (aprox.)</span><span id="hCov"></span></div>
+    <div class="bar b2"><i id="hCovBar" style="background:linear-gradient(90deg,#ff6b8a,#ffce3a,#3ddc84)"></i></div>
+    <div class="lbl" style="margin-top:8px"><span id="hBlockTxt"></span><span id="hBlockPct"></span></div>
+    <div class="bar b3"><i id="hBlock"></i></div>
+  </div>
+  <div id="hVoice" class="banner hidden"></div>
+  <button id="hChest" class="chestb hidden"></button>
+  <button id="hBoss" class="btn boss hidden"></button>
+  <button class="btn" id="bSession">🎯 Sesión del día<small id="hSessTxt"></small></button>
+  <button class="btn zom" id="bZom">🧟 Zombie Wörter<small>defiende tu casa · fácil, normal o difícil · elige categoría</small></button>
+  <div class="panel">
+    <div class="between"><h3>📋 Misiones de hoy</h3><span class="small">la 1ª del día = 🎁</span></div>
+    <div id="hMis"></div>
+  </div>
+  <div class="grid">
+    <button class="mode" data-m="racha"><em>🔥</em>Racha<small>supervivencia</small></button>
+    <button class="mode" data-m="crono"><em>⏱️</em>Contrarreloj<small>60 s</small></button>
+    <button class="mode" data-m="art"><em>🎨</em>der/die/das<small>artículo blitz</small></button>
+    <button class="mode" data-m="type"><em>⌨️</em>Escribir<small>de memoria</small></button>
+    <button class="mode" data-m="listen" id="mListen"><em>🎧</em>Escuchar<small>entrena el oído</small></button>
+    <button class="mode" data-m="speak"><em>🗣️</em>Hablar<small>en voz alta</small></button>
+    <button class="mode" data-m="order"><em>🧩</em>Ordenar frases<small>el verbo en 2º</small></button>
+    <button class="mode" data-m="conj"><em>🔁</em>Conjugar<small>ich bin, du bist…</small></button>
+    <button class="mode" id="mThemes"><em>🗂️</em>Temas<small>gaming, bar, trabajo…</small></button>
+    <button class="mode" id="mChat"><em>💬</em>Charla IA<small>habla con Lena</small></button>
+  </div>
+  <div class="panel" id="hFun" style="cursor:pointer"><div class="between"><h3>😂 Frase del día para presumir</h3><span class="small">toca 🔊</span></div><div class="tip" id="hFunTxt"></div></div>
+  <div class="panel"><h3>💡 Truco del día</h3><div class="tip" id="hTip"></div></div>
+  <div class="grid">
+    <button class="btn ghost sm" id="bWords">📖 Palabras</button>
+    <button class="btn ghost sm" id="bStats">📈 Progreso</button>
+  </div>
+  <button class="btn ghost sm" id="bSettings">⚙️ Ajustes y copia de seguridad</button>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section id="play" class="hidden">
+  <div class="hud"><span id="pLeft"></span><span id="pMid" class="small"></span><span id="pScore">0</span></div>
+  <div class="combo" id="pCombo"></div>
+  <div id="pBox"></div>
+  <div id="pFb"></div>
+  <button class="btn ghost sm" id="pQuit" style="margin-top:20px">Salir</button>
+</section>
+
+<!-- ============ ZOMBIE SETUP ============ -->
+<section id="zset" class="hidden">
+  <div class="between"><h2>🧟 Zombie Wörter</h2><button class="btn ghost sm" style="width:auto;padding:8px 14px" id="zsBack">← Volver</button></div>
+  <div class="row">
+    <div class="stat"><b id="zsBest">0</b><small>🌙 mejor noche</small></div>
+    <div class="stat"><b id="zsCoins">0</b><small>🪙 monedas</small></div>
+    <div class="stat"><b id="zsKills">0</b><small>🧟 eliminados</small></div>
+  </div>
+  <div class="panel">
+    <h3>Dificultad</h3>
+    <div class="toggle" id="zDiff">
+      <button data-d="easy">🙂 Fácil<br><small>elegir</small></button>
+      <button data-d="normal">⌨️ Normal<br><small>escribir</small></button>
+      <button data-d="hard">💀 Difícil<br><small>+ artículo</small></button>
+    </div>
+    <p class="sub" id="zDiffTxt"></p>
+    <h3>📱 Con el teclado abierto veo…</h3>
+    <div class="toggle" id="zKbh"><button data-v=".42">Poco</button><button data-v=".48">Medio</button><button data-v=".52">Normal</button><button data-v=".6">Mucho</button></div>
+    <p class="sub">Ajústalo si al escribir se te corta el campo de juego. En la app instalada se ajusta solo.</p>
+    <h3>Palabras</h3>
+    <div class="filters" id="zCats"></div>
+    <p class="sub" id="zAvail"></p>
+  </div>
+  <button class="btn green" id="zGo">🌙 ¡Empezar la noche!</button>
+  <div class="panel"><h3>🗼 Torres (se desbloquean aprendiendo)</h3><div id="zShop"></div></div>
+  <div class="panel"><h3>✨ Tienda de aspectos (🪙)</h3><p class="sub">Las monedas solo compran cosas visuales: el juego nunca se vuelve más fácil, así sigues aprendiendo.</p><div id="zSkins"></div></div>
+  <div class="panel tip">
+    <b>🏰 Cómo funciona</b><br>Es infinito: aguanta todas las noches que puedas. Si un zombi llega a la muralla, se queda <b>mordiéndola</b> y la va rompiendo poco a poco. Si abre un agujero, entra y golpea tu castillo. Si el castillo cae, se acaba la partida.<br><br>
+    <b>🌅 Al amanecer</b> gastas el 🔶 oro de la partida en torres (❄️ hielo, 🔥 fuego, 🔨 taller, 🔮 oráculo, ⚡ tesla, 💰 mina, 🎯 cañón), en reparar o reforzar la muralla y en curar el castillo.<br><br>
+    <b>Tipos de zombi</b><br>🧟 normal · 🏃 corredor · 🧌 tanque (frase entera) · 🎨 artículo: escribe solo der/die/das y pulsa ↵ (o «der Tisch») · 👻 eco (solo lo oyes) · 💛 dorado (muy raro: ¡cofre!)<br><br>
+    👆 <b>¿No sabes una palabra?</b> Toca el zombi y te la enseña (y la oyes), pero vale la mitad y no cuenta como escrita de memoria. Con un 🔮 Oráculo en ese tramo, mirar es gratis.<br>
+    🔥 <b>Frenesí</b>: 10 aciertos seguidos → puntos x2 y ritmo a tope mientras no falles.<br>
+    🎯 <b>A la cabeza</b>: si lo eliminas rápido, ganas más puntos y oro.<br>
+    😴 <b>Palabras en descanso</b>: si escribes bien una palabra 3 veces, desaparece hasta que le toque repaso. Elegir la opción correcta en Fácil no cuenta.
+  </div>
+</section>
+
+<!-- ============ ZOMBIE GAME ============ -->
+<section id="zomb" class="hidden">
+  <div class="zbar"><span id="zHp"></span><span id="zNight" class="small"></span><b id="zScore">0</b>
+    <button class="zib" id="zHint">💡</button><button class="zib" id="zBomb">💣</button><button class="zib" id="zPause">⏸</button><button class="zib" id="zQuit">✖</button></div>
+  <canvas id="zCv"></canvas>
+  <div id="zOpts" class="zopts hidden"></div>
+  <div id="zType" class="zrow"><input class="txt" id="zIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Escribe en alemán…"><div class="uml mini" id="zUml"></div></div>
+</section>
+
+<!-- ============ OVER ============ -->
+<section id="over" class="hidden over">
+  <h2 id="oTitle"></h2>
+  <div class="big" id="oScore">0</div>
+  <div id="oBadges"></div>
+  <div class="panel" style="text-align:left">
+    <h3>Para repasar</h3>
+    <div id="oMiss" class="list" style="max-height:32vh"></div>
+  </div>
+  <button class="btn green hidden" id="oFix">✍️ Repasa tus fallos escribiéndolos<small>+1 🪙 por cada una bien escrita</small></button>
+  <button class="btn" id="oAgain">¡Otra! ⚡</button>
+  <button class="btn ghost sm" id="oHome">Inicio</button>
+</section>
+
+<!-- ============ WORDS ============ -->
+<section id="words" class="hidden">
+  <div class="between"><h2>📖 Palabras</h2><button class="btn ghost sm" style="width:auto;padding:8px 14px" id="wBack">← Volver</button></div>
+  <p class="sub">🥉 vista · 🥈 casi · 🥇 dominada (acertada varios días y escrita) · 😴 en descanso (la escribiste bien 3 veces; vuelve cuando toque repaso). Toca una palabra para oírla.</p>
+  <input class="f" id="wSearch" placeholder="Buscar en alemán o español…">
+  <div class="filters" id="wFilters"></div>
+  <div id="wCount" class="small"></div>
+  <div class="list" id="wList"></div>
+  <div class="panel">
+    <h3>➕ Añadir mi palabra (de mis juegos, trabajo…)</h3>
+    <input class="f" id="cDe" placeholder="Alemán (sin artículo), ej: Schwert">
+    <input class="f" id="cEs" placeholder="Español, ej: espada">
+    <select id="cG"><option value="">No es sustantivo</option><option value="m">der (masculino)</option><option value="f">die (femenino)</option><option value="n">das (neutro)</option><option value="pl">die (plural)</option></select>
+    <button class="btn sm" id="cAdd">Añadir</button>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section id="stats" class="hidden">
+  <div class="between"><h2>📈 Progreso</h2><button class="btn ghost sm" style="width:auto;padding:8px 14px" id="sBack">← Volver</button></div>
+  <div class="panel"><h3>XP últimos 14 días</h3><div id="sChart"></div></div>
+  <div class="row">
+    <div class="stat"><b id="sSeen">0</b><small>vistas</small></div>
+    <div class="stat"><b id="sAcc">0%</b><small>acierto</small></div>
+    <div class="stat"><b id="sBest">0</b><small>racha máx.</small></div>
+  </div>
+  <div class="panel"><h3>🏅 Medallas</h3><div id="sMedals"></div></div>
+  <div class="panel"><h3>🏆 Récords</h3><div id="sRec"></div></div>
+  <div class="panel"><h3>🧠 Mi atención</h3><p class="sub">Registro de cada partida: cuánto duras, cuándo y por qué lo dejas, y cómo cambian tus aciertos con el tiempo.</p><div id="sAtt"></div>
+    <div class="row"><button class="btn ghost sm" id="sAttCopy">📋 Copiar mi registro</button><button class="btn ghost sm" id="sAttDel">🗑 Borrar registro</button></div></div>
+  <div class="panel"><h3>😬 Tus palabras más difíciles</h3><div id="sHard"></div></div>
+</section>
+
+<!-- ============ THEMES ============ -->
+<section id="themes" class="hidden">
+  <div class="between"><h2>🗂️ Temas</h2><button class="btn ghost sm" style="width:auto;padding:8px 14px" id="tBack">← Volver</button></div>
+  <p class="sub">Se desbloquean subiendo de nivel. Cada partida mezcla palabras nuevas y repasos del tema.</p>
+  <div id="tList"></div>
+</section>
+
+<!-- ============ CHAT ============ -->
+<section id="chat" class="hidden">
+  <div class="between"><h2>💬 Charla con Lena</h2><button class="btn ghost sm" style="width:auto;padding:8px 14px" id="chBack">← Volver</button></div>
+  <p class="sub" id="chSub">Lena te habla en alemán fácil y te corrige en español. Puedes escribir en alemán o, si no sabes decir algo, en español.</p>
+  <div class="filters" id="chScen"></div>
+  <div class="msgs" id="chMsgs"></div>
+  <div class="uml" id="chUml"></div>
+  <div class="row"><input class="txt" id="chIn" placeholder="Schreib hier…" style="font-size:17px;padding:12px"><button class="btn sm" id="chSend" style="width:auto;margin:0;padding:0 16px">➤</button></div>
+  <div class="row" style="margin-top:6px"><button class="btn ghost sm hidden" id="chMic">🎤 Dictar</button><button class="btn ghost sm" id="chNew">🔄 Nueva charla</button></div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section id="settings" class="hidden">
+  <div class="between"><h2>⚙️ Ajustes</h2><button class="btn ghost sm" style="width:auto;padding:8px 14px" id="stBack">← Volver</button></div>
+  <div class="panel">
+    <h3>⏱️ Meta diaria de alemán</h3>
+    <p class="sub">Tu racha 🔥 sube cada día que juegues al menos este tiempo. Solo cuenta el tiempo jugando de verdad, no con la app abierta sin tocarla.</p>
+    <div class="filters" id="stGoal"></div>
+    <h3 style="margin-top:12px">🔔 Recordatorios y widget</h3>
+    <div id="stRem"></div>
+  </div>
+  <div class="panel" id="stToggles"></div>
+  <div class="panel">
+    <h3>Dirección en Racha y Contrarreloj</h3>
+    <div class="toggle" id="dirT">
+      <button data-d="de">🇩🇪 → 🇪🇸</button><button data-d="es">🇪🇸 → 🇩🇪</button><button data-d="mix">🔀 Mezcla</button>
+    </div>
+  </div>
+  <div class="panel"><h3>🔊 Voz alemana</h3><div class="tip" id="stVoice"></div><button class="btn ghost sm" id="stTest">Probar: „Guten Morgen!“</button></div>
+  <div class="panel">
+    <h3>💾 Copia de seguridad</h3>
+    <p class="sub" id="stSyncTxt"></p>
+    <button class="btn ghost sm" id="stExport">Generar código de mi progreso</button>
+    <textarea id="stCode" placeholder="Pega aquí un código para recuperar tu progreso"></textarea>
+    <div class="row"><button class="btn ghost sm" id="stCopy">📋 Copiar</button><button class="btn ghost sm" id="stImport">📥 Cargar código</button></div>
+  </div>
+  <div class="panel"><h3>⚠️ Zona peligrosa</h3><button class="btn red sm" id="stReset">Borrar todo mi progreso</button></div>
+</section>
+</div>
+
+<div id="modal" class="modal hidden"><div class="box" id="mBox"></div></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   VOCABULARIO · ~400 palabras por frecuencia de uso
+   formato: alemán | español | tema | género (m=der f=die n=das pl=plural)
+   temas: f frases · b básicas · p personas · t tiempo · n números · a adjetivos
+          x verbos · o comida · c casa · v viaje · k cuerpo · w trabajo · g gaming
+   ===================================================================== */
+const RAW=`Hallo|hola|f
+Danke|gracias|f
+Bitte|por favor|f
+ja|sí|b
+nein|no (respuesta)|b
+ich|yo|b
+du|tú|b
+und|y|b
+sein|ser / estar|x
+haben|tener|x
+nicht|no (negación)|b
+ein|un / uno|b
+es|ello / lo|b
+er|él|b
+sie|ella / ellos|b
+wir|nosotros|b
+gut|bueno / bien|a
+Tschüss|adiós|f
+Entschuldigung|perdón|f
+das|eso / esto|b
+mit|con|b
+für|para|b
+in|en (dentro)|b
+zu|a / hacia|b
+von|de (desde)|b
+auf|encima de|b
+auch|también|b
+aber|pero|b
+oder|o|b
+was|qué|b
+wer|quién|b
+wo|dónde|b
+wie|cómo / como|b
+warum|por qué|b
+wann|cuándo|b
+können|poder|x
+machen|hacer|x
+gehen|ir (a pie)|x
+kommen|venir|x
+Mann|hombre|p|m
+Frau|mujer / señora|p|f
+Kind|niño|p|n
+Tag|día|t|m
+Zeit|tiempo (horas)|t|f
+Jahr|año|t|n
+Haus|casa|c|n
+Wasser|agua|o|n
+sagen|decir|x
+sehen|ver|x
+geben|dar|x
+wissen|saber|x
+müssen|tener que|x
+wollen|querer|x
+hier|aquí|b
+da|ahí|b
+jetzt|ahora|t
+heute|hoy|t
+morgen|mañana (día)|t
+gestern|ayer|t
+sehr|muy|b
+Guten Morgen|buenos días|f
+Guten Abend|buenas tardes|f
+Gute Nacht|buenas noches|f
+Wie geht's?|¿qué tal?|f
+Ich heiße|me llamo|f
+Ich verstehe nicht|no entiendo|f
+Noch einmal, bitte|otra vez, por favor|f
+Wie viel kostet das?|¿cuánto cuesta?|f
+Prost!|¡salud! (brindis)|f
+Kein Problem|no hay problema|f
+noch|todavía|b
+schon|ya|b
+nur|solo|b
+immer|siempre|t
+nie|nunca|t
+viel|mucho|a
+wenig|poco|a
+groß|grande|a
+klein|pequeño|a
+neu|nuevo|a
+alt|viejo|a
+mein|mi|b
+dein|tu|b
+kein|ningún|b
+alle|todos|b
+mehr|más|b
+ohne|sin|b
+aus|de (origen)|b
+nach|después / hacia|b
+bei|en casa de / junto a|b
+vor|antes / delante|b
+über|sobre / acerca de|b
+weil|porque|b
+dann|luego|b
+also|entonces|b
+vielleicht|quizás|b
+dass|que (conjunción)|b
+wenn|si / cuando|b
+so|así|b
+werden|llegar a ser|x
+sprechen|hablar|x
+essen|comer|x
+trinken|beber|x
+schlafen|dormir|x
+arbeiten|trabajar|x
+spielen|jugar|x
+lernen|aprender|x
+kaufen|comprar|x
+fahren|ir en vehículo|x
+wohnen|vivir (residir)|x
+brauchen|necesitar|x
+denken|pensar|x
+verstehen|entender|x
+helfen|ayudar|x
+finden|encontrar|x
+nehmen|tomar / coger|x
+mögen|gustar|x
+lieben|amar|x
+Freund|amigo|p|m
+Familie|familia|p|f
+Mutter|madre|p|f
+Vater|padre|p|m
+Tochter|hija|p|f
+Sohn|hijo|p|m
+Bruder|hermano|p|m
+Schwester|hermana|p|f
+Eltern|padres|p|pl
+Name|nombre|p|m
+Leben|vida|p|n
+Welt|mundo|v|f
+Stadt|ciudad|v|f
+Land|país|v|n
+Straße|calle|v|f
+Weg|camino|v|m
+Auto|coche|v|n
+Geld|dinero|w|n
+Arbeit|trabajo|w|f
+Essen|comida|o|n
+Kaffee|café|o|m
+Bier|cerveza|o|n
+null|cero|n
+eins|uno (número)|n
+zwei|dos|n
+drei|tres|n
+vier|cuatro|n
+fünf|cinco|n
+sechs|seis|n
+sieben|siete|n
+acht|ocho|n
+neun|nueve|n
+zehn|diez|n
+elf|once|n
+zwölf|doce|n
+zwanzig|veinte|n
+hundert|cien|n
+tausend|mil|n
+erste|primero|n
+halb|medio|n
+Uhr|reloj / en punto|t|f
+Minute|minuto|t|f
+Woche|semana|t|f
+Monat|mes|t|m
+Stunde|hora|t|f
+Nacht|noche|t|f
+Abend|tarde-noche|t|m
+Montag|lunes|t|m
+Dienstag|martes|t|m
+Mittwoch|miércoles|t|m
+Donnerstag|jueves|t|m
+Freitag|viernes|t|m
+Samstag|sábado|t|m
+Sonntag|domingo|t|m
+Wochenende|fin de semana|t|n
+früh|temprano|t
+spät|tarde (hora)|t
+bald|pronto|t
+oft|a menudo|t
+wieder|otra vez|b
+manchmal|a veces|t
+zusammen|juntos|b
+schön|bonito|a
+lang|largo|a
+kurz|corto|a
+schnell|rápido|a
+langsam|lento|a
+richtig|correcto|a
+falsch|incorrecto|a
+wichtig|importante|a
+einfach|fácil / sencillo|a
+schwer|difícil / pesado|a
+teuer|caro|a
+billig|barato|a
+kalt|frío|a
+warm|cálido|a
+heiß|caliente|a
+müde|cansado|a
+krank|enfermo|k
+froh|contento|a
+traurig|triste|a
+frei|libre|a
+lesen|leer (un libro)|x
+schreiben|escribir|x
+hören|oír / escuchar|x
+fragen|preguntar|x
+antworten|responder|x
+warten|esperar|x
+zahlen|pagar|x
+öffnen|abrir|x
+schließen|cerrar|x
+beginnen|empezar|x
+bleiben|quedarse|x
+stehen|estar de pie|x
+sitzen|estar sentado|x
+liegen|estar tumbado|x
+laufen|correr / andar|x
+bringen|traer|x
+suchen|buscar|x
+zeigen|mostrar|x
+glauben|creer|x
+kennen|conocer|x
+Tür|puerta|c|f
+Fenster|ventana|c|n
+Zimmer|habitación|c|n
+Küche|cocina|c|f
+Bad|baño|c|n
+Bett|cama|c|n
+Tisch|mesa|c|m
+Stuhl|silla|c|m
+Wohnung|piso / apartamento|c|f
+Schlüssel|llave|c|m
+Handy|móvil|w|n
+Computer|ordenador|w|m
+Buch|libro|c|n
+Schule|escuela|p|f
+Wort|palabra|b|n
+Sprache|idioma|b|f
+Frage|pregunta|b|f
+Antwort|respuesta|b|f
+Problem|problema|b|n
+Idee|idea|b|f
+Brot|pan|o|n
+Käse|queso|o|m
+Fleisch|carne|o|n
+Fisch|pescado|o|m
+Ei|huevo|o|n
+Milch|leche|o|f
+Obst|fruta|o|n
+Apfel|manzana|o|m
+Gemüse|verdura|o|n
+Kartoffel|patata|o|f
+Zucker|azúcar|o|m
+Salz|sal|o|n
+Wein|vino|o|m
+Tee|té|o|m
+Saft|zumo|o|m
+Frühstück|desayuno|o|n
+Mittagessen|comida (mediodía)|o|n
+Abendessen|cena|o|n
+Restaurant|restaurante|o|n
+Rechnung|cuenta (factura)|o|f
+Hund|perro|c|m
+Katze|gato|c|f
+Spiel|juego / partido|g|n
+Musik|música|b|f
+Wetter|tiempo (clima)|t|n
+Sonne|sol|t|f
+Regen|lluvia|t|m
+Schnee|nieve|t|m
+Hand|mano|k|f
+Kopf|cabeza|k|m
+Auge|ojo|k|n
+Arm|brazo|k|m
+Bein|pierna|k|n
+Herz|corazón|k|n
+Bauch|barriga|k|m
+Zahn|diente|k|m
+Fuß|pie|k|m
+Arzt|médico|k|m
+Apotheke|farmacia|k|f
+gesund|sano|k
+Zug|tren|v|m
+Bahnhof|estación|v|m
+Bus|autobús|v|m
+Flughafen|aeropuerto|v|m
+Flugzeug|avión|v|n
+Fahrrad|bicicleta|v|n
+Hotel|hotel|v|n
+Fahrkarte|billete|v|f
+Koffer|maleta|v|m
+Karte|mapa / tarjeta|v|f
+Platz|plaza / sitio|v|m
+Kirche|iglesia|v|f
+Geschäft|tienda|v|n
+Supermarkt|supermercado|v|m
+Bank|banco|v|f
+links|a la izquierda|v
+rechts|a la derecha|v
+geradeaus|todo recto|v
+nah|cerca|v
+weit|lejos|v
+Firma|empresa|w|f
+Chef|jefe|w|m
+Kollege|compañero de trabajo|w|m
+Büro|oficina|w|n
+Termin|cita|w|m
+Besprechung|reunión|w|f
+E-Mail|correo electrónico|w|f
+Projekt|proyecto|w|n
+Kunde|cliente|w|m
+Programm|programa|w|n
+Datei|archivo|w|f
+Fehler|error|w|m
+Daten|datos|w|pl
+Lösung|solución|w|f
+Aufgabe|tarea / misión|w|f
+Gehalt|sueldo|w|n
+Urlaub|vacaciones|w|m
+Feierabend|fin de la jornada|w|m
+Ziel|objetivo / meta|w|n
+Erfahrung|experiencia|w|f
+Spieler|jugador|g|m
+gewinnen|ganar|g
+verlieren|perder|g
+speichern|guardar (partida)|g
+laden|cargar|g
+springen|saltar|g
+angreifen|atacar|g
+kämpfen|luchar|g
+sterben|morir|g
+Level|nivel|g|n
+Feind|enemigo|g|m
+Schatz|tesoro|g|m
+Waffe|arma|g|f
+Rüstung|armadura|g|f
+Gegner|rival|g|m
+Punkt|punto|g|m
+Runde|ronda|g|f
+Sieg|victoria|g|m
+Niederlage|derrota|g|f
+Mannschaft|equipo|g|f
+etwas|algo|b
+nichts|nada|b
+man|uno (impersonal)|b
+jeder|cada|b
+genau|exacto|b
+ganz|entero / del todo|b
+gern|con gusto|b
+natürlich|claro / por supuesto|b
+sicher|seguro|a
+fertig|listo / terminado|a
+bereit|preparado|a
+möglich|posible|a
+besser|mejor|a
+zwischen|entre|b
+unter|debajo de|b
+hinter|detrás de|b
+neben|al lado de|b
+oben|arriba|b
+unten|abajo|b
+denn|pues|b
+Ende|final|b|n
+Anfang|comienzo|b|m
+Hilfe|ayuda|b|f
+Mensch|persona|p|m
+Leute|gente|p|pl
+Junge|chico|p|m
+Mädchen|chica|p|n
+Baby|bebé|p|n
+Hochzeit|boda|p|f
+Geburtstag|cumpleaños|p|m
+Geschenk|regalo|p|n
+Party|fiesta|p|f
+Film|película|b|m
+Foto|foto|b|n
+Farbe|color|a|f
+rot|rojo|a
+blau|azul|a
+grün|verde|a
+schwarz|negro|a
+weiß|blanco|a
+Ich möchte|quisiera|f
+Ich habe Hunger|tengo hambre|f
+Ich habe Durst|tengo sed|f
+Wo ist die Toilette?|¿dónde está el baño?|f
+Ich komme aus Spanien|soy de España|f
+Ich spreche ein bisschen Deutsch|hablo un poco de alemán|f
+Was ist das?|¿qué es esto?|f
+Keine Ahnung|ni idea|f
+Viel Glück!|¡mucha suerte!|f
+Bis später|hasta luego|f
+Bis morgen|hasta mañana|f
+Herzlichen Glückwunsch|felicidades|f
+Gut gemacht!|¡bien hecho!|f
+Los geht's!|¡vamos allá!|f
+Alles klar|vale / todo claro|f
+Mir ist kalt|tengo frío|f
+Ich bin müde|estoy cansado|f
+Wie spät ist es?|¿qué hora es?|f
+Das ist toll|es genial|f
+Na und?|¿y qué?|f
+Freut mich|encantado|i
+Wie heißt du?|¿cómo te llamas?|i
+Woher kommst du?|¿de dónde eres?|i
+Ich wohne in Spanien|vivo en España|i
+Wie alt bist du?|¿cuántos años tienes?|i
+Was machst du beruflich?|¿a qué te dedicas?|i
+Ich arbeite in einem Hotel|trabajo en un hotel|i
+Ich bin Techniker|soy técnico|i
+Ich lerne Deutsch|estoy aprendiendo alemán|i
+Mein Deutsch ist noch nicht so gut|mi alemán todavía no es muy bueno|i
+Sprichst du Englisch?|¿hablas inglés?|i
+Kannst du langsamer sprechen?|¿puedes hablar más despacio?|i
+Schön, dich kennenzulernen|encantado de conocerte|i
+Ich spiele gern Videospiele|me gusta jugar a videojuegos|i
+Ich reise gern|me gusta viajar|i
+Ich habe Erfahrung in der Wartung|tengo experiencia en mantenimiento|j
+Ich arbeite gern im Team|me gusta trabajar en equipo|j
+Ich bin zuverlässig|soy fiable|j
+Ich lerne schnell|aprendo rápido|j
+Ich kann Dinge reparieren|sé reparar cosas|j
+Wann kann ich anfangen?|¿cuándo puedo empezar?|j
+Wie sind die Arbeitszeiten?|¿cuál es el horario?|j
+Ich habe einen Führerschein|tengo carné de conducir|j
+Das funktioniert nicht|esto no funciona|j
+Ich kümmere mich darum|yo me encargo|j
+Kein Problem, ich mache das|no hay problema, lo hago yo|j
+Ich bin gleich da|estoy ahí enseguida|j
+Die Heizung ist kaputt|la calefacción está rota|j
+Wo ist das Werkzeug?|¿dónde está la herramienta?|j
+Schönen Feierabend!|¡que acabes bien la jornada!|j
+Wie war dein Tag?|¿qué tal tu día?|h
+Was machst du am Wochenende?|¿qué haces el finde?|h
+Das klingt gut|suena bien|h
+Echt?|¿en serio?|h
+Na klar!|¡claro que sí!|h
+Keine Sorge|no te preocupes|h
+Mal sehen|ya veremos|h
+Ich habe keine Lust|no me apetece|h
+Lass uns etwas trinken gehen|vamos a tomar algo|h
+Hast du Zeit?|¿tienes tiempo?|h
+Bis bald!|¡hasta pronto!|h
+Schönes Wochenende!|¡buen fin de semana!|h
+Ich bin satt|estoy lleno (de comer)|h
+Lecker!|¡qué rico!|h
+Wie bitte?|¿perdón? ¿cómo dices?|h
+Gesundheit!|¡salud! (al estornudar)|h
+Ich liebe dich|te quiero / te amo|r
+Ich hab dich lieb|te quiero (cariñoso)|r
+Du bist wunderschön|eres preciosa|r
+Ich vermisse dich|te echo de menos|r
+Du fehlst mir|me haces falta|r||literalmente «tú me faltas»
+Mein Schatz|mi tesoro / cariño|r
+Ich denke an dich|pienso en ti|r
+Du machst mich glücklich|me haces feliz|r
+Hast du gut geschlafen?|¿has dormido bien?|r
+Gute Nacht, mein Schatz|buenas noches, cariño|r
+Du bist mein Ein und Alles|eres mi todo|r||literalmente «eres mi uno y todo»
+Ich bin verrückt nach dir|estoy loco por ti|r
+Willst du mit mir ausgehen?|¿quieres salir conmigo?|r
+Mausi|ratoncita (apodo cariñoso)|r||los alemanes llaman a su pareja Maus (ratón), Hase (conejito) o Bärchen (osito)
+Küsschen!|¡besito!|r
+Ich bin so stolz auf dich|estoy muy orgulloso de ti|r
+Ich verstehe nur Bahnhof|no entiendo nada|z||literalmente «solo entiendo estación de tren»
+Das ist mir Wurst|me da igual|z||literalmente «eso me es salchicha»
+Schwein haben|tener suerte|z||literalmente «tener cerdo»
+Tomaten auf den Augen haben|no ver lo obvio|z||literalmente «tener tomates en los ojos»
+Da steppt der Bär|ahí hay un fiestón|z||literalmente «ahí baila claqué el oso»
+Ich glaub, mein Schwein pfeift|no me lo puedo creer|z||literalmente «creo que mi cerdo silba»
+Nicht mein Bier|no es asunto mío|z||literalmente «no es mi cerveza»
+Daumen drücken|cruzar los dedos (desear suerte)|z||literalmente «apretar los pulgares»
+Kummerspeck|kilos de más por comer de pena|z|m|literalmente «tocino de pena»
+Ohrwurm|canción pegadiza|z|m|literalmente «gusano de oreja»
+Fernweh|ganas locas de viajar lejos|z|n|literalmente «dolor de lejos», lo contrario de Heimweh (morriña)
+Handschuh|guante|z|m|literalmente «zapato de mano»
+Schildkröte|tortuga|z|f|literalmente «sapo con escudo»
+Stinktier|mofeta|z|n|literalmente «animal apestoso»
+Kühlschrank|nevera|z|m|literalmente «armario frío»
+Faultier|perezoso (el animal)|z|n|literalmente «animal vago»
+Glühbirne|bombilla|z|f|literalmente «pera incandescente»
+Staubsauger|aspiradora|z|m|literalmente «chupapolvo»
+Drahtesel|bici (coloquial)|z|m|literalmente «burro de alambre»
+Schweinehund|tu pereza interior|z|m|literalmente «perro-cerdo»: «den inneren Schweinehund überwinden» = vencer tu pereza
+Torschlusspanik|pánico a que se te pase el arroz|z|f|literalmente «pánico al cierre de la puerta»
+Schadenfreude|alegrarse del mal ajeno|z|f|literalmente «alegría por el daño»`;
+
+const SENT=[
+["Ich bin müde.","Estoy cansado."],["Das ist mein Hund.","Este es mi perro."],["Der Hund schläft.","El perro duerme."],
+["Ich trinke gern Kaffee.","Me gusta beber café."],["Wo ist der Bahnhof?","¿Dónde está la estación?"],["Ich habe keine Zeit.","No tengo tiempo."],
+["Kannst du mir helfen?","¿Puedes ayudarme?"],["Ich verstehe das nicht.","No entiendo eso."],["Das Essen ist sehr gut.","La comida está muy buena."],
+["Ich arbeite in einer Firma.","Trabajo en una empresa."],["Mein Bruder wohnt in Berlin.","Mi hermano vive en Berlín."],["Wie viel kostet die Fahrkarte?","¿Cuánto cuesta el billete?"],
+["Ich möchte ein Bier, bitte.","Quisiera una cerveza, por favor."],["Heute ist das Wetter schön.","Hoy hace buen tiempo."],["Morgen fahre ich nach Hause.","Mañana me voy a casa."],
+["Ich lerne jeden Tag Deutsch.","Aprendo alemán cada día."],["Wir haben das Spiel gewonnen.","Hemos ganado el partido."],["Der Feind greift an!","¡El enemigo ataca!"],
+["Wir brauchen mehr Punkte.","Necesitamos más puntos."],["Die Rechnung, bitte.","La cuenta, por favor."],["Ich komme aus Spanien.","Soy de España."],
+["Die Hochzeit ist im Sommer.","La boda es en verano."],["Das Zimmer ist zu klein.","La habitación es demasiado pequeña."],["Der Zug kommt spät.","El tren llega tarde."],
+["Ich suche meinen Schlüssel.","Busco mi llave."],["Hast du Hunger?","¿Tienes hambre?"],["Am Wochenende schlafe ich lange.","El fin de semana duermo mucho."],
+["Mein Chef ist nett.","Mi jefe es simpático."],["Der Computer ist kaputt.","El ordenador está roto."],["Ich finde den Fehler nicht.","No encuentro el error."],
+["Wann beginnt die Besprechung?","¿Cuándo empieza la reunión?"],["Ich habe morgen einen Termin.","Mañana tengo una cita."],["Das Wasser ist kalt.","El agua está fría."],
+["Die Katze liegt auf dem Bett.","El gato está tumbado en la cama."],["Ich kaufe Brot und Käse.","Compro pan y queso."],["Der Supermarkt ist links.","El supermercado está a la izquierda."],
+["Gehen Sie immer geradeaus.","Siga todo recto."],["Ich spreche ein bisschen Deutsch.","Hablo un poco de alemán."],["Kannst du das noch einmal sagen?","¿Puedes decirlo otra vez?"],
+["Ich bin heute sehr froh.","Hoy estoy muy contento."],["Es ist heute sehr heiß.","Hoy hace mucho calor."],["Das Buch ist sehr gut.","El libro es muy bueno."],
+["Mein Vater ist Arzt.","Mi padre es médico."],["Mein Kopf tut weh.","Me duele la cabeza."],["Wir fahren mit dem Zug.","Vamos en tren."],
+["Der Flughafen ist weit.","El aeropuerto está lejos."],["Ich warte auf den Bus.","Espero el autobús."],["Das ist eine gute Idee.","Es una buena idea."],
+["Ich glaube, du hast recht.","Creo que tienes razón."],["Wir sehen uns morgen.","Nos vemos mañana."],["Er spielt jeden Abend.","Él juega cada noche."],
+["Sie liest ein Buch.","Ella lee un libro."],["Ich mag keinen Fisch.","No me gusta el pescado."],["Die Musik ist zu laut.","La música está demasiado alta."],
+["Unsere Mannschaft hat verloren.","Nuestro equipo ha perdido."],["Der Schatz ist hinter der Tür.","El tesoro está detrás de la puerta."],["Ich bin bereit!","¡Estoy listo!"],
+["Heute spiele ich mit meinem Freund.","Hoy juego con mi amigo."],["Ich lerne Deutsch, weil ich reisen will.","Aprendo alemán porque quiero viajar."],["Speichern nicht vergessen!","¡No olvides guardar!"],
+["Ich heiße Max und komme aus Spanien.","Me llamo Max y soy de España."],["Ich arbeite in einem Hotel.","Trabajo en un hotel."],["Ich habe Erfahrung in der Wartung.","Tengo experiencia en mantenimiento."],["Schön, dich kennenzulernen.","Encantado de conocerte."],["Ich liebe dich sehr.","Te quiero mucho."],["Was machst du am Wochenende?","¿Qué haces el fin de semana?"],["Ich denke jeden Tag an dich.","Pienso en ti cada día."],["Ich spiele gern Videospiele.","Me gusta jugar a videojuegos."],
+["Meine Familie wohnt in Spanien.","Mi familia vive en España."],["Wir essen um zwei Uhr.","Comemos a las dos."],["Ich brauche einen Kaffee.","Necesito un café."]
+];
+
+const VERBS=[
+["sein","ser / estar",["bin","bist","ist","sind","seid","sind"]],
+["haben","tener",["habe","hast","hat","haben","habt","haben"]],
+["können","poder",["kann","kannst","kann","können","könnt","können"]],
+["müssen","tener que",["muss","musst","muss","müssen","müsst","müssen"]],
+["wollen","querer",["will","willst","will","wollen","wollt","wollen"]],
+["gehen","ir",["gehe","gehst","geht","gehen","geht","gehen"]],
+["kommen","venir",["komme","kommst","kommt","kommen","kommt","kommen"]],
+["machen","hacer",["mache","machst","macht","machen","macht","machen"]],
+["spielen","jugar",["spiele","spielst","spielt","spielen","spielt","spielen"]],
+["arbeiten","trabajar",["arbeite","arbeitest","arbeitet","arbeiten","arbeitet","arbeiten"]],
+["sprechen","hablar",["spreche","sprichst","spricht","sprechen","sprecht","sprechen"]],
+["essen","comer",["esse","isst","isst","essen","esst","essen"]],
+["fahren","ir en vehículo",["fahre","fährst","fährt","fahren","fahrt","fahren"]],
+["sehen","ver",["sehe","siehst","sieht","sehen","seht","sehen"]],
+["nehmen","tomar",["nehme","nimmst","nimmt","nehmen","nehmt","nehmen"]],
+["wissen","saber",["weiß","weißt","weiß","wissen","wisst","wissen"]],
+["mögen","gustar",["mag","magst","mag","mögen","mögt","mögen"]],
+["werden","llegar a ser",["werde","wirst","wird","werden","werdet","werden"]]
+];
+const PRON=["ich","du","er / sie / es","wir","ihr","sie / Sie"];
+
+const TIPS=[
+"Todos los sustantivos alemanes van con MAYÚSCULA: der Hund, das Haus. Si ves mayúscula en mitad de la frase, es un sustantivo.",
+"Las palabras en -ung, -heit, -keit, -schaft, -ion y -tät son SIEMPRE femeninas: die Wohnung, die Lösung.",
+"-chen y -lein hacen la palabra NEUTRA. Por eso es das Mädchen (la chica), aunque sea una chica.",
+"Regla de oro: en una frase normal el VERBO va en SEGUNDA posición. Heute SPIELE ich. Morgen FAHRE ich.",
+"Con weil, dass y wenn el verbo se va al FINAL: …, weil ich müde BIN.",
+"Días, meses y estaciones son masculinos: der Montag, der Mai, der Sommer.",
+"En plural, el artículo es siempre DIE: die Hunde, die Häuser, die Frauen.",
+"Falso amigo: «leer» en alemán significa VACÍO. Leer = lesen.",
+"Falso amigo: «Gift» significa VENENO. Regalo es das Geschenk.",
+"Falso amigo: «bekommen» significa RECIBIR, no «become».",
+"Falso amigo: «Rat» es CONSEJO, no rata. «Rente» es la jubilación.",
+"La W suena como nuestra V/B: Wasser ≈ «vasa». La V suele sonar F: Vater ≈ «fata».",
+"La Z suena TS: Zeit ≈ «tsait». La J suena como Y: ja ≈ «ya».",
+"«ei» suena AI (mein ≈ «main») y «ie» suena I larga (sie ≈ «sii»).",
+"«eu» y «äu» suenan OI: heute ≈ «hoite», Häuser ≈ «hoiser».",
+"«sch» suena SH. Y al principio, «sp» y «st» suenan SHP y SHT: spielen ≈ «shpílen».",
+"Palabras compuestas: el género lo manda la ÚLTIMA pieza. das Haus + die Tür = die Haustür.",
+"Gustos: Ich MAG Pizza (cosas). Ich spiele GERN (actividades: verbo + gern).",
+"Truco gamer: pon tus juegos con voces y texto en alemán. Ya sabes la historia, así que entiendes por contexto.",
+"Repasar 10 minutos cada día gana a 2 horas el domingo. El cerebro guarda lo que ve repetido en días distintos.",
+"Shadowing: escucha una frase y repítela en voz alta imitando el ritmo. Es el truco más rápido para la pronunciación.",
+"Con aproximadamente las 1.000 palabras más frecuentes ya entiendes la mayor parte de una conversación cotidiana.",
+"Aprende los sustantivos SIEMPRE con su artículo y su color: 🔵 der · 🔴 die · 🟢 das.",
+"«Sie» con mayúscula es USTED. «sie» en minúscula es ella o ellos.",
+"No traduzcas palabra a palabra: aprende frases enteras como bloques (Wie geht's? · Keine Ahnung).",
+"Curiosidad: existió una ley alemana llamada Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz (63 letras). Se derogó en 2013.",
+"Curiosidad: en Alemania hay más de 3.000 tipos de pan registrados. Pan = das Brot.",
+"Al brindar («Prost!») los alemanes se miran a los ojos. La broma dice que si no, tendrás siete años de mala suerte en la cama 😏.",
+"Para desear suerte no cruzan los dedos: «Ich drücke dir die Daumen» (te aprieto los pulgares).",
+"«Feierabend» es casi sagrado: el momento en que termina la jornada. «Schönen Feierabend!» queda genial con compañeros.",
+"Para impresionar: «Du bist mein Ein und Alles» = eres mi todo. Y un apodo muy alemán para tu pareja: «Mausi» (ratoncita).",
+"«Ich verstehe nur Bahnhof» (solo entiendo «estación») es la forma alemana de decir que no entiendes nada.",
+"«Das ist mir Wurst» (eso me es salchicha) = me da igual. Sí, los alemanes hablan mucho de salchichas.",
+"Habla aunque te equivoques: los alemanes valoran muchísimo que lo intentes."
+];
+
+const THEMES={i:["🙋 Presentarme",1],r:["❤️ Para sorprender a tu novia",1],z:["😂 Expresiones graciosas y curiosas",1],h:["☕ Charla del día a día",1],j:["💼 Trabajo y entrevista",1],f:["💬 Frases útiles",1],b:["🧱 Básicas",1],p:["👨‍👩‍👧 Personas y familia",1],g:["🎮 Gaming",1],n:["🔢 Números",2],t:["🕐 Tiempo y días",2],
+ x:["🏃 Verbos",3],a:["🎨 Adjetivos y colores",3],o:["🍺 Comida y bar",4],c:["🏠 Casa",4],v:["🚆 Viaje y ciudad",5],k:["💪 Cuerpo y salud",5],w:["💻 Trabajo y oficina",6],m:["⭐ Mis palabras",1]};
+
+const MISSIONS=[
+{id:"art",t:"Acierta 5 artículos seguidos",ev:"artStreak",g:5,max:1},
+{id:"type",t:"Escribe bien 10 palabras",ev:"typeOk",g:10},
+{id:"crono",t:"Haz 300 puntos en Contrarreloj",ev:"cronoScore",g:300,max:1},
+{id:"combo",t:"Consigue un combo de 15",ev:"combo",g:15,max:1},
+{id:"order",t:"Ordena bien 3 frases",ev:"orderOk",g:3},
+{id:"listen",t:"Acierta 8 palabras escuchando",ev:"listenOk",g:8},
+{id:"new",t:"Aprende 5 palabras nuevas",ev:"newWord",g:5},
+{id:"conj",t:"Conjuga bien 8 verbos",ev:"conjOk",g:8},
+{id:"xp",t:"Gana 250 XP hoy",ev:"xp",g:250},
+{id:"speak",t:"Di 5 palabras en voz alta",ev:"speakOk",g:5},
+{id:"chat",t:"Envía 3 mensajes a Lena",ev:"chat",g:3},
+{id:"racha",t:"Llega a 20 aciertos en Racha",ev:"rachaOk",g:20,max:1},
+{id:"zk",t:"Elimina 25 zombis",ev:"zKill",g:25},
+{id:"love",t:"Aprende 3 frases para tu novia (tema ❤️)",ev:"loveWord",g:3},
+{id:"fun",t:"Descubre 3 expresiones graciosas (tema 😂)",ev:"funWord",g:3},
+{id:"zn",t:"Sobrevive a 3 noches zombi",ev:"zNight",g:3,max:1},
+{id:"zh",t:"Haz 5 disparos a la cabeza",ev:"zHead",g:5}
+];
+const LEAGUES=[[0,"🥉 Liga Bronce"],[300,"🥈 Liga Plata"],[800,"🥇 Liga Oro"],[1500,"💎 Liga Diamante"],[3000,"👑 Liga Leyenda"]];
+const ART={m:"der",f:"die",n:"das",pl:"die"};
+const INT=[0,6e5,864e5,3*864e5,7*864e5,16*864e5,40*864e5];
+const STEP=20,GOAL=150,KEY="wortblitz_v2";
+
+/* ---------- datos ---------- */
+const W=RAW.split("\n").map(l=>{const p=l.split("|");const o={de:p[0].trim(),es:p[1].trim(),c:(p[2]||"b").trim(),g:(p[3]||"").trim()};if(p[4])o.lit=p[4].trim();return o});
+function defaults(){return{v:2,ts:0,w:{},xp:0,unlocked:STEP,streak:0,bestStreak:0,last:"",freezes:1,day:"",dayXp:0,best:{},
+ set:{relax:false,big:false,snd:true,vib:true,light:false,voice:true},dir:"de",inv:{chests:0,x2:0},mis:{day:"",list:[]},log:{},custom:[],stats:{ok:0,ko:0},zb:{coins:0,up:{wall:0,core:0,start:0,slow:0,hint:0,bomb:0,aim:0,tower:0},best:0,kills:0,diff:"normal",cat:"all",skin:{weapon:"gun",zpack:"classic",wall:"wood"},owned:["gun","classic","wood"]}}}
+let S=defaults();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(defaults(),s);
+ else{const o=JSON.parse(localStorage.getItem("wortblitz_v1")||"null");if(o){S.xp=o.xp||0;S.streak=o.streak||0;S.last=o.last||"";S.best={racha:(o.best||{}).racha||0,crono:(o.best||{}).crono||0}}}}catch(e){}
+S.set=Object.assign(defaults().set,S.set||{});S.inv=Object.assign({chests:0,x2:0},S.inv||{});
+S.zb=Object.assign(defaults().zb,S.zb||{});S.zb.up=Object.assign(defaults().zb.up,S.zb.up||{});
+
+const ALL=()=>W.concat(S.custom);
+const BY=()=>{const m={};ALL().forEach(w=>m[w.de]=w);return m};
+function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}pushRemote()}
+
+/* ---------- utilidades ---------- */
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function dayStr(off=0){const d=new Date(Date.now()+off*864e5);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+const today=()=>dayStr(0);
+function dayDiff(a,b){const p=s=>{const [y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)}
+function norm(s){return String(s).toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u").replace(/['’`´\-]/g,"").replace(/[.,!?¿¡"„“«»;:()_\/]/g," ").replace(/\s+/g," ").trim()}
+function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array(n+1).fill(0).map((_,i)=>i);
+ for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const isNoun=w=>!!w.g;
+const artOf=w=>w.g?ART[w.g]:"";
+const disp=w=>w.g?ART[w.g]+" "+w.de:w.de;
+const cls=w=>w.g==="pl"?"a-pl":w.g?"a-"+ART[w.g]:"";
+function dispH(w){return w.g?'<span class="'+cls(w)+'">'+ART[w.g]+(w.g==="pl"?"<small> (pl.)</small>":"")+'</span> '+esc(w.de):esc(w.de)}
+const st=k=>S.w[k];
+function ens(k){return S.w[k]||(S.w[k]={b:0,due:0,ok:0,ko:0,days:0,lastOk:"",typed:0,seen:0})}
+const isNew=k=>!S.w[k]||!S.w[k].seen;
+const isMast=k=>{const s=S.w[k];return !!(s&&s.b>=5&&s.typed)};
+const medal=k=>{const s=S.w[k];if(!s||!s.seen)return"";if(s.b>=5&&s.typed)return"🥇";if(s.b>=4)return"🥈";if(s.b>=2)return"🥉";return"·"};
+const lvl=()=>Math.floor(Math.sqrt(S.xp/60))+1;
+const mastCount=()=>ALL().filter(w=>isMast(w.de)).length;
+const unlockedList=()=>W.slice(0,S.unlocked).concat(S.custom);
+const seenList=()=>ALL().filter(w=>S.w[w.de]&&S.w[w.de].seen);
+function poolMain(){const m=new Map();unlockedList().concat(seenList()).forEach(w=>m.set(w.de,w));return[...m.values()]}
+const dueList=()=>{const n=Date.now();return seenList().filter(w=>S.w[w.de].due<=n).sort((a,b)=>S.w[a.de].due-S.w[b.de].due)};
+const freshList=()=>unlockedList().filter(w=>isNew(w.de));
+
+/* repetición espaciada: solo sube de nivel una vez por día a partir del 2 */
+function grade(k,ok,kind){const s=ens(k);s.seen=1;const t=today();
+ if(ok){s.ok++;S.stats.ok++;if(kind==="type"||kind==="speak"){s.typed=1;s.tw=(s.tw||0)+1}
+  if(s.b<2||s.lastOk!==t)s.b=Math.min(6,s.b+1);
+  if(s.lastOk!==t){s.days++;s.lastOk=t}
+  s.due=Date.now()+INT[s.b];
+ }else{s.ko++;S.stats.ko++;s.tw=0;s.b=s.b>=3?1:0;s.due=Date.now()}}
+/* palabra "en descanso": escrita bien 3+ veces y aún no le toca repaso */
+function resting(w){const s=S.w[w.de];return !!(s&&(s.tw||0)>=3&&s.due>Date.now())}
+
+/* distractores "trampa": mismo tema, parecidos al escribir */
+function distract(w,n,field){
+ const kind=x=>x.c==="f"?"f":x.g?"n":"o";
+ let pool=W.slice(0,Math.max(S.unlocked+25,70)).concat(S.custom).filter(x=>x.de!==w.de&&x.es!==w.es&&norm(x.de)!==norm(w.de));
+ const same=pool.filter(x=>kind(x)===kind(w));if(same.length>=n)pool=same;else{const more=W.concat(S.custom).filter(x=>kind(x)===kind(w)&&x.de!==w.de&&x.es!==w.es&&norm(x.de)!==norm(w.de));if(more.length>=n)pool=more}
+ const tgt=norm(field==="es"?w.es:w.de);
+ const sc=pool.map(x=>{let s=Math.random()*3;const v=norm(field==="es"?x.es:x.de);
+  if(x.c===w.c)s+=3;if(!!x.g===!!w.g)s+=1.5;if(v[0]===tgt[0])s+=1.5;const d=lev(v,tgt);if(d<=2)s+=4;else if(d<=3)s+=2;
+  if(Math.abs(v.length-tgt.length)<=2)s+=.5;return[x,s]});
+ sc.sort((a,b)=>b[1]-a[1]);const top=shuffle(sc.slice(0,10).map(a=>a[0]));const out=[],seen=new Set();
+ for(const x of top){const key=field==="es"?x.es:disp(x);if(!seen.has(key)){seen.add(key);out.push(x)}if(out.length>=n)break}return out}
+
+function pickW(list,recent){const act=list.filter(w=>!resting(w));if(act.length>=6)list=act;const n=Date.now();let tot=0;const c=[];
+ for(const w of list){if(recent&&recent.includes(w.de))continue;const s=S.w[w.de];const b=s?s.b:0;let p=(7-b)**2+(s&&s.seen&&s.due<=n?14:0)+(!s||!s.seen?3:0);c.push([w,p]);tot+=p}
+ if(!c.length)return rnd(list);let r=Math.random()*tot;for(const[w,p]of c){r-=p;if(r<=0)return w}return c[0][0]}
+
+function exampleFor(w){const t=norm(w.de);if(w.c==="f")return null;const stem=t.replace(/(en|n)$/,"");
+ for(const s of SENT){const toks=norm(s[0]).split(" ");if(toks.includes(t)||(!w.g&&stem.length>=4&&toks.some(x=>x.startsWith(stem))))return s}return null}
+
+function gRule(w){const d=w.de.toLowerCase();if(w.g==="pl")return"💡 En plural el artículo es siempre DIE.";
+ const R=[[/(ung|heit|keit|schaft|ion|tät)$/,"f","-ung, -heit, -keit, -schaft, -ion, -tät → siempre DIE"],[/(chen|lein)$/,"n","-chen y -lein → siempre DAS"],
+  [/(ment|um)$/,"n","-ment y -um → casi siempre DAS"],[/(ling|ismus)$/,"m","-ling e -ismus → siempre DER"],[/(tag|abend|morgen)$/,"m","días y partes del día → DER"],
+  [/e$/,"f","la mayoría de palabras en -e son DIE"]];
+ for(const[re,g,t]of R)if(re.test(d))return g===w.g?"💡 Regla: "+t+".":"⚠️ ¡Excepción! Normalmente "+t+", pero esta es "+ART[w.g].toUpperCase()+".";
+ return"💡 Imagínala en "+(w.g==="m"?"AZUL 🔵 (der)":w.g==="f"?"ROJO 🔴 (die)":"VERDE 🟢 (das)")+". Crea una imagen loca con ese color."}
+
+/* ---------- sonido, vibración, voz ---------- */
+let AC=null;
+function beep(f,d=.09,t="sine",v=.08){if(!S.set.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const sOk=c=>{beep(520+Math.min(c,20)*25,.08,"triangle");setTimeout(()=>beep(780+Math.min(c,20)*25,.1,"triangle"),70)};
+const sBad=()=>beep(140,.25,"sawtooth",.06);
+const sWin=()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.15,"triangle",.09),i*110));
+function vib(p){if(!S.set.vib)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+let VOICE=null,TTS=null,DICT=null,SAMPLE=null,voicesChecked=false;
+function loadV(){try{const v=speechSynthesis.getVoices();VOICE=v.find(x=>/^de([-_]|$)/i.test(x.lang))||null;if(v.length)voicesChecked=true}catch(e){}}
+try{loadV();speechSynthesis.onvoiceschanged=()=>{loadV();renderVoice()}}catch(e){}
+const voiceOK=()=>!!(VOICE||TTS);
+function speak(t,force){if(!force&&!S.set.voice)return;
+ try{if(VOICE){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.voice=VOICE;u.rate=.9;speechSynthesis.speak(u);return}}catch(e){}
+ if(TTS){TTS.speak(t,{language:"de",rate:.9}).catch(()=>{});return}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- capacidades (nube, IA, dictado, voz) ---------- */
+let DREF=null,writing=false,pending=false,pushT=null;
+function setSync(t){$("hSync").textContent=t;const e=$("stSyncTxt");if(e)e.textContent=DREF?"☁️ Tu progreso se guarda en tu cuenta automáticamente, en todos tus dispositivos. El código es una copia extra.":"Tu progreso se guarda en este navegador. Genera un código de vez en cuando para no perderlo si cambias de móvil."}
+function pushRemote(){if(!DREF)return;clearTimeout(pushT);pushT=setTimeout(async()=>{if(writing){pending=true;return}writing=true;
+ try{await DREF.set({s:JSON.stringify(S),ts:S.ts});setSync("☁️ guardado")}catch(e){setSync("")}writing=false;if(pending){pending=false;pushRemote()}},2500)}
+(async()=>{try{if(!window.claude||typeof claude.use!=="function")return;
+ claude.use("tts").then(t=>{TTS=t;renderVoice()}).catch(()=>{});
+ claude.use("dictation").then(d=>{DICT=d;if(d){setupDict();$("chMic").classList.remove("hidden")}}).catch(()=>{});
+ claude.use("sample").then(s=>{SAMPLE=s;renderHomeLite()}).catch(()=>{});
+ const db=await claude.use("db"),user=await claude.use("user");if(!db||!user){setSync("");return}
+ const id=await user.id();if(!id)return;DREF=db.collection("data/users/"+id).doc("progress");
+ let d=await DREF.get();if(d&&typeof d.data==="function")d=d.data();if(d&&d.data&&d.data.s)d=d.data;
+ if(d&&d.s){const rem=JSON.parse(d.s);if((rem.ts||0)>(S.ts||0)){S=Object.assign(defaults(),rem);S.set=Object.assign(defaults().set,S.set||{});try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}applySet();if(!$("home").classList.contains("hidden"))renderHome();toast("☁️ Progreso recuperado de tu cuenta")}}
+ setSync("☁️ sincronizado");pushRemote()}catch(e){setSync("")}})();
+
+let dictH=null;
+function setupDict(){try{DICT.onPartial(({text})=>dictH&&dictH.partial&&dictH.partial(text));DICT.onFinal(({text})=>dictH&&dictH.final&&dictH.final(text));DICT.onState(({state})=>dictH&&dictH.state&&dictH.state(state))}catch(e){}}
+
+/* ---------- pantallas ---------- */
+const SCREENS=["home","play","over","words","stats","themes","chat","settings","zset","zomb"];
+function show(id){SCREENS.forEach(s=>$(s).classList.toggle("hidden",s!==id));document.documentElement.style.overflow=document.body.style.overflow=id==="zomb"?"hidden":"";window.scrollTo(0,0)}
+function applySet(){document.body.classList.toggle("light",!!S.set.light);document.body.classList.toggle("big",!!S.set.big)}
+applySet();
+
+/* racha con congeladores */
+function streakCheck(){if(!S.last)return;const diff=dayDiff(S.last,today());
+ if(diff>=2){const miss=diff-1;if(S.streak>0&&S.freezes>=miss){S.freezes-=miss;S.last=dayStr(-1);setTimeout(()=>toast("🧊 Usaste "+miss+" congelador"+(miss>1?"es":"")+": ¡racha salvada!"),600)}else S.streak=0;save()}}
+function streakDone(){const t=today();if(S.last===t||!goalMet())return;S.streak=(S.last===dayStr(-1))?S.streak+1:1;S.last=t;S.bestStreak=Math.max(S.bestStreak,S.streak);
+ if(S.streak%7===0&&S.freezes<3){S.freezes++;setTimeout(()=>toast("🧊 ¡"+S.streak+" días! Ganas un congelador de racha"),1200)}}
+function dayCheck(){if(S.day!==today()){S.day=today();S.dayXp=0}
+ if(S.mis.day!==today()){let h=0;for(const c of today())h=(h*31+c.charCodeAt(0))>>>0;const pool=MISSIONS.slice();const pick=[];
+  while(pick.length<2){h=(h*1103515245+12345)>>>0;const m=pool.splice(h%pool.length,1)[0];pick.push(m.id)}
+  S.mis={day:today(),list:[{id:"sess",p:0,d:0}].concat(pick.map(id=>({id,p:0,d:0})))}}}
+const misDef=id=>id==="sess"?{id:"sess",t:"Completa la sesión del día",ev:"session",g:1}:MISSIONS.find(m=>m.id===id);
+function emit(ev,val=1){for(const m of S.mis.list){const d=misDef(m.id);if(!d||m.d||d.ev!==ev)continue;m.p=d.max?Math.max(m.p,val):m.p+val;
+ if(m.p>=d.g){m.p=d.g;m.d=1;if(!S.mis.gift){S.mis.gift=1;S.inv.chests++;setTimeout(()=>{toast("✅ ¡Primera misión del día! → 🎁 cofre");confetti();sWin()},300)}else setTimeout(()=>{toast("✅ Misión cumplida: "+d.t);sOk(3)},300)}}}
+function addXp(n){S.xp+=n;S.dayXp+=n;const L=S.log[today()]||(S.log[today()]={xp:0,m:0});L.xp+=n;emit("xp",n)}
+function weekXp(){let t=0;for(let i=0;i<7;i++){const L=S.log[dayStr(-i)];if(L)t+=L.xp}return t}
+function bossReady(){const n=Math.min(S.unlocked,W.length);if(n>=W.length)return false;let k=0;for(let i=0;i<n;i++){const s=S.w[W[i].de];if(s&&s.b>=2)k++}return k/n>=.8}
+
+function renderHomeLite(){$("mChat").classList.toggle("off",!SAMPLE);$("mListen").classList.toggle("off",!voiceOK())}
+function renderVoice(){const b=$("hVoice");if(!b)return;const no=voicesChecked&&!voiceOK();b.classList.toggle("hidden",!no);
+ if(no)b.innerHTML="🔇 Tu móvil no tiene voz alemana instalada, así que no oirás la pronunciación.<br><b>Android:</b> Ajustes → Accesibilidad → Texto a voz → instala «Alemán».<br><b>iPhone:</b> Ajustes → Accesibilidad → Contenido leído → Voces → Alemán.";
+ const s=$("stVoice");if(s)s.innerHTML=VOICE?"✅ Voz alemana encontrada: "+esc(VOICE.name):TTS?"✅ Usando la voz de Claude.":"⚠️ No se encontró voz alemana. En Android: Ajustes → Accesibilidad → Texto a voz → idioma Alemán. En iPhone: Ajustes → Accesibilidad → Contenido leído → Voces → Alemán. Después recarga la página.";renderHomeLite()}
+setTimeout(()=>{voicesChecked=true;loadV();renderVoice()},2500);
+
+/* cobertura aproximada (ley de Zipf): ~100 palabras ≈ 50%, ~1000 ≈ 75% del alemán de cada día */
+function coverage(){const n=ALL().filter(w=>S.w[w.de]&&S.w[w.de].b>=2).length;return n<1?0:Math.min(95,Math.round(250*Math.log10(n+1))/10)}
+function covToday(){const c=coverage();if(!S.cov0||S.cov0.day!==today()){S.cov0={day:today(),v:c}}return{c,d:Math.round((c-S.cov0.v)*10)/10}}
+function renderHome(){dayCheck();{const cv=covToday();$("hCov").textContent=cv.c+"%"+(cv.d>0?"  (+"+cv.d+" hoy)":"");$("hCovBar").style.width=cv.c+"%"}
+ $("hStreak").textContent=S.streak+"🔥";$("hFreeze").textContent="días · 🧊"+S.freezes;
+ const L=lvl(),a=60*(L-1)**2,b=60*L**2;$("hLvl").textContent=L;$("hMast").textContent=mastCount();
+ renderGoal();
+ $("hLvlTxt").textContent="Nivel "+L+" → "+(L+1);$("hXp").textContent=S.xp+" XP";$("hLvlBar").style.width=((S.xp-a)/(b-a)*100)+"%";
+ const n=Math.min(S.unlocked,W.length);let k=0;for(let i=0;i<n;i++){const s=S.w[W[i].de];if(s&&s.b>=2)k++}
+ $("hBlockTxt").textContent=n>=W.length?"🏁 ¡Todas desbloqueadas!":"Palabras "+(n-STEP+1)+"–"+n+" · jefe al 80%";$("hBlockPct").textContent=Math.round(k/n*100)+"%";$("hBlock").style.width=Math.min(100,k/n/.8*100)+"%";
+ const wx=weekXp();let li=0;LEAGUES.forEach((l,i)=>{if(wx>=l[0])li=i});$("hLeague").textContent=LEAGUES[li][1]+" · "+wx+" XP esta semana";
+ $("hLeagueNext").textContent=LEAGUES[li+1]?"faltan "+(LEAGUES[li+1][0]-wx)+" para "+LEAGUES[li+1][1].split(" ").pop():"";
+ const ch=$("hChest");ch.classList.toggle("hidden",!S.inv.chests);ch.textContent="🎁 Tienes "+S.inv.chests+" cofre"+(S.inv.chests>1?"s":"")+" · ¡ábrelo!"+(S.inv.x2?"  ·  ⚡x2 listo":"");
+ const bo=$("hBoss");const br=bossReady();bo.classList.toggle("hidden",!br);bo.innerHTML="⚔️ ¡JEFE DEL BLOQUE "+(n/STEP)+"!<small>15 preguntas · solo 1 fallo · gana y desbloqueas 20 palabras</small>";
+ const dl=dueList().length,fl=Math.min(5,freshList().length);$("hSessTxt").textContent=(dl||fl)?"📬 "+Math.min(dl,12)+" repasos + ✨ "+fl+" nuevas · ~4 min":"Todo repasado ✔ · haz un modo libre o un tema";
+ $("hMis").innerHTML=S.mis.list.map(m=>{const d=misDef(m.id);if(!d)return"";return'<div class="mis'+(m.d?" done":"")+'"><span>'+(m.d?"✅":"⬜")+'</span><span class="t">'+esc(d.t)+'</span><span class="p">'+m.p+"/"+d.g+"</span></div>"}).join("");
+ {const F=W.filter(w=>w.c==="z"||w.c==="r");const fw=F[(dayDiff("2026-01-01",today())*7)%F.length];
+  $("hFunTxt").innerHTML='<b style="font-size:18px">'+dispH(fw)+'</b> = '+esc(fw.es)+(fw.lit?'<br><span class="small">😂 '+esc(fw.lit)+'</span>':"");$("hFun").onclick=()=>speak(disp(fw),true)}
+ let h=0;for(const c of today())h+=c.charCodeAt(0);$("hTip").textContent=TIPS[(h+dayDiff("2026-01-01",today()))%TIPS.length];
+ renderVoice();show("home")}
+
+/* ======================= MOTOR DE JUEGO ======================= */
+let G=null,tick=null;
+const MODES={
+ session:{name:"Sesión del día",timer:false},theme:{name:"Tema",timer:false},boss:{name:"Jefe",timer:false,lives:2},
+ racha:{name:"Racha",timer:true,lives:3},crono:{name:"Contrarreloj",crono:60},art:{name:"der/die/das",timer:true,lives:3},
+ zombie:{name:"Zombie Wörter"},fix:{name:"Repaso de fallos",timer:false},type:{name:"Escribir",count:12},listen:{name:"Escuchar",count:12},speak:{name:"Hablar",count:10},order:{name:"Ordenar frases",count:8},conj:{name:"Conjugar",count:15}};
+
+function exFor(w){const s=S.w[w.de],b=s?s.b:0,canListen=voiceOK()&&w.c!=="f";
+ if(b<=0)return{type:"mc",w};
+ if(b===1)return{type:canListen&&Math.random()<.35?"listen":"mcr",w};
+ if(b===2)return{type:isNoun(w)&&w.g!=="pl"&&Math.random()<.5?"art":"type",w};
+ if(b===3)return{type:"type",w};
+ return{type:rnd(["type","speak",canListen?"listen":"mcr","mcr"]),w}}
+
+function buildSession(words){const n=Date.now();let due,fresh;
+ if(words){due=words.filter(w=>S.w[w.de]&&S.w[w.de].seen&&S.w[w.de].due<=n);fresh=words.filter(w=>isNew(w.de)).slice(0,6)}
+ else{due=dueList();fresh=freshList().slice(0,5)}
+ due=due.slice(0,12);
+ if(due.length+fresh.length<8){const src=(words||seenList()).filter(w=>!due.includes(w)&&!fresh.includes(w)&&S.w[w.de]&&S.w[w.de].seen).sort((a,b)=>S.w[a.de].b-S.w[b.de].b);due=due.concat(src.slice(0,8-due.length-fresh.length))}
+ if(due.length+fresh.length<6&&!words){const more=freshList().slice(fresh.length,fresh.length+(6-due.length-fresh.length));fresh=fresh.concat(more)}
+ const q=[],rev=shuffle(due.map(exFor));
+ fresh.forEach((w,i)=>{q.push({type:"intro",w},{type:"mc",w});if(rev.length)q.push(rev.shift());if(rev.length&&i%2)q.push(rev.shift())});
+ q.push(...rev);
+ if(!words){if(q.length>4)q.splice(Math.floor(q.length*.5),0,{type:"order"});if(q.length>6)q.splice(Math.floor(q.length*.8),0,{type:"conj"})}
+ if(!q.length)q.push({type:"order"},{type:"conj"});return q}
+
+function buildBoss(){const block=W.slice(Math.max(0,S.unlocked-STEP),S.unlocked);const q=[];const ws=shuffle(block.slice()).slice(0,15);
+ ws.forEach((w,i)=>{const t=["mc","mcr","type",isNoun(w)&&w.g!=="pl"?"art":"mcr"][i%4];q.push({type:t,w})});return shuffle(q)}
+
+function start(mode,opt={}){const M=MODES[mode];
+ G={mode,M,score:0,combo:0,maxCombo:0,lives:M.lives||null,time:M.crono||null,q:[],idx:0,total:0,ok:0,ko:0,miss:[],recent:[],requeued:new Set(),
+  ex:null,answered:true,qTime:0,qMax:0,x2:false,artStreak:0,xp0:S.xp,lvl0:lvl(),mast0:mastCount(),theme:opt.theme||null,done:false};
+ if(S.inv.x2>0){S.inv.x2--;G.x2=true;setTimeout(()=>toast("⚡ ¡XP doble en esta partida!"),300)}
+ if(mode==="session")G.q=buildSession();
+ else if(mode==="theme"){const ws=ALL().filter(w=>w.c===opt.theme);G.q=buildSession(ws);if(!G.q.length)G.q=shuffle(ws.slice()).slice(0,12).map(exFor)}
+ else if(mode==="boss")G.q=buildBoss();
+ else if(mode==="fix")G.q=shuffle((opt.words||[]).slice()).map(w=>({type:"type",w}));
+ G.total=G.q.length||M.count||0;show("play");
+ clearInterval(tick);tick=setInterval(loopT,100);next()}
+
+function poolArt(){return poolMain().filter(w=>w.g&&w.g!=="pl")}
+function genEx(){const m=G.mode;
+ if(G.q.length){if(G.idx<G.q.length)return G.q[G.idx++];return null}
+ if(m==="racha"||m==="crono"){const w=pickW(poolMain(),G.recent);const d=S.dir==="mix"?(Math.random()<.5?"de":"es"):S.dir;return{type:d==="de"?"mc":"mcr",w}}
+ if(m==="art"){const p=poolArt();const w=pickW(p.length>=4?p:W.filter(x=>x.g&&x.g!=="pl").slice(0,40),G.recent);return{type:"art",w}}
+ if(G.idx>=M_count())return null;G.idx++;
+ if(m==="order")return{type:"order"};if(m==="conj")return{type:"conj"};
+ const sp=seenList().length>=8?seenList():poolMain();const w=pickW(m==="listen"?sp.filter(x=>x.c!=="f"):sp,G.recent);
+ return{type:m==="type"?"type":m==="listen"?"listen":"speak",w}}
+const M_count=()=>G.M.count||0;
+
+function next(){if(!G)return;$("pFb").innerHTML="";
+ if(G.lives!==null&&G.lives<=0)return end();
+ const ex=genEx();if(!ex)return end();
+ G.ex=ex;G.answered=false;if(ex.w){G.recent.push(ex.w.de);if(G.recent.length>5)G.recent.shift()}
+ G.qMax=0;
+ if(G.M.timer&&!S.set.relax&&ex.type!=="intro"){G.qMax=G.mode==="art"?Math.max(2.5,4.5-G.combo*.06):Math.max(4,8-Math.floor(G.combo/8)*.7);if(ex.type==="type")G.qMax+=6}
+ G.qTime=G.qMax;
+ R[ex.type](ex);hud()}
+
+function loopT(){if(!G||G.done)return;
+ if(G.time!==null&&!G.answered){G.time-=.1;if(G.time<=0){G.time=0;hud();return end()}}
+ if(G.qMax&&!G.answered){G.qTime-=.1;if(G.qTime<=0){finish(false,{timeout:true});return}}
+ hud()}
+
+function hud(){if(!G)return;
+ let left="";if(G.lives!==null)left="❤️".repeat(Math.max(0,G.lives))+"🖤".repeat(Math.max(0,(G.M.lives||0)-G.lives));
+ if(G.time!==null)left="⏱️ "+G.time.toFixed(1)+" s";
+ $("pLeft").textContent=left;
+ $("pMid").textContent=G.total?(Math.min(G.idx,G.total)+" / "+G.total):(G.M.name+(G.x2?" · ⚡x2":""));
+ $("pScore").textContent=G.score;
+ const mult=Math.min(5,1+Math.floor(G.combo/5));$("pCombo").textContent=G.combo>=3?"🔥 "+G.combo+" seguidas · x"+mult:"";
+ const t=document.querySelector("#pBox .tbar i");if(t){const p=G.time!==null?Math.min(100,G.time/60*100):G.qMax?G.qTime/G.qMax*100:100;t.style.width=p+"%";t.style.background=p<30?"var(--bad)":"var(--blue)"}
+ const tb=document.querySelector("#pBox .tbar");if(tb)tb.classList.toggle("hidden",!(G.time!==null||G.qMax))}
+
+/* ---------- renderizadores de ejercicios ---------- */
+function card(inner,spk){return'<div class="qcard">'+(spk?'<button class="spk" id="xSpk">🔊</button>':"")+inner+'<div class="tbar"><i></i></div></div>'}
+function bindSpk(t){const b=$("xSpk");if(b)b.onclick=()=>speak(t,true)}
+function optBtns(items,correct,label,cb){const box=document.createElement("div");box.className="opts";
+ shuffle(items).forEach(x=>{const b=document.createElement("button");b.className="opt";b.innerHTML=label(x);b.onclick=()=>{if(G.answered)return;const ok=x===correct;b.classList.add(ok?"ok":"bad");if(!ok)markCorrect(box,correct);cb(ok,x)};b._x=x;box.appendChild(b)});return box}
+function markCorrect(box,c){[...box.children].forEach(b=>{if(b._x===c)b.classList.add("ok")})}
+
+const R={
+ intro(ex){const w=ex.w,e=exampleFor(w);
+  $("pBox").innerHTML='<div class="qcard" style="border:2px solid var(--acc)"><div class="small">✨ PALABRA NUEVA</div><button class="spk" id="xSpk">🔊</button>'+
+   '<div class="word" style="margin-top:10px">'+dispH(w)+'</div><div class="esw" style="margin-top:6px;font-family:Fredoka">'+esc(w.es)+'</div>'+
+   (w.lit?'<div class="hint" style="color:var(--acc)">😂 '+esc(w.lit)+'</div>':"")+(w.g?'<div class="hint">'+esc(gRule(w))+'</div>':"")+
+   '<div id="xEx" class="hint" style="margin-top:12px">'+(e?'«'+esc(e[0])+'»<br>'+esc(e[1]):"")+'</div>'+
+   (!e&&SAMPLE?'<button class="mini" id="xAi">✨ Frase de ejemplo con IA</button>':"")+'</div>'+
+   '<button class="btn green" id="xGo">¡Entendido, pregúntame! ▶</button>';
+  bindSpk(disp(w));speak(disp(w));
+  const ai=$("xAi");if(ai)ai.onclick=async()=>{ai.disabled=true;ai.textContent="Pensando…";try{const r=await askJSON('Escribe UNA frase muy sencilla en alemán (nivel A1, máximo 7 palabras) que use la palabra "'+disp(w)+'" ('+w.es+'). Devuelve SOLO JSON: {"de":"frase","es":"traducción al español"}');
+   $("xEx").innerHTML="«"+esc(r.de)+"»<br>"+esc(r.es);ai.remove();speak(r.de)}catch(err){ai.textContent="No disponible ahora"}};
+  $("xGo").onclick=()=>{if(G.answered)return;G.answered=true;const s=ens(w.de);s.seen=1;s.due=Date.now();emit("newWord");if(w.c==="r")emit("loveWord");if(w.c==="z")emit("funWord");save();next()};G.answered=false},
+ mc(ex){const w=ex.w;const ds=distract(w,3,"es");
+  $("pBox").innerHTML=card('<div class="word">'+dispH(w)+'</div><div class="hint">¿Qué significa?'+(isNew(w.de)?" · ✨ nueva":"")+'</div>',true);bindSpk(disp(w));speak(disp(w));
+  $("pBox").appendChild(optBtns([w,...ds],w,x=>esc(x.es),ok=>finish(ok)))},
+ mcr(ex){const w=ex.w;const ds=distract(w,3,"de");
+  $("pBox").innerHTML=card('<div class="word esw">'+esc(w.es)+'</div><div class="hint">¿Cómo se dice en alemán?</div>',false);
+  $("pBox").appendChild(optBtns([w,...ds],w,x=>dispH(x),ok=>{finish(ok)}))},
+ listen(ex){const w=ex.w;const ds=distract(w,3,"es");
+  $("pBox").innerHTML=card('<div class="word" style="font-size:56px">🎧</div><button class="btn ghost sm" id="xRe" style="width:auto;display:inline-block;padding:8px 16px">🔊 Repetir</button><div class="hint">Escucha y elige el significado</div>',false);
+  $("xRe").onclick=()=>speak(disp(w),true);setTimeout(()=>speak(disp(w),true),250);
+  $("pBox").appendChild(optBtns([w,...ds],w,x=>esc(x.es),ok=>finish(ok)))},
+ art(ex){const w=ex.w;
+  $("pBox").innerHTML=card('<div class="word">'+esc(w.de)+'</div><div class="hint">'+esc(w.es)+' · ¿der, die o das?</div>',true);bindSpk(disp(w));
+  const box=document.createElement("div");box.className="opts arts";
+  ["m","f","n"].forEach(g=>{const b=document.createElement("button");b.className="opt bg-"+ART[g];b.textContent=ART[g];b._x=g;b.onclick=()=>{if(G.answered)return;const ok=g===w.g;b.classList.add(ok?"ok":"bad");if(!ok)markCorrect(box,w.g);finish(ok)};box.appendChild(b)});
+  $("pBox").appendChild(box)},
+ type(ex){const w=ex.w;
+  $("pBox").innerHTML=card('<div class="word esw">'+esc(w.es)+'</div><div class="hint">Escríbelo en alemán'+(isNoun(w)?" · pon el artículo para +5 ⭐":"")+'</div>',false)+
+   '<input class="txt" id="xIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(isNoun(w)?"der / die / das …":"…")+'"><div class="uml">'+["ä","ö","ü","ß"].map(c=>'<button data-c="'+c+'">'+c+"</button>").join("")+'</div>'+
+   '<div class="row"><button class="btn ghost sm" id="xSkip">🤷 No lo sé</button><button class="btn sm" id="xOk">Comprobar</button></div>';
+  const inp=$("xIn");setTimeout(()=>{try{inp.focus()}catch(e){}},50);umlBind($("pBox"),inp);
+  const go=()=>{if(G.answered)return;const r=checkType(w,inp.value);finish(r.ok,r)};
+  $("xOk").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};$("xSkip").onclick=()=>{if(!G.answered)finish(false,{skip:true})}},
+ speak(ex){const w=ex.w;
+  $("pBox").innerHTML=card('<div class="word esw">'+esc(w.es)+'</div><div class="hint">🗣️ Dilo EN VOZ ALTA en alemán'+(isNoun(w)?" (con artículo)":"")+'</div><div id="xHeard" class="hint"></div>',false)+
+   (DICT?'<button class="btn blue" id="xMic">🎤 Pulsa y habla</button>':"")+'<button class="btn ghost sm" id="xShow">👀 Ya lo dije · ver respuesta</button><div id="xSelf"></div>';
+  const reveal=()=>{if($("xSelf").innerHTML)return;$("xHeard").innerHTML+='<div style="margin-top:10px;font-size:26px;font-family:Fredoka;color:var(--txt)">'+dispH(w)+'</div>';speak(disp(w),true);
+   $("xSelf").innerHTML='<div class="row"><button class="btn red sm" id="xNo">❌ No me salió</button><button class="btn green sm" id="xYes">✅ Lo dije bien</button></div>';
+   $("xNo").onclick=()=>finish(false,{self:true});$("xYes").onclick=()=>finish(true,{self:true})};
+  $("xShow").onclick=reveal;
+  const mic=$("xMic");if(mic){let txt="",on=false;mic.onclick=()=>{
+   if(on){DICT.stop().catch(()=>{});return}
+   txt="";on=true;mic.textContent="⏹ Escuchando… (toca para parar)";
+   DICT.start().catch(err=>{on=false;mic.remove();reveal()});
+   dictH={partial:t=>{$("xHeard").textContent="Oigo: "+t},final:t=>{txt+=" "+t;$("xHeard").textContent="Oí: "+txt.trim()},
+    state:s=>{if(s==="listening"){on=true;return}on=false;mic.textContent="🎤 Pulsa y habla";if(txt.trim()&&!G.answered){const ok=norm(txt).includes(norm(w.de));if(ok){$("xHeard").textContent="Oí: "+txt.trim();finish(true,{heard:txt})}else{$("xHeard").textContent="Oí: «"+txt.trim()+"» 🤔";reveal()}}}}}}},
+ order(ex){const s=rnd(SENT);ex.s=s;const toks=s[0].replace(/[.!?]$/,"").split(" ").map(t=>t.replace(/,$/,""));ex.toks=toks;
+  $("pBox").innerHTML=card('<div class="word esw" style="font-size:24px">'+esc(s[1])+'</div><div class="hint">🧩 Ordena la frase en alemán · recuerda: verbo en 2ª posición</div>',false)+
+   '<div class="chips line" id="xLine"></div><div class="chips" id="xBank"></div><button class="btn sm" id="xOk">Comprobar</button>';
+  const line=$("xLine"),bank=$("xBank");
+  shuffle(toks.slice()).forEach(t=>{const c=document.createElement("button");c.className="chip";c.textContent=t;c.onclick=()=>{if(G.answered)return;(c.parentNode===bank?line:bank).appendChild(c)};bank.appendChild(c)});
+  $("xOk").onclick=()=>{if(G.answered)return;const got=[...line.children].map(c=>c.textContent);finish(got.join(" ")===toks.join(" "),{order:s})}},
+ conj(ex){const maxV=Math.min(VERBS.length,6+lvl()*2);const v=VERBS[Math.floor(Math.random()*maxV)];const pi=Math.floor(Math.random()*6);ex.v=v;ex.pi=pi;const corr=v[2][pi];
+  let forms=[...new Set(v[2])];while(forms.length<4){const o=rnd(VERBS)[2][pi];if(!forms.includes(o))forms.push(o)}
+  forms=shuffle(forms.filter(f=>f!==corr)).slice(0,3).concat([corr]);
+  $("pBox").innerHTML=card('<div class="word" style="font-size:32px">'+esc(PRON[pi].split(" / ")[0])+' <span style="color:var(--acc)">_____</span></div><div class="hint">'+esc(v[0])+' = '+esc(v[1])+' · ('+esc(PRON[pi])+')</div>',false);
+  $("pBox").appendChild(optBtns(forms,corr,x=>esc(x),ok=>finish(ok,{conj:PRON[pi].split(" / ")[0]+" "+corr})))}
+};
+function umlBind(root,inp){root.querySelectorAll(".uml button").forEach(b=>b.onclick=e=>{e.preventDefault();const c=b.dataset.c,p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+c+inp.value.slice(inp.selectionEnd??p);try{inp.focus();inp.setSelectionRange(p+1,p+1)}catch(e){}})}
+function checkType(w,val){let v=norm(val);let art=null;const parts=v.split(" ");
+ if(w.g&&["der","die","das"].includes(parts[0])&&parts.length>1){art=parts[0];v=parts.slice(1).join(" ")}
+ const t=norm(w.de);let ok=v===t,almost=false;if(!ok&&t.length>5&&lev(v,t)===1){ok=true;almost=true}
+ return{ok,almost,art,artOk:w.g?art===ART[w.g]:null,typed:val}}
+
+/* ---------- resolver respuesta ---------- */
+function finish(ok,info={}){if(!G||G.answered)return;G.answered=true;const ex=G.ex,w=ex.w,k=w?w.de:null;
+ G.undo={k,prev:k&&S.w[k]?JSON.stringify(S.w[k]):null,lives:G.lives,combo:G.combo,artStreak:G.artStreak};
+ const kind=ex.type;let pts=0,html="";
+ if(ok){G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);G.ok++;
+  const mult=Math.min(5,1+Math.floor(G.combo/5));pts=10*mult;if(kind==="type"&&info.artOk)pts+=5;if(G.x2)pts*=2;
+  G.score+=pts;addXp(pts);if(k)grade(k,true,kind);if(G.mode==="fix"){S.zb.coins++;pop("+1 🪙")}
+  if(G.mode==="crono")G.time=Math.min(99,G.time+2);
+  if(kind==="art"){G.artStreak++;emit("artStreak",G.artStreak)}
+  if(kind==="type")emit("typeOk");if(kind==="listen")emit("listenOk");if(kind==="conj")emit("conjOk");if(kind==="order")emit("orderOk");if(kind==="speak")emit("speakOk");
+  if(G.mode==="racha")emit("rachaOk",G.ok);emit("combo",G.combo);
+  sOk(G.combo);vib(18);pop("+"+pts+(mult>1?" x"+mult:""));
+  if(G.combo>0&&G.combo%10===0){confetti();toast("🔥 ¡"+G.combo+" seguidas! Imparable")}
+  if(w&&kind!=="listen"&&kind!=="mc"&&kind!=="art")speak(disp(w));
+  if(kind==="art")speak(disp(w));
+  if(kind==="type")html='<b>✅ '+dispH(w)+'</b>'+(info.almost?'<br>Casi perfecto: escribiste «'+esc(info.typed)+'»':"")+(w.g&&info.art&&!info.artOk?'<br>⚠️ Ojo con el artículo: es <b class="'+cls(w)+'">'+ART[w.g]+'</b>':"")+(info.artOk?'<br>⭐ ¡Con artículo correcto! +5':"");
+  if(kind==="order"){html='<b>✅ ¡Perfecto!</b><br>«'+esc(info.order[0])+'»';speak(info.order[0],true)}
+  if(kind==="conj"){html='<b>✅ '+esc(info.conj)+'</b>';speak(info.conj)}
+  if(kind==="speak"&&info.heard)html='<b>✅ ¡Te entendí!</b> '+dispH(w);
+  if(w&&w.lit){html=(html||'<b>✅ '+dispH(w)+'</b>')+'<br>😂 '+esc(w.lit)}
+  if(html)$("pFb").innerHTML='<div class="fb ok">'+html+"</div>";
+  save();hud();
+  setTimeout(()=>{if(G&&G.answered)next()},html?(kind==="order"?1600:1100):450);
+ }else{G.combo=0;G.ko++;if(kind==="art")G.artStreak=0;if(k)grade(k,false,kind);if(G.lives!==null)G.lives--;
+  sBad();vib([30,40,30]);
+  if(w&&!G.miss.includes(k))G.miss.push(k);
+  if(w&&G.q.length&&!G.requeued.has(k)&&G.mode!=="boss"){G.requeued.add(k);G.q.push({type:"mc",w});G.total=G.q.length}
+  if(w)speak(disp(w),true);
+  if(kind==="order"){html='<b>✖ Era:</b> «'+esc(info.order[0])+'»<br><span class="small">'+esc(info.order[1])+'</span>';speak(info.order[0],true)}
+  else if(kind==="conj")html='<b>✖ Es:</b> '+esc(info.conj);
+  else if(w){html=(info.timeout?"⏰ ¡Tiempo! ":"")+'<b>'+dispH(w)+'</b> = '+esc(w.es);
+   if(kind==="type"&&info.typed!==undefined&&!info.skip)html+='<br><span class="small">Escribiste: «'+esc(info.typed||"…")+'»</span>';
+   if(w.g&&(kind==="art"||kind==="type"||kind==="mcr"))html+='<br>'+esc(gRule(w));
+   const e=exampleFor(w);if(e)html+='<br><span class="small">«'+esc(e[0])+'» · '+esc(e[1])+'</span>'}
+  const canUndo=["mc","mcr","art","listen","conj"].includes(kind)&&!info.timeout;
+  $("pFb").innerHTML='<div class="fb bad">'+html+'</div><div class="row">'+(canUndo?'<button class="btn ghost sm" id="fUndo">😅 La sabía (toqué mal)</button>':"")+'<button class="btn sm" id="fNext">Continuar ▶</button></div>';
+  if(canUndo)$("fUndo").onclick=undo;$("fNext").onclick=()=>{clearTimeout(G.autoT);next()};
+  save();hud();
+  if(G.mode==="crono"||G.mode==="racha"||G.mode==="art")G.autoT=setTimeout(()=>{if(G&&G.answered&&$("fNext"))next()},2200)}}
+
+function undo(){if(!G||!G.undo)return;clearTimeout(G.autoT);const u=G.undo;
+ if(u.k){if(u.prev)S.w[u.k]=JSON.parse(u.prev);else delete S.w[u.k];grade(u.k,true,G.ex.type);G.miss=G.miss.filter(x=>x!==u.k);
+  if(G.requeued.has(u.k)&&G.q.length){G.q.pop();G.requeued.delete(u.k);G.total=G.q.length}}
+ G.lives=u.lives;G.combo=u.combo;G.artStreak=u.artStreak;G.ko--;G.ok++;S.stats.ko--;save();toast("👍 Corregido, sin penalización");next()}
+
+/* ---------- fin de partida ---------- */
+function end(){if(!G||G.done)return;G.done=true;clearInterval(tick);clearTimeout(G.autoT);const m=G.mode;let chests=0,title="";
+ const complete=(m==="session"||m==="theme"||m==="boss"||G.M.count)&&G.lives!==0&&G.idx>=G.total;
+ if(G.ok>0){streakDone()}
+ if(m==="crono")emit("cronoScore",G.score);
+ if(m==="session"&&complete)emit("session");
+ if(m==="boss"){if(G.lives>0){S.unlocked=Math.min(W.length,S.unlocked+STEP);chests=2;title="⚔️ ¡JEFE DERROTADO!"}else title="💀 El jefe ganó esta vez"}
+ else if(complete||G.ok>=8)chests=1;
+ chests=0;
+ const rec=G.score>(S.best[m]||0);if(rec)S.best[m]=G.score;
+ const L=S.log[today()]||(S.log[today()]={xp:0,m:0});L.m=mastCount();
+ const ks=Object.keys(S.log).sort();while(ks.length>60)delete S.log[ks.shift()];
+ save();
+ if(!title)title=rec&&G.score>0?"🏆 ¡Nuevo récord!":m==="crono"?"⏱️ ¡Tiempo!":G.lives===0?"💀 ¡Sin vidas!":"🎉 ¡Completado!";
+ $("oTitle").textContent=title;$("oScore").textContent=G.score;
+ const tot=G.ok+G.ko,b=[["✅",G.ok+" aciertos"+(tot?" ("+Math.round(G.ok/tot*100)+"%)":"")],["🔥","combo máx. "+G.maxCombo],["⭐","+"+(S.xp-G.xp0)+" XP"],["📅",S.streak+" días seguidos"]];
+ if(mastCount()>G.mast0)b.push(["🥇","+"+(mastCount()-G.mast0)+" dominadas"]);
+ if(chests)b.push(["🎁","+"+chests+" cofre"+(chests>1?"s":"")]);
+ if(lvl()>G.lvl0)b.push(["🆙","¡Subes a nivel "+lvl()+"!"]);
+ if(m==="boss"&&G.lives>0)b.push(["🔓","+20 palabras nuevas"]);
+ $("oBadges").innerHTML=b.map(x=>'<span class="badge">'+x[0]+" "+esc(x[1])+"</span>").join("");
+ const by=BY();$("oMiss").innerHTML=G.miss.length?G.miss.map(k=>{const w=by[k];return w?'<div class="li" data-s="'+esc(disp(w))+'"><span class="d">'+dispH(w)+'</span><span class="r">'+esc(w.es)+' 🔊</span></div>':""}).join(""):'<div class="li">¡Ningún fallo! 🎉</div>';
+ $("oMiss").querySelectorAll("[data-s]").forEach(e=>e.onclick=()=>speak(e.dataset.s,true));
+ if(G.score>0&&(rec||chests))confetti();if(rec||chests)sWin();
+ $("oFix").classList.add("hidden");$("oAgain").textContent="¡Otra! ⚡";$("oAgain").onclick=()=>m==="theme"?start("theme",{theme:G.theme}):start(m);
+ if(m==="fix"){$("oAgain").textContent="🧟 Volver a la fortaleza";$("oAgain").onclick=renderZset}
+ show("over")}
+
+/* ---------- cofres ---------- */
+function openChest(){if(!S.inv.chests)return;S.inv.chests--;const r=Math.random();let icon,txt;
+ if(r<.08){addXp(150);icon="💰";txt="¡JACKPOT! +150 XP"}
+ else if(r<.20){S.inv.x2++;icon="⚡";txt="XP DOBLE para tu próxima partida"}
+ else if(r<.35){if(S.freezes<3){S.freezes++;icon="🧊";txt="Congelador de racha (te salva un día sin jugar)"}else{addXp(60);icon="⭐";txt="+60 XP (ya tienes 3 congeladores)"}}
+ else if(r<.55){addXp(15);icon="📜";txt="Secreto del alemán:<br><span style=\"font-size:15px;font-weight:400;font-family:Inter\">"+esc(rnd(TIPS))+"</span><br>+15 XP"}
+ else{const x=10*(2+Math.floor(Math.random()*7));addXp(x);icon="⭐";txt="+"+x+" XP"}
+ save();
+ $("mBox").innerHTML='<div class="chest shake" id="cIc">🎁</div><h2 id="cTx">Abriendo…</h2><button class="btn hidden" id="cOk">¡Genial!</button>';$("modal").classList.remove("hidden");beep(300,.5,"square",.03);
+ setTimeout(()=>{$("cIc").classList.remove("shake");$("cIc").textContent=icon;$("cTx").innerHTML=txt;$("cOk").classList.remove("hidden");confetti();sWin();vib(60)},900);
+ $("mBox").onclick=e=>{if(e.target.id==="cOk"){$("modal").classList.add("hidden");renderHome()}}}
+
+/* ---------- palabras ---------- */
+let wFilter="all";
+function renderWords(){const F=[["all","Todas"],["new","Sin ver"],["learn","🥉🥈 Aprendiendo"],["mast","🥇 Dominadas"],["hard","😬 Difíciles"]].concat(Object.keys(THEMES).map(k=>["t:"+k,THEMES[k][0]]));
+ $("wFilters").innerHTML=F.map(f=>'<button data-f="'+f[0]+'" class="'+(wFilter===f[0]?"on":"")+'">'+esc(f[1])+"</button>").join("");
+ $("wFilters").querySelectorAll("button").forEach(b=>b.onclick=()=>{wFilter=b.dataset.f;renderWords()});
+ const q=norm($("wSearch").value||"");const unl=new Set(unlockedList().map(w=>w.de));
+ let list=ALL().filter(w=>{const s=S.w[w.de];
+  if(q&&!norm(w.de).includes(q)&&!norm(w.es).includes(q))return false;
+  if(wFilter==="new")return isNew(w.de);if(wFilter==="learn")return s&&s.seen&&!isMast(w.de);if(wFilter==="mast")return isMast(w.de);
+  if(wFilter==="hard")return s&&s.ko>=2;if(wFilter.startsWith("t:"))return w.c===wFilter.slice(2);return true});
+ if(wFilter==="hard")list.sort((a,b)=>S.w[b.de].ko-S.w[a.de].ko);
+ $("wCount").textContent=list.length+" palabras";
+ $("wList").innerHTML=list.map(w=>{const lk=!unl.has(w.de)&&isNew(w.de);const isC=w.c==="m";
+  return'<div class="li'+(lk?" lockd":"")+'" data-s="'+esc(disp(w))+'"><span class="d">'+dispH(w)+'</span><span class="r">'+esc(w.es)+" "+(lk?"🔒":medal(w.de)+(resting(w)?" 😴":""))+(isC?' <button class="mini" data-del="'+esc(w.de)+'">🗑</button>':"")+"</span></div>"}).join("");
+ $("wList").querySelectorAll("[data-s]").forEach(e=>e.onclick=ev=>{if(ev.target.dataset.del)return;speak(e.dataset.s,true)});
+ $("wList").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{S.custom=S.custom.filter(w=>w.de!==b.dataset.del);delete S.w[b.dataset.del];save();renderWords()});
+ show("words")}
+$("wSearch").oninput=()=>renderWords();
+$("cAdd").onclick=()=>{const de=$("cDe").value.trim(),es=$("cEs").value.trim(),g=$("cG").value;if(!de||!es)return toast("Rellena alemán y español");
+ if(ALL().some(w=>w.de===de))return toast("Esa palabra ya está");S.custom.push({de,es,c:"m",g});$("cDe").value="";$("cEs").value="";save();toast("⭐ Añadida a «Mis palabras»");renderWords()};
+
+/* ---------- progreso ---------- */
+function renderStats(){setTimeout(renderAtt,0);const days=[];for(let i=13;i>=0;i--){const d=dayStr(-i);days.push([d,S.log[d]||{xp:0,m:0}])}
+ const mx=Math.max(50,...days.map(d=>d[1].xp));const Wd=320,H=130;let svg='<svg viewBox="0 0 '+Wd+' '+(H+22)+'" width="100%">';
+ days.forEach(([d,L],i)=>{const bw=Wd/14-4,x=i*(Wd/14)+2,h=L.xp/mx*H;svg+='<rect x="'+x+'" y="'+(H-h)+'" width="'+bw+'" height="'+h+'" rx="4" fill="'+(d===today()?"#ffce3a":"#5ab0ff")+'"/>';
+  const dn=["D","L","M","X","J","V","S"][new Date(d+"T12:00").getDay()];svg+='<text x="'+(x+bw/2)+'" y="'+(H+16)+'" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">'+dn+"</text>";
+  if(L.xp)svg+='<text x="'+(x+bw/2)+'" y="'+(H-h-3)+'" font-size="8" text-anchor="middle" fill="currentColor" opacity=".7">'+L.xp+"</text>"});
+ $("sChart").innerHTML=svg+"</svg>";
+ $("sSeen").textContent=seenList().length;const t=S.stats.ok+S.stats.ko;$("sAcc").textContent=t?Math.round(S.stats.ok/t*100)+"%":"–";$("sBest").textContent=S.bestStreak+"🔥";
+ const c={"🥉":0,"🥈":0,"🥇":0};seenList().forEach(w=>{const m=medal(w.de);if(c[m]!==undefined)c[m]++});
+ $("sMedals").innerHTML='<div class="row"><div class="stat"><b>'+c["🥉"]+'</b><small>🥉 bronce</small></div><div class="stat"><b>'+c["🥈"]+'</b><small>🥈 plata</small></div><div class="stat"><b>'+c["🥇"]+'</b><small>🥇 oro</small></div></div><p class="small">Total: '+ALL().length+' palabras · desbloqueadas '+Math.min(S.unlocked,W.length)+'</p>';
+ $("sRec").innerHTML=Object.keys(MODES).filter(k=>k!=="fix").map(k=>'<div class="set"><span>'+MODES[k].name+'</span><b>'+(S.best[k]||0)+"</b></div>").join("");
+ const by=BY();const hard=Object.entries(S.w).filter(([k,s])=>s.ko>0&&by[k]).sort((a,b)=>b[1].ko-a[1].ko).slice(0,8);
+ $("sHard").innerHTML=hard.length?hard.map(([k,s])=>'<div class="li" data-s="'+esc(disp(by[k]))+'"><span class="d">'+dispH(by[k])+'</span><span class="r">'+esc(by[k].es)+" · ✖"+s.ko+"</span></div>").join(""):'<p class="small">Aún nada. ¡Sigue jugando!</p>';
+ $("sHard").querySelectorAll("[data-s]").forEach(e=>e.onclick=()=>speak(e.dataset.s,true));
+ show("stats")}
+
+/* ---------- temas ---------- */
+function renderThemes(){const L=lvl();
+ $("tList").innerHTML=Object.entries(THEMES).map(([k,[n,req]])=>{const ws=ALL().filter(w=>w.c===k);const m=ws.filter(w=>isMast(w.de)).length,sn=ws.filter(w=>!isNew(w.de)).length;const lock=L<req||!ws.length;
+  return'<button class="mode" data-t="'+k+'" style="width:100%;text-align:left;margin:6px 0;display:block;padding:12px 14px'+(lock?";opacity:.45":"")+'"><div class="between"><span>'+n+'</span><span class="small">'+(L<req?"🔒 nivel "+req:!ws.length?"añade palabras":sn+"/"+ws.length+" vistas · 🥇"+m)+'</span></div><div class="bar b3"><i style="width:'+(ws.length?sn/ws.length*100:0)+'%"></i></div></button>'}).join("");
+ $("tList").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const k=b.dataset.t,req=THEMES[k][1];if(lvl()<req)return toast("🔒 Llega a nivel "+req+" para desbloquearlo");
+  if(!ALL().some(w=>w.c===k))return toast("Añade tus palabras en 📖 Palabras");start("theme",{theme:k})});
+ show("themes")}
+
+/* ---------- charla con IA ---------- */
+const SCEN=[["🙋 Presentarme","El alumno se presenta: nombre, de dónde es, a qué se dedica."],["🎮 Videojuegos","Charláis sobre videojuegos: a qué juega, juegos favoritos, ganar y perder."],
+ ["🍺 En el bar","Estáis en un bar en Alemania: Lena es la camarera, el alumno pide bebida y comida y paga."],["💻 En el trabajo","Lena es una compañera de trabajo: hablan de la oficina, reuniones y proyectos."],
+ ["💼 Entrevista de trabajo","Lena es la responsable de personal de un hotel en Alemania y entrevista al alumno para un puesto de mantenimiento: experiencia, horarios, por qué quiere el trabajo."],
+ ["❤️ Frases para tu pareja","Lena es una amiga alemana que enseña al alumno frases bonitas y cariñosas para sorprender a su novia, y le pregunta cómo es ella."],
+ ["🎉 Conocer a alguien","El alumno conoce a una persona alemana en una fiesta: nombre, de dónde es, a qué se dedica, hobbies (videojuegos, viajar)."],
+ ["🚆 Pedir direcciones","El alumno está perdido en una ciudad alemana y pide cómo llegar a la estación."],["👨‍👩‍👧 La familia","Hablan de la familia, hijos, hermanos y planes de fin de semana."]];
+let CH={scen:0,msgs:[],busy:false};
+async function askJSON(prompt){if(!SAMPLE)throw new Error("no");let r;
+ try{if(typeof SAMPLE.json==="function"){r=await SAMPLE.json(prompt,{modelTier:"quick"});if(typeof r==="string")r=JSON.parse(r);if(r&&typeof r==="object"&&!r.value)return r;if(r&&r.value)return r.value}}catch(e){if(e&&(e.code==="not_granted"||e.code==="rate_limited"))throw e}
+ const t=await SAMPLE(prompt,{modelTier:"quick"});const m=(t.text||"").match(/\{[\s\S]*\}/);if(!m)throw new Error("parse");return JSON.parse(m[0])}
+function chatSys(){return'Eres "Lena", una compañera de conversación de alemán, simpática y divertida. El alumno es hispanohablante de España, nivel A1-A2, y le encantan los videojuegos. Escenario: '+SCEN[CH.scen][1]+
+ '\nReglas: responde en alemán MUY sencillo (frases cortas, palabras frecuentes, presente), máximo 2 frases, y termina con una pregunta fácil para que siga hablando. Si el último mensaje del alumno tiene errores, explica la corrección en español de forma breve y amable, mostrando la frase correcta. Si escribe en español, dile cómo se dice en alemán. Si está bien, felicítalo brevemente en "fix".'+
+ '\nDevuelve SOLO un objeto JSON válido: {"de":"tu respuesta en alemán","es":"traducción al español","fix":"corrección o felicitación breve en español, o cadena vacía","words":[{"de":"palabra útil (con artículo si es sustantivo)","es":"traducción"}]} con 0 a 3 palabras útiles.'}
+function chatPrompt(){let p=chatSys()+"\n\nConversación hasta ahora:\n";CH.msgs.forEach(m=>{p+=(m.me?"Alumno: "+m.text:"Lena: "+m.de)+"\n"});
+ p+=CH.msgs.length?"\nResponde ahora como Lena al último mensaje del alumno.":"\nEmpieza tú la conversación con un saludo y una pregunta.";return p}
+function renderChat(){$("chScen").innerHTML=SCEN.map((s,i)=>'<button data-i="'+i+'" class="'+(i===CH.scen?"on":"")+'">'+s[0]+"</button>").join("");
+ $("chScen").querySelectorAll("button").forEach(b=>b.onclick=()=>{CH={scen:+b.dataset.i,msgs:[],busy:false};renderChat();chatTurn()});
+ $("chMsgs").innerHTML=CH.msgs.map((m,i)=>m.me?'<div class="msg me">'+esc(m.text)+"</div>":'<div class="msg ai"><b>'+esc(m.de)+'</b> <button class="mini" data-sp="'+i+'">🔊</button><button class="mini" data-tr="'+i+'">ES</button><div class="es'+(m.showEs?"":" hidden")+'">'+esc(m.es||"")+"</div>"+(m.fix?'<div class="fix">✏️ '+esc(m.fix)+"</div>":"")+
+  (m.words&&m.words.length?'<div>'+m.words.map((w,j)=>'<button class="mini" data-add="'+i+"_"+j+'">➕ '+esc(w.de)+" = "+esc(w.es)+"</button>").join("")+"</div>":"")+"</div>").join("")+(CH.busy?'<div class="msg ai">✍️ Lena está escribiendo…</div>':"");
+ const box=$("chMsgs");box.scrollTop=box.scrollHeight;
+ box.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>speak(CH.msgs[+b.dataset.sp].de,true));
+ box.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{const m=CH.msgs[+b.dataset.tr];m.showEs=!m.showEs;renderChat()});
+ box.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const[i,j]=b.dataset.add.split("_").map(Number);const w=CH.msgs[i].words[j];let de=w.de.trim(),g="";const mm=de.match(/^(der|die|das)\s+(.+)$/i);
+  if(mm){g={der:"m",die:"f",das:"n"}[mm[1].toLowerCase()];de=mm[2]}if(ALL().some(x=>x.de===de))return toast("Ya la tienes");S.custom.push({de,es:w.es,c:"m",g});save();b.disabled=true;b.textContent="✔ añadida";toast("⭐ Añadida a Mis palabras")})}
+async function chatTurn(){if(CH.busy)return;CH.busy=true;renderChat();
+ try{const r=await askJSON(chatPrompt());CH.msgs.push({de:String(r.de||"…"),es:String(r.es||""),fix:String(r.fix||""),words:Array.isArray(r.words)?r.words.slice(0,3):[]});speak(String(r.de||""))}
+ catch(e){CH.msgs.push({de:"(Lena no puede responder ahora"+(e&&e.code==="rate_limited"?": espera un momento":"")+")",es:"",fix:"",words:[]})}
+ CH.busy=false;renderChat()}
+function chatSend(){const v=$("chIn").value.trim();if(!v||CH.busy)return;CH.msgs.push({me:true,text:v});$("chIn").value="";emit("chat");save();chatTurn()}
+$("chSend").onclick=chatSend;$("chIn").onkeydown=e=>{if(e.key==="Enter")chatSend()};
+$("chUml").innerHTML=["ä","ö","ü","ß"].map(c=>'<button data-c="'+c+'">'+c+"</button>").join("");umlBind($("chUml"),$("chIn"));
+$("chNew").onclick=()=>{CH={scen:CH.scen,msgs:[],busy:false};renderChat();chatTurn()};
+$("chMic").onclick=()=>{if(!DICT)return;const b=$("chMic");if(b.textContent.startsWith("⏹")){DICT.stop().catch(()=>{});return}
+ dictH={partial:t=>{b.textContent="⏹ "+t.slice(-20)},final:t=>{$("chIn").value=($("chIn").value+" "+t).trim()},state:s=>{if(s!=="listening")b.textContent="🎤 Dictar"}};
+ DICT.start().catch(()=>{b.classList.add("hidden")})};
+function openChat(){if(!SAMPLE){toast("La charla con IA no está disponible en esta vista");return}show("chat");renderChat();if(!CH.msgs.length)chatTurn()}
+
+/* ---------- ajustes ---------- */
+function renderSettings(){renderGoalSettings();const T=[["relax","🧘 Modo tranquilo (sin cuenta atrás)"],["big","🔠 Letra grande"],["snd","🔔 Sonidos"],["vib","📳 Vibración"],["voice","🗣️ Leer palabras en voz alta"],["light","☀️ Tema claro"]];
+ $("stToggles").innerHTML=T.map(t=>'<div class="set"><span>'+t[1]+'</span><button class="sw'+(S.set[t[0]]?" on":"")+'" data-k="'+t[0]+'"></button></div>').join("");
+ $("stToggles").querySelectorAll(".sw").forEach(b=>b.onclick=()=>{S.set[b.dataset.k]=!S.set[b.dataset.k];applySet();save();renderSettings()});
+ document.querySelectorAll("#dirT button").forEach(b=>{b.classList.toggle("on",b.dataset.d===S.dir);b.onclick=()=>{S.dir=b.dataset.d;save();renderSettings()}});
+ renderVoice();setSync($("hSync").textContent);show("settings")}
+$("stTest").onclick=()=>speak("Guten Morgen! Wie geht's?",true);
+$("stExport").onclick=()=>{try{$("stCode").value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));toast("Código generado: cópialo y guárdalo")}catch(e){toast("No se pudo generar")}};
+$("stCopy").onclick=()=>{const v=$("stCode").value;if(!v)return toast("Primero genera el código");try{navigator.clipboard.writeText(v).then(()=>toast("📋 Copiado")).catch(()=>{$("stCode").select();toast("Selecciona y copia manualmente")})}catch(e){toast("Selecciona y copia manualmente")}};
+$("stImport").onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($("stCode").value.trim()))));if(!o||!o.w)throw 0;S=Object.assign(defaults(),o);S.set=Object.assign(defaults().set,S.set||{});save();applySet();toast("📥 ¡Progreso recuperado!");renderHome()}catch(e){toast("Código no válido")}};
+let resetArm=0;$("stReset").onclick=()=>{if(Date.now()-resetArm>4000){resetArm=Date.now();$("stReset").textContent="¿Seguro? Pulsa otra vez para BORRAR";return}S=defaults();save();applySet();$("stReset").textContent="Borrar todo mi progreso";toast("Progreso borrado");renderHome()};
+
+/* ---------- efectos ---------- */
+function pop(t){const d=document.createElement("div");d.className="pop";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),900)}
+let toastT;function toast(t){const o=document.querySelector(".toast");if(o)o.remove();const inGame=!$("zomb").classList.contains("hidden")||!$("play").classList.contains("hidden");const d=document.createElement("div");d.className="toast"+(inGame?" top":"");d.textContent=t;d.onclick=()=>d.remove();document.body.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),inGame?1700:2600)}
+const cv=$("cf"),cx=cv.getContext("2d");let P=[],raf=null;
+function confetti(){cv.width=innerWidth;cv.height=innerHeight;for(let k=0;k<100;k++)P.push({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*13,vy:-Math.random()*13-3,c:["#ffce3a","#3ddc84","#5ab0ff","#ff5470","#a97bff"][k%5],r:Math.random()*6+3,l:95});if(!raf)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l-->0);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r,p.r*.6)});raf=P.length?requestAnimationFrame(loop):null;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+
+/* ======================= 🧟 ZOMBIE WÖRTER · TOWER DEFENSE INFINITO ======================= */
+const GCOL={m:"#5ab0ff",f:"#ff6b8a",n:"#3ddc84",pl:"#c9a7ff"};
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+/* Las mejoras permanentes de poder se eliminaron: el juego no se vuelve más fácil con el tiempo.
+   Lo que se desbloquea con 🪙 es solo visual. Las torres nuevas se desbloquean APRENDIENDO palabras. */
+const OLD_UP_COST={wall:30,core:35,start:25,slow:40,hint:25,bomb:60,aim:45,tower:120};
+const TREQ={ice:["l",0],smith:["l",0],fire:["l",15],oracle:["l",30],mine:["l",50],tesla:["l",80],cannon:["m",10]};
+const learnedCount=()=>ALL().filter(w=>S.w[w.de]&&S.w[w.de].b>=2).length;
+function treqOk(k){const [t,n]=TREQ[k];return(t==="l"?learnedCount():mastCount())>=n}
+function treqTxt(k){const [t,n]=TREQ[k];return t==="l"?"aprende "+n+" palabras 🥉 (llevas "+learnedCount()+")":"domina "+n+" palabras 🥇 (llevas "+mastCount()+")"}
+const SKINS={
+ castle:{castle:["🏰 Castillo",0,"🏰"],viking:["🛖 Aldea vikinga",200,"🛖"],japan:["🏯 Fortaleza japonesa",300,"🏯"],arena:["🏟️ Coliseo",400,"🏟️"],rocket:["🚀 Base espacial",500,"🚀"]},
+ fx:{goo:["🟢 Baba zombi",0,["#7ed957","#c6ff7a"],4],stars:["✨ Estrellas",200,["#ffd700","#fff6a0","#ffffff"],4],pixel:["👾 Píxeles retro",240,["#ff5470","#5ab0ff","#ffce3a"],7],fireworks:["🎆 Fuegos artificiales",360,["#ff5470","#ffce3a","#3ddc84","#5ab0ff","#c9a7ff"],4]},
+ sky:{night:["🌙 Noche",0,["#0a1220","#10241a","#1b3322"]],aurora:["🌌 Aurora boreal",300,["#06142a","#123a3a","#2a1f4a"]],volcano:["🌋 Volcán",300,["#2a0808","#3a160c","#2a1a10"]],snow:["❄️ Nevada",360,["#1a2436","#26364a","#3a4a5a"]]},
+ weapon:{gun:["🔫 Pistola",0,"🔫","#fff3a0"],bow:["🏹 Arco",200,"🏹","#e8c38a"],wand:["🪄 Varita mágica",300,"🪄","#d3b5ff"],fire:["🔥 Lanzallamas",400,"🔥","#ff8a3a"],bolt:["⚡ Rayo",500,"⚡","#7fd4ff"]},
+ zpack:{classic:["🧟 Zombis clásicos",0,["🧟","🧟‍♂️","🧟‍♀️"],"🏃","🧌","👻"],halloween:["🎃 Halloween",300,["🎃","💀","🧛"],"🦇","👹","👻"],alien:["👽 Ataque alien",300,["👽","👾","🤖"],"🛸","🐙","🌀"],beast:["🐺 Bestias salvajes",400,["🐺","🦂","🐗"],"🐆","🦖","🦉"]},
+ wall:{wood:["🪵 Muralla de madera",0,"#8a6239","#5e4128"],stone:["🪨 Muralla de piedra",240,"#8d8f99","#5a5c66"],ice:["🧊 Muralla de hielo",360,"#9fe3ff","#4f9fc6"],gold:["👑 Muralla de oro",600,"#f2c94c","#a8801f"]}};
+const TOWERS={ice:["❄️","Torre de hielo","ralentiza a los zombis de su tramo",75],fire:["🔥","Torre de fuego","empuja hacia atrás a los que muerden su tramo",90],
+ smith:["🔨","Taller","repara su tramo y los vecinos durante la noche",80],oracle:["🔮","Oráculo","ver la palabra tocando un zombi de su tramo no penaliza",70],
+ tesla:["⚡","Bobina Tesla","aturde a todos los zombis cada cierto tiempo",135],mine:["💰","Mina de oro","+8 🔶 por nivel cada amanecer",60],
+ cannon:["🎯","Cañón veterano","dispara solo a palabras que ya dominas (🥈 o más)",120]};
+const SEG=6;const tUp=(t,l)=>Math.round(TOWERS[t][3]*Math.pow(1.8,l));
+let Z=null,zRaf=null,zCtx=null;
+function zbFix(){const d=defaults().zb;S.zb=Object.assign(d,S.zb||{});
+ if(S.zb.up&&!S.zb.refunded){let r=0;for(const k in S.zb.up){const l=+S.zb.up[k]||0;for(let i=0;i<l;i++)r+=(OLD_UP_COST[k]||0)*(i+1)}S.zb.refunded=true;if(r>0){S.zb.coins+=r;setTimeout(()=>toast("🪙 Te devolvemos "+r+" monedas de las antiguas mejoras de poder"),800)}}
+ S.zb.up={};S.zb.skin=Object.assign({weapon:"gun",zpack:"classic",wall:"wood",castle:"castle",fx:"goo",sky:"night"},S.zb.skin||{});
+ if(!Array.isArray(S.zb.owned))S.zb.owned=[];["gun","classic","wood","castle","goo","night"].forEach(x=>{if(!S.zb.owned.includes(x))S.zb.owned.push(x)});
+ S.zb.bestBy=Object.assign({easy:0,normal:0,hard:0},S.zb.bestBy||{})}
+zbFix();
+function zPool(cat){if(cat!=="all")return ALL().filter(w=>w.c===cat);
+ const m=new Map();poolMain().forEach(w=>m.set(w.de,w));const target=Math.min(W.length,Math.max(40,Math.round(m.size*1.3)));
+ for(const w of W){if(m.size>=target)break;m.set(w.de,w)}return[...m.values()]}
+/* "bolsa" de palabras: salen todas antes de repetir; las falladas vuelven pronto */
+function zRefill(){const act=Z.pool.filter(w=>!resting(w));const nb=shuffle((act.length>=6?act:Z.pool).slice());const rc=new Set(Z.recent);nb.sort((x,y)=>(rc.has(x.de)?1:0)-(rc.has(y.de)?1:0));Z.bag=Z.bag.concat(nb)}
+function zBagPick(pred){const alive=new Set(Z.en.map(e=>e.w.de));const f=()=>Z.bag.findIndex(w=>pred(w)&&!alive.has(w.de));
+ if(!Z.bag.length)zRefill();let i=f();if(i<0){zRefill();i=f()}return i<0?null:Z.bag.splice(i,1)[0]}
+function renderZset(){zbFix();const zb=S.zb;
+ $("zsBest").textContent=zb.best;$("zsCoins").textContent=zb.coins;$("zsKills").textContent=zb.kills;
+ document.querySelectorAll("#zDiff button").forEach(b=>{b.classList.toggle("on",b.dataset.d===zb.diff);b.onclick=()=>{zb.diff=b.dataset.d;save();renderZset()}});
+ $("zDiffTxt").textContent={easy:"Toca la traducción correcta del zombi más cercano. Ideal para palabras nuevas.",normal:"Escribe la palabra en alemán. El artículo es opcional (+5 ⭐ si lo pones).",hard:"Escribe la palabra y, si es sustantivo (los que van en Mayúscula), OBLIGATORIO con der/die/das: «der Hund». Zombis más rápidos, más puntos y oro."}[zb.diff];
+ document.querySelectorAll("#zKbh button").forEach(b=>{b.classList.toggle("on",+b.dataset.v===(S.set.kbh||.52));b.onclick=()=>{S.set.kbh=+b.dataset.v;save();renderZset()}});
+ const cats=[["all","🌍 Todas mis palabras"]].concat(Object.keys(THEMES).filter(k=>ALL().some(w=>w.c===k)).map(k=>[k,THEMES[k][0]]));
+ $("zCats").innerHTML=cats.map(c=>'<button data-c="'+c[0]+'" class="'+(zb.cat===c[0]?"on":"")+'">'+esc(c[1])+"</button>").join("");
+ $("zCats").querySelectorAll("button").forEach(b=>b.onclick=()=>{zb.cat=b.dataset.c;save();renderZset()});
+ const p=zPool(zb.cat),rest=p.filter(resting).length;
+ $("zAvail").textContent="🧟 "+(p.length-rest)+" palabras en juego"+(rest?" · 😴 "+rest+" en descanso (ya las escribes bien)":"")+(p.length-rest<6?" · ⚠️ pocas palabras: se repetirán":"");
+ $("zShop").innerHTML='<p class="sub">Las torres nuevas no se compran: se desbloquean aprendiendo. Cuanto más alemán sabes, más estrategias tienes.</p>'+Object.entries(TOWERS).map(([k,v])=>{const ok=treqOk(k);
+  return'<div class="shop"><span class="t">'+v[0]+" "+v[1]+"<small>"+v[2]+'</small></span><span class="small" style="max-width:120px;text-align:right">'+(ok?"✅ disponible":"🔒 "+treqTxt(k))+"</span></div>"}).join("");
+ $("zsBest").textContent=zb.best+(zb.bestBy.hard?" · 💀"+zb.bestBy.hard:"");
+ const grp=[["castle","🏰 Castillo"],["wall","🧱 Muralla"],["weapon","🔫 Arma"],["zpack","🧟 Enemigos"],["fx","💥 Efecto al eliminar"],["sky","🌌 Cielo"]];
+ $("zSkins").innerHTML=grp.map(([g,gn])=>'<h3 style="margin-top:10px">'+gn+"</h3>"+Object.entries(SKINS[g]).map(([id,s])=>{const own=zb.owned.includes(id),on=zb.skin[g]===id;
+  return'<div class="shop"><span class="t">'+s[0]+'</span><button data-g="'+g+'" data-id="'+id+'" '+(on||(!own&&zb.coins<s[1])?"disabled":"")+'>'+(on?"✔ Puesto":own?"Usar":"🪙 "+s[1])+"</button></div>"}).join("")).join("");
+ $("zSkins").querySelectorAll("button[data-id]").forEach(b=>b.onclick=()=>{const g=b.dataset.g,id=b.dataset.id,s=SKINS[g][id];
+  if(!zb.owned.includes(id)){if(zb.coins<s[1])return;zb.coins-=s[1];zb.owned.push(id);sWin();confetti();toast("✨ ¡"+s[0]+" desbloqueado!")}zb.skin[g]=id;save();renderZset()});
+ show("zset")}
+let zKbd=false,zFullH=0;
+function zSize(){if(!Z)return;const sec=$("zomb");const vv=window.visualViewport;let vh=vv?vv.height:innerHeight;
+ if(!zKbd)zFullH=Math.max(zFullH,vh,innerHeight);
+ /* si el teclado está abierto pero el navegador no encoge la pantalla (p. ej. dentro de otra app), usamos la fracción elegida */
+ if(zKbd&&!Z.mc&&zFullH&&vh>zFullH*.8)vh=Math.round(zFullH*(S.set.kbh||.52));
+ sec.style.height=Math.round(vh)+"px";sec.style.top=Math.round(vv?vv.offsetTop:0)+"px";
+ const cv=$("zCv");const r=cv.getBoundingClientRect();const w=Math.round(r.width)||360,h=Math.max(150,Math.round(r.height)||300);
+ if(w===Z.W&&h===Z.H&&zCtx)return;
+ const dpr=window.devicePixelRatio||1;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+ zCtx=cv.getContext("2d");if(zCtx&&zCtx.setTransform)zCtx.setTransform(dpr,0,0,dpr,0,0);
+ Z.k=Math.max(.6,Math.min(1,h/420));const oW=Z.W,oWall=Z.wallY,nWall=h-Math.max(56,Math.round(h*.21));
+ if(Z.sized&&oWall>0){const fy=nWall/oWall,fx=w/oW;Z.en.forEach(e=>{e.y*=fy;e.v*=fy;e.x=Math.max(e.lw/2+4,Math.min(w-e.lw/2-4,e.x*fx))})}
+ Z.W=w;Z.H=h;Z.wallY=nWall;Z.coreY=h-22;Z.sized=true}
+let zRs=0;function zResize(){cancelAnimationFrame(zRs);zRs=requestAnimationFrame(()=>{if(Z&&!Z.done&&!$("zomb").classList.contains("hidden")){window.scrollTo(0,0);zSize()}})}
+try{window.addEventListener("resize",zResize);if(window.visualViewport){visualViewport.addEventListener("resize",zResize);visualViewport.addEventListener("scroll",zResize)}}catch(e){}
+const segOf=x=>Math.max(0,Math.min(SEG-1,Math.floor(x/(Z.W/SEG))));
+function zStart(){cancelAnimationFrame(zRaf);zbFix();const zb=S.zb;const pool=zPool(zb.cat);if(!pool.length)return toast("No hay palabras en esa categoría");
+ const segMax=40,coreMax=100;
+ Z={diff:zb.diff,mc:zb.diff==="easy",pool,bag:[],words:pool.filter(w=>w.c!=="f"),phr:pool.filter(w=>w.c==="f"),en:[],parts:[],floats:[],shots:[],fx:[],night:0,toSpawn:0,spawnT:0,
+  segMax,seg:Array(SEG).fill(segMax),reinf:0,coreMax,core:coreMax,gold:15,heat:0,nCore:100,nWall:0,towers:Array(SEG).fill(null),stun:0,
+  score:0,combo:0,maxCombo:0,kills:0,heads:0,coins0:zb.coins,miss:[],recent:[],paused:false,banner:"",bannerT:0,shake:0,last:0,done:false,
+  hints:0,bombs:0,optFor:-1,xp0:S.xp,lvl0:lvl(),x2:false,W:360,H:420,wallY:300,coreY:380,id:0,between:false,sel:null,tab:"tower",
+  graves:Array.from({length:6},()=>({x:Math.random(),y:.08+Math.random()*.45,s:14+Math.random()*10})),
+  sk:{w:SKINS.weapon[zb.skin.weapon]||SKINS.weapon.gun,z:SKINS.zpack[zb.skin.zpack]||SKINS.zpack.classic,m:SKINS.wall[zb.skin.wall]||SKINS.wall.wood,c:SKINS.castle[zb.skin.castle]||SKINS.castle.castle,f:SKINS.fx[zb.skin.fx]||SKINS.fx.goo,s:SKINS.sky[zb.skin.sky]||SKINS.sky.night}};
+ if(!Z.words.length)Z.words=Z.pool;
+ if(S.inv.x2>0){S.inv.x2--;Z.x2=true;setTimeout(()=>toast("⚡ ¡XP doble en esta partida!"),300)}
+ $("zOpts").classList.toggle("hidden",!Z.mc);$("zType").classList.toggle("hidden",Z.mc);$("zIn").value="";$("zIn").className="txt";
+ show("zomb");Z.W=0;zSize();if(!Z.mc&&!S.set.tapTip){S.set.tapTip=1;setTimeout(()=>toast("👆 ¿No sabes una palabra? Toca el zombi para verla"),2600)}requestAnimationFrame(()=>zSize());if(!Z.mc)try{$("zIn").focus({preventScroll:true})}catch(e){}
+ zNight();Z.last=performance.now();zRaf=requestAnimationFrame(zLoop);zHud()}
+function zNight(){Z.night++;Z.toSpawn=4+Math.round(Z.night*1.8);Z.hints=1;Z.bombs=0;Z.nCore=Z.core;Z.nWall=Z.seg.reduce((a,b)=>a+Math.max(0,b),0);const rb=S.zb.bestBy[Z.diff]||0;if(rb>0&&Z.night===rb+1&&!Z.recShown){Z.recShown=1;Z.banner="🏆 ¡NUEVO RÉCORD! NOCHE "+Z.night;Z.bannerT=2.6;confetti();sWin();vib([60,40,60,40,120])}else{Z.banner="🌙 NOCHE "+Z.night+(rb?"  ·  récord "+rb:"");Z.bannerT=2}Z.spawnT=2.1;
+ Z.towers.forEach(t=>{if(t)t.cd=2});beep(196,.3,"sawtooth",.04);setTimeout(()=>beep(147,.4,"sawtooth",.04),250);zHud()}
+function zFall(){const base=Z.mc?Math.max(5.5,12.5-Z.night*.6):Math.max(7,17-Z.night*.75);return base*(Z.diff==="hard"?.9:1)*(S.set.relax?1.5:1)/(1+.07*Z.heat)}
+function zSpawn(){const n=Z.night,r=Math.random(),alive=new Set(Z.en.map(e=>e.w.de));let type="normal",w=null;
+ const pickFrom=list=>{const s=new Set(list);return zBagPick(x=>s.has(x))||pickW(list,Z.recent)};
+ if(n>=3&&r<.11&&(Z.phr.length||Z.words.some(x=>x.de.length>=8))){type="tank";w=Z.phr.length?pickFrom(Z.phr):pickFrom(Z.words.filter(x=>x.de.length>=8))}
+ else if(n>=2&&r<.31){const sh=Z.words.filter(x=>x.de.length<=5);if(sh.length>=3){type="runner";w=pickFrom(sh)}}
+ else if(n>=2&&r<.51){const nn=Z.words.filter(x=>x.g&&x.g!=="pl");if(nn.length>=3){type="art";w=pickFrom(nn)}}
+ else if(n>=2&&r<.63&&voiceOK()){const kn=Z.words.filter(x=>!isNew(x.de));if(kn.length>=3){type="eco";w=pickFrom(kn)}}
+ if(!w)w=pickFrom(Z.words);Z.recent.push(w.de);if(Z.recent.length>6)Z.recent.shift();
+ const gold=n>=4&&Math.random()<.02;
+ const fresh=isNew(w.de);const lab=(fresh?"✨ ":"")+(type==="art"?"🎨 ¿der/die/das? "+w.de:type==="eco"?"🔊 escucha…":w.es);let lw=120;
+ try{zCtx.font="600 15px Inter, sans-serif";lw=zCtx.measureText(lab).width+22;const hw=(type==="art"?disp(w):w.de).split("").join(" ");zCtx.font="600 12px Inter, sans-serif";lw=Math.max(lw,zCtx.measureText(hw).width+18)}catch(e){}
+ const t=zFall()*(type==="runner"?.58:type==="tank"?1.8:1);
+ const x=Math.max(lw/2+6,Math.min(Z.W-lw/2-6,30+Math.random()*(Z.W-60)));
+ const zp=Z.sk.z;const emo=type==="runner"?zp[3]:type==="tank"?zp[4]:type==="eco"?zp[5]:rnd(zp[2]);
+ const e={id:++Z.id,w,type,lab,lw,x,y:-26,v:(Z.wallY-20)/t,emo:gold?"💛":emo,gold,born:performance.now(),bad:false,hint:0,fresh,wob:Math.random()*6,st:"walk",
+  dps:({normal:3,runner:2.2,art:3,eco:3,tank:7}[type])*(1+n*.07)};
+ Z.en.push(e);if(type==="eco")setTimeout(()=>speak(disp(w),true),150);if(type==="tank"){Z.banner="🧌 ¡TANQUE!";Z.bannerT=1}if(gold){Z.banner="💛 ¡ZOMBI DORADO!";Z.bannerT=1.2}}
+function zAnswers(e){if(e.type==="art")return[norm(disp(e.w))];if(Z.diff==="hard"&&e.w.g)return[norm(disp(e.w))];return e.w.g?[norm(e.w.de),norm(disp(e.w))]:[norm(e.w.de)]}
+const ARTS=["der","die","das"];
+const needArt=e=>e.type==="art"||(Z.diff==="hard"&&!!e.w.g);
+function zMsg(t,e,c){const last=Z.lastMsg||-1e9;if(performance.now()-last<900)return;Z.lastMsg=performance.now();Z.floats.push({t,x:e?e.x:Z.W/2,y:e?Math.max(30,e.y-40):Z.wallY-60,life:1.6,c:c||"#ffce3a",big:1})}
+function zInput(){if(!Z||Z.done||Z.between)return;const inp=$("zIn"),v=norm(inp.value);if(!v){inp.className="txt";return}
+ for(const e of Z.en){const a=zAnswers(e);if(a.includes(v)){zKill(e,!!(e.w.g&&v===norm(disp(e.w))&&e.type!=="art"));inp.value="";inp.className="txt";return}}
+ /* artículo equivocado + palabra correcta → fallo que enseña el artículo bueno */
+ const parts=v.split(" ");if(parts.length>1&&ARTS.includes(parts[0])){const rest=parts.slice(1).join(" ");
+  const e=Z.en.find(x=>x.w.g&&norm(x.w.de)===rest&&parts[0]!==ART[x.w.g]);
+  if(e){zWrong(e);zMsg("✖ Es "+ART[e.w.g].toUpperCase()+" "+e.w.de,e,"#ff5470");inp.value="";inp.className="txt";return}}
+ /* escribió la palabra sin el artículo y aquí hace falta → avisar, sin castigo */
+ const miss=Z.en.find(x=>needArt(x)&&x.w.g&&norm(x.w.de)===v);
+ if(miss){inp.className="txt near";zMsg("¡Falta el artículo! der / die / das + "+miss.w.de,miss);return}
+ const near=Z.en.some(e=>zAnswers(e).some(a=>a.startsWith(v)))||ARTS.some(a=>a.startsWith(v));inp.className="txt "+(near?"near":"err")}
+/* ↵ con solo el artículo: vale para los zombis 🎨 de artículo */
+function zEnter(){if(!Z||Z.done||Z.between)return;const i=$("zIn"),v=norm(i.value);
+ if(ARTS.includes(v)){const arts=Z.en.filter(e=>e.type==="art").sort((a,b)=>b.y-a.y);
+  if(arts.length){const ok=arts.find(e=>ART[e.w.g]===v);if(ok)zKill(ok,false);else{zWrong(arts[0]);zMsg("✖ Es "+ART[arts[0].w.g].toUpperCase()+" "+arts[0].w.de,arts[0],"#ff5470")}i.value="";i.className="txt";return}}
+ if(i.className.includes("err")){i.value="";i.className="txt"}}
+function zTarget(){let t=null;for(const e of Z.en)if(!t||e.y>t.y)t=e;return t}
+const towerAt=(i,t)=>Z.towers[i]&&Z.towers[i].t===t?Z.towers[i].l:0;
+function zRenderOpts(){if(!Z||!Z.mc)return;const t=zTarget();const box=$("zOpts");
+ if(!t){if(Z.optFor!==null){box.className="zopts";box.innerHTML='<div class="small" style="grid-column:1/-1;text-align:center;padding:14px">Esperando zombis… 🧟</div>';Z.optFor=null}return}
+ const orc=towerAt(segOf(t.x),"oracle");const elimN=Math.max(t.hint>=2?2:0,orc>=2?2:orc);const key=t.id+"_"+elimN;if(Z.optFor===key)return;Z.optFor=key;let items,label,correct;
+ if(t.type==="art"){items=["m","f","n"];correct=t.w.g;label=g=>'<span style="color:'+GCOL[g]+'">'+ART[g]+"</span>";box.className="zopts three"}
+ else if(t.type==="eco"){items=[t.w,...distract(t.w,3,"es")];correct=t.w;label=x=>esc(x.es);box.className="zopts";speak(disp(t.w),true)}
+ else{items=[t.w,...distract(t.w,3,"de")];correct=t.w;label=x=>dispH(x);box.className="zopts"}
+ box.innerHTML="";let removed=0;const lim=items.length>3?elimN:Math.min(1,elimN);
+ shuffle(items.slice()).forEach(x=>{const b=document.createElement("button");b.className="opt";b.innerHTML=label(x);
+  if(x!==correct&&removed<lim){b.style.visibility="hidden";removed++}
+  b.onclick=()=>{if(!Z||Z.paused||Z.between||!Z.en.includes(t))return;if(x===correct){b.classList.add("ok");zKill(t,false)}else{b.classList.add("bad");b.disabled=true;zWrong(t)}};box.appendChild(b)})}
+function zFail(e){if(!e.bad&&Z.bag&&!Z.bag.includes(e.w))Z.bag.splice(Math.min(6,Z.bag.length),0,e.w);if(!e.bad){e.bad=true;grade(e.w.de,false,Z.mc?"mc":"type");if(!Z.miss.includes(e.w.de))Z.miss.push(e.w.de)}}
+function zWrong(e){zFail(e);Z.combo=0;Z.fever=0;e.y=Math.min(e.y+30,Z.wallY-14);e.v*=1.12;sBad();vib([30,30,30]);Z.shake=.2;
+ Z.floats.push({t:"✖ "+disp(e.w)+" = "+e.w.es,x:Z.W/2,y:Z.wallY-70,life:1.8,c:"#ff5470",big:1});save();zHud()}
+function zKill(e,art,auto){Z.en=Z.en.filter(x=>x!==e);Z.kills++;S.zb.kills++;
+ const age=(performance.now()-e.born)/1000;const head=!auto&&!e.bad&&age<(Z.mc?1.6:e.type==="tank"?6:2.8);
+ if(!auto){Z.combo++;Z.maxCombo=Math.max(Z.maxCombo,Z.combo)}
+ const ws=S.w[e.w.de],wb=ws?ws.b:0,wm=auto?1:1+(3-Math.min(wb,3))*.2;
+ const base={normal:10,runner:15,art:15,eco:15,tank:40}[e.type];const mult=Math.min(5,1+Math.floor(Z.combo/5));
+ if(!auto&&!e.bad){if(Z.combo>=10&&!(Z.fever>0)){Z.fever=8;Z.banner="🔥 ¡FRENESÍ! x2";Z.bannerT=1.3;vib([40,40,40,40,80]);[523,659,784,1046,1318].forEach((f,i)=>setTimeout(()=>beep(f,.12,"square",.05),i*70))}else if(Z.fever>0)Z.fever=Math.min(10,Z.fever+1.2)}
+ let pts=auto?3:base*mult+(art?5:0)+(head?5:0);if(Z.fever>0&&!auto)pts*=2;if(Z.diff==="hard")pts=Math.round(pts*1.3);if(Z.x2)pts*=2;if(e.bad)pts=Math.round(pts/3);
+ let gold={normal:2,runner:3,art:3,eco:3,tank:8}[e.type]+(head?1:0)+(Z.diff==="hard"?1:0);if(e.gold)gold+=25;if(auto)gold=1;
+ pts=Math.round(pts*wm*(Z.mc?.7:1)*(e.hint>=3&&!e.freeRev?.5:1));gold=Math.max(1,Math.round(gold*wm*(e.hint>=3&&!e.freeRev?.5:1)));let coins=(e.type==="tank"?1:0)+(head?1:0)+(e.gold?8:0);if(Z.mc)coins=Math.floor(coins/2);
+ Z.score+=pts;Z.gold+=gold;S.zb.coins+=coins;if(!auto)addXp(pts);
+ const typed=!Z.mc&&e.hint<2;if(!auto&&!e.bad)grade(e.w.de,true,typed?"type":"mc");if(!auto&&typed&&!e.bad)emit("typeOk");emit("zKill");if(!auto)emit("combo",Z.combo);if(head){Z.heads++;emit("zHead")}
+ Z.shots.push({x:e.x,y:e.y,life:.18,auto});
+ for(let i=0;i<(e.type==="tank"||e.gold?55:26);i++){const a=Math.random()*6.28,s=50+Math.random()*190;Z.parts.push({x:e.x,y:e.y-10,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,life:.6+Math.random()*.5,c:e.gold?"#ffd700":rnd(Z.sk.f[2]),sz:Z.sk.f[3]})}
+ Z.floats.push({t:(head?"🎯 ¡A LA CABEZA! ":"")+(auto?"🎯 Cañón ":"")+(wm>=1.4?"🆕 ":"")+"+"+pts+"  🔶"+gold,x:e.x,y:e.y-22,life:1.1,c:head?"#ff8a3a":"#ffce3a"});
+ if(e.w.lit)Z.floats.push({t:"😂 "+e.w.lit.replace(/^literalmente /,"").slice(0,48),x:Z.W/2,y:Z.wallY*.35,life:2.6,c:"#ffce3a",small:1});
+ Z.floats.push({t:disp(e.w),x:e.x,y:e.y+14,life:1.1,c:e.w.g?GCOL[e.w.g]:"#f3f1ff",small:1});
+ beep(180,.06,"square",.06);setTimeout(()=>beep(90,.12,"sawtooth",.05),40);if(!auto)sOk(Z.combo);vib(e.type==="tank"?[40,30,70]:22);
+ if(S.set.voice&&e.type!=="eco"&&!auto)speak(disp(e.w));
+ if(e.type==="tank"||e.gold){confetti();sWin();if(e.gold){toast("💛 ¡Zombi dorado! +"+gold+" 🔶 +"+coins+" 🪙")}}
+ if(!auto&&Z.combo>0&&Z.combo%10===0)toast("🔥 ¡"+Z.combo+" seguidas! Imparable");
+ save();zHud()}
+function zCoreHit(e){Z.en=Z.en.filter(x=>x!==e);zFail(e);Z.fever=0;const dmg=e.type==="tank"?35:15;Z.core-=dmg;Z.combo=0;
+ Z.floats.push({t:"🏰 -"+dmg+"  "+disp(e.w)+" = "+e.w.es,x:Z.W/2,y:Z.coreY-40,life:2.6,c:"#ff5470",big:1});Z.shake=.6;beep(60,.5,"sawtooth",.1);vib([90,40,90]);speak(disp(e.w),true);
+ save();zHud();if(Z.core<=0)zEnd()}
+function zHint(){if(!Z||Z.done||Z.between||Z.hints<=0)return;const t=zTarget();if(!t)return;Z.hints--;t.hint=2;beep(660,.1,"triangle");zHud()}
+function zBomb(){if(!Z||Z.done||Z.between||Z.bombs<=0||!Z.en.length)return;Z.bombs--;
+ Z.en.forEach(e=>{for(let i=0;i<22;i++){const a=Math.random()*6.28,s=80+Math.random()*200;Z.parts.push({x:e.x,y:e.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.8,c:"#ff8a3a"})}Z.score+=5;Z.gold+=3});
+ Z.en=[];Z.banner="💣 ¡BOOM!";Z.bannerT=1;Z.shake=.5;beep(60,.6,"sawtooth",.1);vib(120);zHud()}
+function wallPct(){return Math.round(Z.seg.reduce((a,b)=>a+Math.max(0,b),0)/(Z.segMax*SEG)*100)}
+function zHud(){if(!Z)return;$("zHp").textContent="🏰"+Math.max(0,Math.ceil(Z.core))+" 🧱"+wallPct()+"%";
+ $("zNight").textContent="🌙"+Z.night+" 🔶"+Z.gold+" 🧟"+Z.kills+(Z.x2?" ⚡x2":"");$("zScore").textContent=Z.score;
+ const mult=Math.min(5,1+Math.floor(Z.combo/5));Z.comboTxt=Z.fever>0?"🔥 FRENESÍ x2 · "+Z.combo+" seguidas · "+Math.ceil(Z.fever)+"s":Z.combo>=3?"🔥 "+Z.combo+" seguidas · x"+mult+(Z.combo<10?" · frenesí a las 10":""):"";
+ $("zHint").textContent="💡 "+Z.hints;$("zHint").disabled=Z.hints<=0;$("zHint").classList.toggle("hidden",!Z.mc);$("zBomb").textContent="💣 "+Z.bombs;$("zBomb").disabled=Z.bombs<=0;$("zPause").textContent=Z.paused?"▶":"⏸"}
+/* ---- ritmo: el latido se acelera cuando los zombis se acercan ---- */
+let zBeatNext=0;
+function zMusic(){if(!Z||Z.done||Z.paused||Z.between||!S.set.snd)return;let dang=0;for(const e of Z.en)dang=Math.max(dang,e.st!=="walk"?1:e.y/Z.wallY);
+ const bpm=78+dang*70+(Z.fever>0?40:0)+Math.min(30,Z.night*2);const now=performance.now();if(now<zBeatNext)return;zBeatNext=now+60000/bpm;
+ try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(dang>.75?110:90,t);o.frequency.exponentialRampToValueAtTime(38,t+.12);
+  g.gain.setValueAtTime(.05+dang*.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.17);
+  if(dang>.75){const o2=AC.createOscillator(),g2=AC.createGain();o2.type="sine";o2.frequency.setValueAtTime(80,t+.18);o2.frequency.exponentialRampToValueAtTime(35,t+.3);g2.gain.setValueAtTime(.0001,t);g2.gain.setValueAtTime(.12,t+.18);g2.gain.exponentialRampToValueAtTime(.0001,t+.34);o2.connect(g2);g2.connect(AC.destination);o2.start(t);o2.stop(t+.35)}
+  if(Z.fever>0){const o3=AC.createOscillator(),g3=AC.createGain();o3.type="square";o3.frequency.value=1800+Math.random()*400;g3.gain.setValueAtTime(.015,t+.15);g3.gain.exponentialRampToValueAtTime(.0001,t+.2);o3.connect(g3);g3.connect(AC.destination);o3.start(t);o3.stop(t+.21)}}catch(e){}}
+/* ---- amanecer: tienda de la partida ---- */
+function zDawn(){Z.between=true;const bonus=8+2*Z.night;let mine=0;Z.towers.forEach(t=>{if(t&&t.t==="mine")mine+=8*t.l});Z.gold+=bonus+mine;
+ S.zb.coins+=Z.mc?1:2;S.zb.best=Math.max(S.zb.best,Z.night);S.zb.bestBy[Z.diff]=Math.max(S.zb.bestBy[Z.diff]||0,Z.night);
+ const cl=Z.nCore-Z.core,wl=Z.nWall-Z.seg.reduce((a,b)=>a+Math.max(0,b),0);let heatTxt="";
+ if(cl<=0&&wl<Z.segMax*SEG*.08){Z.heat++;heatTxt=" · 🌡️ ¡Vas sobrado! Los zombis aceleran"}else if(cl>=25&&Z.heat>0){Z.heat--;heatTxt=" · 🌡️ Respiro: los zombis frenan un poco"}emit("zNight",Z.night);save();sWin();confetti();Z.sel=null;Z.dawnTxt="+"+bonus+" 🔶 de bonus"+(mine?" · 💰 minas +"+mine:"")+" · +"+(Z.mc?1:2)+" 🪙"+heatTxt;zShopDraw();$("modal").classList.remove("hidden");$("mBox").onclick=null}
+function repairCost(){let m=0;Z.seg.forEach(h=>m+=Z.segMax-Math.max(0,h)+(h<=0?20:0));return Math.ceil(m)}
+function zShopDraw(){const tabs='<div class="toggle"><button data-tab="tower" class="'+(Z.tab==="tower"?"on":"")+'">🗼 Torres</button><button data-tab="wall" class="'+(Z.tab==="wall"?"on":"")+'">🧱 Muralla</button></div>';
+ let body="";
+ if(Z.tab==="wall"){const rc=repairCost(),rf=100*(Z.reinf+1),hc=60;
+  body='<div class="row" style="gap:4px;margin:6px 0">'+Z.seg.map((h,i)=>'<div style="flex:1;text-align:center;font-size:11px"><div class="bar" style="height:8px"><i style="width:'+Math.max(0,h)/Z.segMax*100+'%;background:'+(h<=0?"#ff5470":h<Z.segMax*.4?"#ffce3a":"#7ed957")+'"></i></div>'+(h<=0?"💥":Math.ceil(h))+"</div>").join("")+"</div>"+
+  '<div class="shop"><span class="t">🔨 Reparar toda la muralla<small>reconstruye también los tramos rotos</small></span><button data-a="rep" '+(rc===0||Z.gold<rc?"disabled":"")+">"+(rc===0?"Perfecta":"🔶 "+rc)+"</button></div>"+
+  '<div class="shop"><span class="t">🧱 Reforzar muralla (nv '+Z.reinf+')<small>+15 de vida máxima en cada tramo</small></span><button data-a="rf" '+(Z.gold<rf?"disabled":"")+">🔶 "+rf+"</button></div>"+
+  '<div class="shop"><span class="t">🏰 Curar castillo ('+Math.ceil(Z.core)+"/"+Z.coreMax+')<small>+30 de vida</small></span><button data-a="heal" '+(Z.core>=Z.coreMax||Z.gold<hc?"disabled":"")+">🔶 "+hc+"</button></div>"+
+  '<div class="shop"><span class="t">💣 Granada extra<small>solo para la próxima noche</small></span><button data-a="gr" '+(Z.gold<70?"disabled":"")+">🔶 70</button></div>"+
+  '<div class="shop"><span class="t">💡 Pista extra<small>solo para la próxima noche</small></span><button data-a="hi" '+(Z.gold<40?"disabled":"")+">🔶 40</button></div>"}
+ else{body='<p class="sub">Toca un tramo para construir o mejorar su torre. Las torres ayudan, pero <b>solo tus palabras eliminan zombis</b> (salvo el cañón, que dispara a las que ya dominas).</p>'+
+  Z.towers.map((t,i)=>{const s=Z.sel===i;return'<div class="shop" data-slot="'+i+'" style="cursor:pointer'+(s?";background:var(--card2);border-radius:12px;padding:9px":"")+'"><span class="t">Tramo '+(i+1)+": "+(t?TOWERS[t.t][0]+" "+TOWERS[t.t][1]+" "+"⭐".repeat(t.l):"<i>vacío</i>")+"<small>"+(t?TOWERS[t.t][2]:"toca para construir")+"</small></span>"+
+   (t?(t.l<3?'<button data-up="'+i+'" '+(Z.gold<tUp(t.t,t.l)?"disabled":"")+">⬆ 🔶 "+tUp(t.t,t.l)+"</button>":"<button disabled>MÁX</button>"):"<button>➕</button>")+"</div>"+
+   (s&&!t?'<div style="padding:4px 0 10px">'+Object.entries(TOWERS).map(([k,v])=>{const ok=treqOk(k);return'<div class="shop"'+(ok?"":' style="opacity:.5"')+'><span class="t">'+v[0]+" "+v[1]+"<small>"+(ok?v[2]:"🔒 "+treqTxt(k))+'</small></span><button data-b="'+k+'" '+(!ok||Z.gold<v[3]?"disabled":"")+">"+(ok?"🔶 "+v[3]:"🔒")+"</button></div>"}).join("")+"</div>":"")}).join("")}
+ $("mBox").innerHTML='<div style="font-size:46px">🌅</div><h2 style="margin:0">Noche '+Z.night+' superada</h2><p class="sub">'+Z.dawnTxt+'</p><div class="badge" style="font-size:16px">🔶 '+Z.gold+' oro</div>'+tabs+'<div style="text-align:left;max-height:46vh;overflow:auto">'+body+'</div><button class="btn green" id="zNext">🌙 Noche '+(Z.night+1)+' ▶</button>';
+ const mb=$("mBox");
+ mb.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{Z.tab=b.dataset.tab;zShopDraw()});
+ mb.querySelectorAll("[data-slot]").forEach(r=>r.onclick=ev=>{if(ev.target.dataset.up||ev.target.dataset.b)return;const i=+r.dataset.slot;if(Z.towers[i])return;Z.sel=Z.sel===i?null:i;zShopDraw()});
+ mb.querySelectorAll("[data-up]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const i=+b.dataset.up,t=Z.towers[i],c=tUp(t.t,t.l);if(Z.gold<c||t.l>=3)return;Z.gold-=c;t.l++;beep(880,.1,"triangle");zShopDraw()});
+ mb.querySelectorAll("[data-b]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const k=b.dataset.b,c=TOWERS[k][3];if(!treqOk(k)||Z.gold<c||Z.sel===null)return;Z.gold-=c;Z.towers[Z.sel]={t:k,l:1,cd:2};Z.sel=null;sWin();zShopDraw()});
+ mb.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+  if(a==="rep"){const c=repairCost();if(Z.gold<c)return;Z.gold-=c;Z.seg=Z.seg.map(()=>Z.segMax)}
+  if(a==="rf"){const c=100*(Z.reinf+1);if(Z.gold<c)return;Z.gold-=c;Z.reinf++;Z.segMax+=15;Z.seg=Z.seg.map(h=>h>0?h+15:h)}
+  if(a==="heal"){if(Z.gold<60)return;Z.gold-=60;Z.core=Math.min(Z.coreMax,Z.core+30)}
+  if(a==="gr"){if(Z.gold<70)return;Z.gold-=70;Z.extraB=(Z.extraB||0)+1}
+  if(a==="hi"){if(Z.gold<40)return;Z.gold-=40;Z.extraH=(Z.extraH||0)+1}
+  beep(880,.1,"triangle");zShopDraw()});
+ $("zNext").onclick=()=>{$("modal").classList.add("hidden");Z.between=false;Z.last=performance.now();zNight();Z.bombs+=Z.extraB||0;Z.hints+=Z.extraH||0;Z.extraB=0;Z.extraH=0;zHud();if(!Z.mc)try{$("zIn").focus({preventScroll:true})}catch(e){}}}
+/* ---- bucle ---- */
+function zLoop(t){if(!Z||Z.done)return;let dt=Math.min(.05,(t-Z.last)/1000||0);Z.last=t;if(Z.paused||Z.between)dt=0;
+ if(dt){if(Z.bannerT>0)Z.bannerT-=dt;if(Z.shake>0)Z.shake-=dt;if(Z.stun>0)Z.stun-=dt;if(Z.fever>0){Z.fever-=dt;if(Z.fever<=0){Z.fever=0;Z.floats.push({t:"Frenesí terminado",x:Z.W/2,y:30,life:1,c:"#9d98bf",small:1})}}
+  const maxOn=Math.min(9,2+Math.ceil(Z.night/2));
+  if(Z.toSpawn>0&&Z.en.length<maxOn&&Z.bannerT<=.7){Z.spawnT-=dt;if(Z.spawnT<=0){zSpawn();Z.toSpawn--;Z.spawnT=Math.max(.8,2.9-Z.night*.12)}}
+  if(Z.toSpawn===0&&Z.en.length===0&&Z.bannerT<=0&&!Z.between){zDawn();zDraw();zRaf=requestAnimationFrame(zLoop);return}
+  /* torres */
+  Z.towers.forEach((tw,i)=>{if(!tw)return;const l=tw.l,cx=(i+.5)*Z.W/SEG;
+   if(tw.t==="smith"){for(const j of[i-1,i,i+1])if(j>=0&&j<SEG&&Z.seg[j]>0)Z.seg[j]=Math.min(Z.segMax,Z.seg[j]+.7*l*dt)}
+   tw.cd-=dt;if(tw.cd>0)return;
+   if(tw.t==="fire"){const b=Z.en.filter(e=>e.st==="bite"&&segOf(e.x)===i);if(b.length){b.forEach(e=>{e.st="walk";e.y-=70+25*l});for(let k=0;k<30;k++)Z.parts.push({x:cx+(Math.random()-.5)*50,y:Z.wallY-20,vx:(Math.random()-.5)*80,vy:-80-Math.random()*120,life:.6,c:Math.random()<.5?"#ff8a3a":"#ffce3a"});beep(120,.2,"sawtooth",.04);tw.cd=6.5-1.3*l}else tw.cd=.5}
+   else if(tw.t==="tesla"){if(Z.en.length){Z.stun=1.2+.4*l;Z.en.forEach(e=>Z.fx.push({x1:cx,y1:Z.wallY-26,x2:e.x,y2:e.y,life:.35,c:"#7fd4ff"}));beep(1200,.15,"square",.03);tw.cd=20-4*l}else tw.cd=1}
+   else if(tw.t==="cannon"){const tg=Z.en.filter(e=>{const s=S.w[e.w.de];return s&&s.b>=4}).sort((a,b)=>b.y-a.y)[0];
+    if(tg){Z.fx.push({x1:cx,y1:Z.wallY-26,x2:tg.x,y2:tg.y,life:.3,c:"#ffce3a"});zKill(tg,false,true);tw.cd=6-1.3*l}else tw.cd=1}
+   else tw.cd=1});
+  /* zombis */
+  const slowM=1;for(const e of Z.en.slice()){const si=segOf(e.x);const ice=towerAt(si,"ice");let sp=(Z.stun>0?0:1)*(ice?Math.max(.35,1-.22*ice):1)*slowM;
+   e.wob+=dt*(e.type==="runner"?9:4);
+   if(e.st==="walk"){e.y+=e.v*dt*sp;if(e.y>=Z.wallY-14){if(Z.seg[si]>0){e.st="bite";e.y=Z.wallY-14;zFail(e);Z.floats.push({t:"🦷 ¡Muerde la muralla!",x:e.x,y:Z.wallY-46,life:1.2,c:"#ff8a3a",small:1})}else{e.st="in";zFail(e)}}}
+   else if(e.st==="bite"){if(Z.seg[si]<=0){e.st="in"}else if(Z.stun<=0){Z.seg[si]-=e.dps*dt;if(Math.random()<dt*8)Z.parts.push({x:e.x+(Math.random()-.5)*20,y:Z.wallY,vx:(Math.random()-.5)*90,vy:-60-Math.random()*80,life:.5,c:Z.sk.m[2]});
+     if(Z.seg[si]<=0){Z.seg[si]=0;Z.banner="💥 ¡Tramo "+(si+1)+" destruido!";Z.bannerT=1.2;Z.shake=.5;beep(70,.5,"sawtooth",.09);vib([60,30,60]);e.st="in"}}}
+   else if(e.st==="in"){e.y+=e.v*1.2*dt*sp;if(e.y>=Z.coreY-14){zCoreHit(e);if(Z.done)return}}}
+  Z.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=300*dt;p.life-=dt});Z.parts=Z.parts.filter(p=>p.life>0);
+  Z.shots.forEach(s=>s.life-=dt);Z.shots=Z.shots.filter(s=>s.life>0);Z.fx.forEach(f=>f.life-=dt);Z.fx=Z.fx.filter(f=>f.life>0);
+  Z.floats.forEach(f=>{f.y-=26*dt;f.life-=dt});Z.floats=Z.floats.filter(f=>f.life>0);
+  if(Math.random()<dt*2)zHud()}
+ zMusic();zRenderOpts();zDraw();zRaf=requestAnimationFrame(zLoop)}
+function zSkyFx(c,Wd,wy){const id=S.zb.skin.sky,t=performance.now()/1000;
+ if(id==="aurora"){for(let k=0;k<3;k++){c.fillStyle="rgba("+(k?120:60)+",255,"+(k===2?220:160)+",.07)";c.beginPath();c.moveTo(0,40+k*18);for(let x=0;x<=Wd;x+=20)c.lineTo(x,40+k*18+Math.sin(x/60+t*(.5+k*.2))*14);c.lineTo(Wd,0);c.lineTo(0,0);c.fill()}}
+ if(id==="volcano"){c.fillStyle="rgba(255,90,40,.15)";for(let k=0;k<12;k++){const x=(k*73+t*20)%Wd,y=wy-((t*30+k*41)%wy);c.fillRect(x,y,3,3)}}
+ if(id==="snow"){c.fillStyle="rgba(255,255,255,.7)";for(let k=0;k<40;k++){const x=(k*53+Math.sin(t+k)*20+Wd)%Wd,y=(t*35+k*29)%(wy+20);c.fillRect(x,y,2,2)}}}
+function crackLines(c,x,y,w,h,n,seed){c.strokeStyle="rgba(0,0,0,.55)";c.lineWidth=1.5;let s=seed;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+ for(let k=0;k<n;k++){let px=x+r()*w,py=y+r()*h;c.beginPath();c.moveTo(px,py);for(let j=0;j<3;j++){px+=(r()-.5)*14;py+=(r()-.3)*10;c.lineTo(px,py)}c.stroke()}c.lineWidth=1}
+function zDraw(){const c=zCtx;if(!c||!c.fillRect)return;const Wd=Z.W,H=Z.H,wy=Z.wallY,sw=Wd/SEG;c.save();if(Z.shake>0)c.translate((Math.random()-.5)*12,(Math.random()-.5)*12);
+ let g;try{const sc=Z.sk.s[2];g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,sc[0]);g.addColorStop(.55,sc[1]);g.addColorStop(1,sc[2])}catch(e){g="#10241a"}c.fillStyle=g;c.fillRect(-10,-10,Wd+20,H+20);
+ zSkyFx(c,Wd,wy);c.fillStyle="#f6f1c7";c.beginPath();c.arc(Wd-46,38,19,0,6.28);c.fill();c.fillStyle="#0a1220";c.beginPath();c.arc(Wd-38,33,16,0,6.28);c.fill();
+ c.textAlign="center";c.textBaseline="middle";Z.graves.forEach(gr=>{c.globalAlpha=.3;c.font=gr.s+"px serif";c.fillText("🪦",gr.x*Wd,gr.y*wy)});c.globalAlpha=1;
+ Z.towers.forEach((tw,i)=>{if(tw&&tw.t==="ice"){c.fillStyle="rgba(127,212,255,"+(.06+.04*tw.l)+")";c.fillRect(i*sw,0,sw,wy)}});
+ if(Z.stun>0){c.fillStyle="rgba(127,212,255,.08)";c.fillRect(0,0,Wd,wy)}
+ /* patio y castillo */
+ c.fillStyle="#22402a";c.fillRect(0,wy+12,Wd,H-wy);
+ const K=Z.k||1;c.font=Math.round(40*K)+"px serif";c.fillText(Z.sk.c[2],Wd/2,Z.coreY-6*K);
+ const cp=Math.max(0,Z.core)/Z.coreMax;c.fillStyle="#2a1a10";c.fillRect(Wd/2-60,Z.coreY+16,120,7);c.fillStyle=cp>.5?"#7ed957":cp>.25?"#ffce3a":"#ff5470";c.fillRect(Wd/2-60,Z.coreY+16,120*cp,7);
+ c.font=Math.round(24*K)+"px serif";c.fillText(Z.sk.w[2],Wd/2+46*K,Z.coreY);
+ /* muralla por tramos */
+ for(let i=0;i<SEG;i++){const x=i*sw,h=Math.max(0,Z.seg[i]),r=h/Z.segMax;
+  if(h<=0){c.fillStyle="#3a3a3a";for(let k=0;k<5;k++)c.fillRect(x+6+k*(sw-12)/5,wy+6+(k%2)*5,8,6);c.font="18px serif";c.globalAlpha=.6+Math.random()*.4;c.fillText("🔥",x+sw/2,wy);c.globalAlpha=1;continue}
+  c.fillStyle=Z.sk.m[3];c.fillRect(x+1,wy-6,sw-2,24);c.fillStyle=Z.sk.m[2];const th=Math.round(3*r);for(let k=0;k<3;k++)if(k<Math.max(1,th))c.fillRect(x+4+k*(sw-8)/3,wy-14,(sw-8)/3-4,10);
+  c.fillRect(x+3,wy-4,sw-6,18);crackLines(c,x+3,wy-6,sw-6,22,Math.floor((1-r)*6),i*97+13);
+  c.fillStyle="rgba(0,0,0,.5)";c.fillRect(x+4,wy+16,sw-8,4);c.fillStyle=r>.5?"#7ed957":r>.25?"#ffce3a":"#ff5470";c.fillRect(x+4,wy+16,(sw-8)*r,4)}
+ Z.towers.forEach((tw,i)=>{if(!tw)return;const x=(i+.5)*sw;c.fillStyle="rgba(0,0,0,.45)";rr(c,x-15*K,wy-44*K,30*K,28*K,8);c.fill();c.font=Math.round(20*K)+"px serif";c.fillText(TOWERS[tw.t][0],x,wy-31*K);
+  c.font="9px serif";c.fillText("⭐".repeat(tw.l),x,wy-50)});
+ /* zombis */
+ const v=Z.mc?"":norm($("zIn").value||"");const tg=Z.mc?zTarget():null;
+ for(const e of Z.en){const tgt=Z.mc?e===tg:(v&&zAnswers(e).some(a=>a.startsWith(v)));const bite=e.st==="bite";const x=e.x+(bite?Math.sin(e.wob*3)*3:Math.sin(e.wob)*(e.type==="runner"?2:4)),y=e.y-(bite?Math.abs(Math.sin(e.wob*3))*4:0);
+  c.font=Math.round((e.type==="tank"?42:30)*K)+"px serif";c.globalAlpha=e.type==="eco"?.7:1;c.fillText(e.emo,x,y-(e.type==="tank"?30:20)*K);c.globalAlpha=1;
+  if(Z.stun>0){c.font="14px serif";c.fillText("💫",x+14,y-40)}
+  const lh=e.hint&&!Z.mc?44:28;c.fillStyle=tgt?"rgba(255,206,58,.22)":e.st==="in"?"rgba(90,20,30,.92)":"rgba(20,26,22,.92)";rr(c,x-e.lw/2,y-6,e.lw,lh,10);c.fill();
+  c.lineWidth=tgt?3:2;c.strokeStyle=tgt?"#ffce3a":e.gold?"#ffd700":e.type==="art"?"#ffffff":e.w.g?GCOL[e.w.g]:"#7ed957";c.stroke();c.lineWidth=1;
+  c.fillStyle="#f3f1ff";c.font="600 15px Inter, sans-serif";c.fillText(e.lab,x,y+8);
+  if(e.hint&&!Z.mc){const d=e.type==="art"?disp(e.w):e.w.de;const shown=e.hint>=3?d.length:e.hint>=2?Math.ceil(d.length/2):1;const h=d.split("").map((ch,i)=>ch===" "?" ":i<shown?ch:"_").join(" ");c.fillStyle="#ffce3a";c.font="600 12px Inter, sans-serif";c.fillText(h,x,y+27)}}
+ Z.shots.forEach(s=>{c.strokeStyle=s.auto?"rgba(255,206,58,"+s.life*5+")":Z.sk.w[3];c.globalAlpha=Math.min(1,s.life*5);c.lineWidth=3;c.beginPath();c.moveTo(Wd/2+46,Z.coreY);c.lineTo(s.x,s.y);c.stroke();c.lineWidth=1;c.globalAlpha=1});
+ Z.fx.forEach(f=>{c.strokeStyle=f.c;c.globalAlpha=Math.min(1,f.life*4);c.lineWidth=2;c.beginPath();c.moveTo(f.x1,f.y1);const mx=(f.x1+f.x2)/2+(Math.random()-.5)*30,my=(f.y1+f.y2)/2;c.lineTo(mx,my);c.lineTo(f.x2,f.y2);c.stroke();c.lineWidth=1;c.globalAlpha=1});
+ Z.parts.forEach(p=>{c.globalAlpha=Math.max(0,Math.min(1,p.life));c.fillStyle=p.c;c.fillRect(p.x,p.y,p.sz||4,p.sz||4)});c.globalAlpha=1;
+ Z.floats.forEach(f=>{c.globalAlpha=Math.max(0,Math.min(1,f.life));c.fillStyle=f.c;c.font=(f.big?"700 17px":f.small?"600 13px":"700 18px")+" Fredoka, Inter, sans-serif";c.fillText(f.t,Math.max(90,Math.min(Wd-90,f.x)),f.y)});c.globalAlpha=1;
+ if(Z.fever>0){c.fillStyle="rgba(255,90,40,"+(.08+.05*Math.sin(performance.now()/120))+")";c.fillRect(0,0,Wd,H);c.strokeStyle="rgba(255,140,40,.8)";c.lineWidth=4;c.strokeRect(2,2,Wd-4,H-4);c.lineWidth=1}
+ if(Z.comboTxt){c.fillStyle=Z.fever>0?"#ff8a3a":"#ffce3a";c.font="700 16px Fredoka, Inter, sans-serif";c.fillText(Z.comboTxt,Wd/2,14)}
+ if(Z.bannerT>0){c.globalAlpha=Math.min(1,Z.bannerT*1.5);c.fillStyle="#c6ff7a";c.font="700 28px Fredoka, Inter, sans-serif";c.fillText(Z.banner,Wd/2,wy*.45);c.globalAlpha=1}
+ if(Z.paused){c.fillStyle="rgba(0,0,0,.6)";c.fillRect(0,0,Wd,H);c.fillStyle="#fff";c.font="700 30px Fredoka, Inter, sans-serif";c.fillText("⏸ PAUSA",Wd/2,H/2)}
+ c.restore()}
+function zEnd(){if(!Z||Z.done)return;Z.done=true;cancelAnimationFrame(zRaf);$("modal").classList.add("hidden");if(Z.kills>0)streakDone();
+ let chests=0;const rec=Z.score>(S.best.zombie||0);if(rec)S.best.zombie=Z.score;
+ const L=S.log[today()]||(S.log[today()]={xp:0,m:0});L.m=mastCount();save();
+ $("oTitle").textContent=rec&&Z.score>0?"🏆 ¡Nuevo récord!":"🏰 El castillo ha caído…";$("oScore").textContent=Z.score;
+ const b=[["🌙","llegaste a la noche "+Z.night],["🧟",Z.kills+" zombis"],["🎯",Z.heads+" a la cabeza"],["🪙","+"+(S.zb.coins-Z.coins0)+" monedas"],["🔥","combo máx. "+Z.maxCombo],["⭐","+"+(S.xp-Z.xp0)+" XP"]];
+ if(chests)b.push(["🎁","+"+chests+" cofre"+(chests>1?"s":"")]);if(lvl()>Z.lvl0)b.push(["🆙","¡Subes a nivel "+lvl()+"!"]);
+ {const cv=covToday();b.push(["🧠","entiendes ~"+cv.c+"% del alemán"+(cv.d>0?" (+"+cv.d+" hoy)":"")])}
+ $("oBadges").innerHTML=b.map(x=>'<span class="badge">'+x[0]+" "+esc(x[1])+"</span>").join("")+'<p class="sub" style="margin-top:8px">Gasta tus 🪙 en mejoras permanentes y aspectos en la pantalla de Zombie Wörter.</p>';
+ const by=BY();$("oMiss").innerHTML=Z.miss.length?Z.miss.map(k=>{const w=by[k];return w?'<div class="li" data-s="'+esc(disp(w))+'"><span class="d">'+dispH(w)+'</span><span class="r">'+esc(w.es)+' 🔊</span></div>':""}).join(""):'<div class="li">¡Ningún zombi llegó a la muralla! 🎉</div>';
+ $("oMiss").querySelectorAll("[data-s]").forEach(e=>e.onclick=()=>speak(e.dataset.s,true));
+ if(rec||chests){confetti();sWin()}
+ const fx=$("oFix"),mw=Z.miss.map(k=>by[k]).filter(Boolean);fx.classList.toggle("hidden",!mw.length);fx.onclick=()=>start("fix",{words:mw});
+ $("oAgain").onclick=renderZset;$("oAgain").textContent="🧟 Volver a la fortaleza";show("over")}
+$("zIn").addEventListener("input",zInput);
+$("zIn").addEventListener("focus",()=>{zKbd=true;window.scrollTo(0,0);zResize();setTimeout(zResize,350)});
+$("zIn").addEventListener("blur",()=>{zKbd=false;zResize();setTimeout(zResize,350)});
+$("zIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();zEnter()}});
+$("zUml").innerHTML=["ä","ö","ü","ß"].map(c=>'<button data-c="'+c+'">'+c+"</button>").join("");
+$("zUml").querySelectorAll("button").forEach(b=>b.onclick=e=>{e.preventDefault();const inp=$("zIn");const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+b.dataset.c+inp.value.slice(inp.selectionEnd??p);try{inp.focus();inp.setSelectionRange(p+1,p+1)}catch(er){}zInput()});
+$("zCv").onclick=ev=>{if(!Z)return;
+ if(!Z.mc&&!Z.between&&!Z.done){const r=$("zCv").getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;let best=null,bd=1e9;
+  for(const e of Z.en){const inX=Math.abs(px-e.x)<=e.lw/2+10,dy=py-e.y;if(inX&&dy>-60&&dy<50){const d=Math.abs(dy)+Math.abs(px-e.x)*.2;if(d<bd){bd=d;best=e}}}
+  if(best){if(best.hint<3){best.hint=3;best.freeRev=towerAt(segOf(best.x),"oracle")>0;Z.floats.push({t:best.freeRev?"🔮 gratis":"👀 ½ puntos",x:best.x,y:best.y-36,life:1,c:best.freeRev?"#c9a7ff":"#ffce3a",small:1})}
+   speak(disp(best.w),true);beep(520,.06,"triangle");try{$("zIn").focus({preventScroll:true})}catch(e){}return}}
+ const eco=Z.en.find(e=>e.type==="eco");if(eco)speak(disp(eco.w),true);if(!Z.mc)try{$("zIn").focus({preventScroll:true})}catch(e){}};
+$("zHint").onclick=zHint;$("zBomb").onclick=zBomb;
+$("zPause").onclick=()=>{if(!Z||Z.done||Z.between)return;Z.paused=!Z.paused;zHud();if(!Z.paused&&!Z.mc)try{$("zIn").focus({preventScroll:true})}catch(e){}};
+$("zQuit").onclick=()=>{if(Z&&!Z.done&&Z.kills>0)zEnd();else{if(Z)Z.done=true;cancelAnimationFrame(zRaf);$("modal").classList.add("hidden");renderHome()}};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&Z&&!Z.done&&!Z.paused&&!Z.between){Z.paused=true;zHud()}});
+$("bZom").onclick=renderZset;$("zGo").onclick=zStart;$("zsBack").onclick=renderHome;
+
+/* ======================= ⏱️ META DE TIEMPO · RACHA · NOTIFICACIONES · WIDGET ======================= */
+const NATIVE=!!(window.Capacitor&&typeof Capacitor.isNativePlatform==="function"&&Capacitor.isNativePlatform());
+const PL=n=>{if(!NATIVE)return null;try{if(typeof Capacitor.registerPlugin==="function")return Capacitor.registerPlugin(n)}catch(e){}
+ if(typeof Capacitor.nativePromise==="function")return new Proxy({},{get:(t,m)=>m==="then"?undefined:(o)=>Capacitor.nativePromise(n,String(m),o||{})});return null};
+const LN=PL("LocalNotifications"),PREF=PL("Preferences"),WBR=PL("WidgetBridge");
+function tmFix(){S.tm=Object.assign({day:"",sec:0},S.tm||{});if(S.tm.day!==today())S.tm={day:today(),sec:0};
+ if(!S.set.goalMin)S.set.goalMin=15;if(S.set.remH===undefined){S.set.remH=20;S.set.remM=0;S.set.rem2=true;S.set.remOn=false}}
+tmFix();
+function goalSec(){return(S.set.goalMin||15)*60}
+function goalMet(){return!!(S.tm&&S.tm.day===today()&&S.tm.sec>=goalSec())}
+function renderGoal(){if(!S.tm)return;const m=Math.floor(S.tm.sec/60),g=S.set.goalMin;$("hGoalTxt").textContent=(goalMet()?"✅ ":"")+Math.min(m,g)+" / "+g+" min hoy";$("hGoal").style.width=Math.min(100,S.tm.sec/goalSec()*100)+"%"}
+let lastAct=Date.now(),tmN=0;["pointerdown","keydown","input","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+setInterval(()=>{if(document.hidden)return;if(!S.tm||!S.set.goalMin)tmFix();const playing=(G&&!G.done)||(Z&&!Z.done&&!Z.paused&&!Z.between);if(!playing&&Date.now()-lastAct>45000)return;
+ if(S.tm.day!==today())S.tm={day:today(),sec:0};
+ const before=goalMet();S.tm.sec++;tmN++;
+ if(!before&&goalMet()){streakDone();save();setTimeout(()=>{confetti();sWin();toast("🔥 ¡Meta de "+S.set.goalMin+" min cumplida! Racha: "+S.streak+" día"+(S.streak===1?"":"s"))},200);syncNative()}
+ if(tmN%15===0)save();if(tmN%30===0)syncWidget();
+ if(!$("home").classList.contains("hidden"))renderGoal()},1000);
+async function syncWidget(){if(!PREF)return;try{const d={wb_streak:S.streak,wb_min:Math.floor(S.tm.sec/60),wb_goal:S.set.goalMin,wb_day:S.tm.day,wb_last:S.last||"",wb_freeze:S.freezes};
+ for(const k in d)await PREF.set({key:k,value:String(d[k])});if(WBR)await WBR.refresh()}catch(e){}}
+const RMSG=[["🧟 ¡Los zombis atacan!","Defiende tu castillo con {g} min de alemán."],["⚡ Hora de alemán","{g} minutos y tu racha sigue viva."],["🏰 La muralla tiembla…","Escribe palabras en alemán antes de que entren."],["🇩🇪 Kurz Deutsch?","Un ratito de alemán: {g} min. Los zombis no esperan."],["📬 Palabras esperando","Tienes repasos pendientes. {g} min y listo."]];
+async function scheduleReminders(){if(!LN)return;try{const p=await LN.checkPermissions();if(p.display!=="granted")return;
+ const pend=await LN.getPending();const old=(pend.notifications||[]).filter(n=>n.id>=1000&&n.id<1300).map(n=>({id:n.id}));if(old.length)await LN.cancel({notifications:old});
+ if(!S.set.remOn)return;const out=[],now=Date.now();
+ for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);d.setHours(S.set.remH,S.set.remM,0,0);const skip=i===0&&goalMet();
+  if(!skip&&d.getTime()>now+30000){let t,b;if(i===0&&S.streak>0){t="🔥 Llevas "+S.streak+" día"+(S.streak===1?"":"s")+" de racha";b="Haz tus "+S.set.goalMin+" min de alemán de hoy para no perderla."}else{[t,b]=RMSG[d.getDate()%RMSG.length];b=b.replace("{g}",S.set.goalMin)}
+   out.push({id:1000+i,title:t,body:b,channelId:"recordatorios",smallIcon:"ic_stat_wb",schedule:{at:d,allowWhileIdle:true}})}
+  if(S.set.rem2){const d2=new Date(d);d2.setHours(22,30,0,0);if(d2>d&&!skip&&d2.getTime()>now+30000)out.push({id:1100+i,title:"⚠️ ¡Tu racha está en peligro!",body:(i===0&&S.streak>0?"Te quedan pocas horas para no perder tus "+S.streak+" días. ":"Aún llegas a tiempo. ")+"Solo "+S.set.goalMin+" min de alemán.",channelId:"recordatorios",smallIcon:"ic_stat_wb",schedule:{at:d2,allowWhileIdle:true}})}}
+ if(out.length)await LN.schedule({notifications:out})}catch(e){console.log("recordatorios",e)}}
+async function enableReminders(){if(!LN)return false;try{let p=await LN.checkPermissions();if(p.display!=="granted")p=await LN.requestPermissions();
+ if(p.display!=="granted"){toast("Sin permiso de notificaciones: actívalo en Ajustes de Android → Apps → WortBlitz");return false}
+ await LN.createChannel({id:"recordatorios",name:"Recordatorios de alemán",description:"Avisos para mantener tu racha",importance:4,visibility:1,vibration:true});
+ S.set.remOn=true;save();await scheduleReminders();toast("🔔 Recordatorios activados a las "+String(S.set.remH).padStart(2,"0")+":"+String(S.set.remM).padStart(2,"0"));return true}catch(e){toast("No se pudieron activar los recordatorios");return false}}
+function syncNative(){syncWidget();scheduleReminders()}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){save();syncNative()}});
+function renderGoalSettings(){const G0=[10,15,20,30,45,60,90,120];
+ $("stGoal").innerHTML=G0.map(m=>'<button data-m="'+m+'" class="'+(S.set.goalMin===m?"on":"")+'">'+(m<60?m+" min":m/60+" h")+"</button>").join("");
+ $("stGoal").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.set.goalMin=+b.dataset.m;save();renderGoalSettings();syncNative();toast("⏱️ Meta diaria: "+b.textContent)});
+ const hm=String(S.set.remH).padStart(2,"0")+":"+String(S.set.remM).padStart(2,"0");
+ if(!NATIVE){$("stRem").innerHTML='<p class="sub">Los avisos en el móvil y el widget funcionan en la <b>app de Android</b> de WortBlitz.</p>';return}
+ $("stRem").innerHTML='<div class="set"><span>🔔 Avisarme cada día</span><button class="sw'+(S.set.remOn?" on":"")+'" id="rOn"></button></div>'+
+  '<div class="set"><span>⏰ Hora del aviso</span><input type="time" id="rTime" value="'+hm+'" style="font-size:16px;padding:6px;border-radius:10px;border:0;background:var(--card2);color:var(--txt)"></div>'+
+  '<div class="set"><span>⚠️ Segundo aviso a las 22:30 si aún no la cumpliste</span><button class="sw'+(S.set.rem2?" on":"")+'" id="rTwo"></button></div>'+
+  '<p class="sub" style="margin-top:8px">📱 <b>Widget:</b> mantén pulsado el escritorio de tu móvil → Widgets → WortBlitz. Te enseña tu racha y los minutos que llevas hoy.</p>';
+ $("rOn").onclick=async()=>{if(S.set.remOn){S.set.remOn=false;save();await scheduleReminders();toast("🔕 Recordatorios desactivados")}else await enableReminders();renderGoalSettings()};
+ $("rTime").onchange=e=>{const[a,b]=(e.target.value||"20:00").split(":").map(Number);S.set.remH=a;S.set.remM=b;save();scheduleReminders();toast("⏰ Aviso a las "+e.target.value)};
+ $("rTwo").onclick=()=>{S.set.rem2=!S.set.rem2;save();scheduleReminders();renderGoalSettings()}}
+/* primera vez en la app: elegir meta y activar avisos */
+function onboarding(){if(!NATIVE||S.set.onb)return;const G0=[10,15,30,60,90];
+ $("mBox").innerHTML='<div style="font-size:54px">⚡</div><h2>¡Bienvenido a WortBlitz!</h2><p class="sub">¿Cuánto tiempo de alemán quieres hacer cada día? Tu racha 🔥 sube cada día que lo cumplas.</p><div class="filters" id="oG" style="justify-content:center">'+
+  G0.map(m=>'<button data-m="'+m+'" class="'+(S.set.goalMin===m?"on":"")+'">'+(m<60?m+" min":m/60+" h")+"</button>").join("")+'</div><p class="sub">Te avisaré cada día a las <b>20:00</b> (lo puedes cambiar en Ajustes).</p><button class="btn green" id="oGo">🔔 ¡Vamos! Activar recordatorios</button><button class="btn ghost sm" id="oSkip">Ahora no</button>';
+ $("modal").classList.remove("hidden");$("mBox").onclick=null;
+ $("oG").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.set.goalMin=+b.dataset.m;$("oG").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
+ const done=()=>{S.set.onb=true;save();$("modal").classList.add("hidden");renderHome();syncNative()};
+ $("oGo").onclick=async()=>{await enableReminders();done()};$("oSkip").onclick=done}
+
+/* ======================= 🧠 REGISTRO DE ATENCIÓN ======================= */
+/* Cada partida: modo, dificultad, hora, duración, aciertos/fallos minuto a minuto, tiempo de respuesta,
+   veces que saliste de la app, fallos seguidos antes de terminar y por qué terminó. */
+const ALOG_MAX=200;
+if(!Array.isArray(S.alog))S.alog=[];
+function alogNow(){return Date.now()}
+function alogStart(mode,diff,cat){if(S.alogCur)alogEnd("nueva partida");
+ S.alogCur={t0:alogNow(),mode,diff:diff||"",cat:cat||"",hour:new Date().getHours(),wd:new Date().getDay(),ok:0,ko:0,rtSum:0,rtN:0,run:0,failRun:0,maxFailRun:0,okRun:0,maxOkRun:0,bg:0,bgMs:0,hid:0,mins:[],nights:0,last:alogNow()}}
+function alogMin(c){return Math.max(0,Math.floor((alogNow()-c.t0-c.bgMs)/60000))}
+function alogAns(ok,rt){const c=S.alogCur;if(!c)return;const m=Math.min(59,alogMin(c));while(c.mins.length<=m)c.mins.push([0,0,0]);const b=c.mins[m];
+ if(ok){c.ok++;b[0]++;c.okRun++;c.maxOkRun=Math.max(c.maxOkRun,c.okRun);c.failRun=0}else{c.ko++;b[1]++;c.failRun++;c.maxFailRun=Math.max(c.maxFailRun,c.failRun);c.okRun=0}
+ if(rt>0&&rt<60000){c.rtSum+=rt;c.rtN++;b[2]+=Math.round(rt)}c.last=alogNow()}
+function alogEnd(why){const c=S.alogCur;if(!c)return;S.alogCur=null;c.t1=c.last||alogNow();c.end=why;c.dur=Math.max(0,Math.round((c.t1-c.t0-c.bgMs)/1000));
+ if(Z&&c.mode==="zombie")c.nights=Z.night;if(c.ok+c.ko===0&&c.dur<20)return save();S.alog.push(c);if(S.alog.length>ALOG_MAX)S.alog.splice(0,S.alog.length-ALOG_MAX);save()}
+/* si la app se cerró en mitad de una partida */
+if(S.alogCur){const c=S.alogCur;S.alogCur=c;alogEnd("app cerrada")}
+document.addEventListener("visibilitychange",()=>{const c=S.alogCur;if(!c)return;if(document.hidden){c.bg++;c.hid=alogNow()}else if(c.hid){c.bgMs+=alogNow()-c.hid;c.hid=0}});
+/* enganches en el juego */
+{const _start=start;start=function(mode,opt){_start(mode,opt);if(G)alogStart(mode,"",opt&&opt.theme||"")};
+ const _next=next;next=function(){_next();if(G)G.qT0=performance.now()};
+ const _finish=finish;finish=function(ok,info){if(G&&!G.answered&&G.ex&&G.ex.type!=="intro")alogAns(!!ok,info&&info.timeout?0:performance.now()-(G.qT0||performance.now()));return _finish(ok,info)};
+ const _end=end;end=function(){if(G&&!G.done&&S.alogCur){const why=G.lives===0?"perdió (sin vidas)":(G.mode==="crono"&&G.time<=0)?"terminó (tiempo)":(G.total&&G.idx>=G.total)?"completada":"abandonó";alogEnd(why)}return _end()};
+ const _zStart=zStart;zStart=function(){_zStart();if(Z&&!Z.done)alogStart("zombie",Z.diff,S.zb.cat)};
+ const _zKill=zKill;zKill=function(e,art,auto){if(Z&&!auto&&!e.bad)alogAns(true,performance.now()-e.born);return _zKill(e,art,auto)};
+ const _zFail=zFail;zFail=function(e){if(Z&&!e.bad)alogAns(false,0);return _zFail(e)};
+ const _zEnd=zEnd;zEnd=function(){if(Z&&!Z.done&&S.alogCur)alogEnd(Z.core<=0?"perdió (castillo)":"abandonó");return _zEnd()};
+ $("zGo").onclick=zStart;
+ const zq=$("zQuit").onclick;
+ $("zQuit").onclick=()=>{if(S.alogCur&&Z&&!Z.done&&!(Z.kills>0))alogEnd("abandonó");zq()};}
+/* análisis */
+function alogStats(){const now=Date.now(),L=S.alog.filter(s=>now-s.t0<30*864e5);if(!L.length)return null;
+ const med=a=>{if(!a.length)return 0;const b=a.slice().sort((x,y)=>x-y);return b[Math.floor(b.length/2)]};
+ const durs=L.map(s=>s.dur/60),quits=L.filter(s=>/abandon|cerrada/.test(s.end));
+ const frus=quits.filter(s=>s.failRun>=2).length,bored=quits.filter(s=>{const t=s.ok+s.ko;return s.failRun<2&&t>=8&&s.ok/t>=.85}).length;
+ const curve=[];for(const s of L)s.mins.forEach((b,i)=>{const k=Math.min(i,14);curve[k]=curve[k]||[0,0,0];curve[k][0]+=b[0];curve[k][1]+=b[1];curve[k][2]+=b[2]});
+ const slot=h=>h<12?"mañana":h<16?"mediodía":h<21?"tarde":"noche";const bySlot={};L.forEach(s=>{const k=slot(s.hour);bySlot[k]=bySlot[k]||{n:0,d:0,ok:0,t:0};const o=bySlot[k];o.n++;o.d+=s.dur;o.ok+=s.ok;o.t+=s.ok+s.ko});
+ const byMode={};L.forEach(s=>{const k=(MODES[s.mode]||{name:s.mode}).name+(s.diff?" ("+({easy:"Fácil",normal:"Normal",hard:"Difícil"}[s.diff]||s.diff)+")":"");byMode[k]=byMode[k]||{n:0,d:0};byMode[k].n++;byMode[k].d+=s.dur});
+ const ends={};L.forEach(s=>ends[s.end]=(ends[s.end]||0)+1);
+ return{L,n:L.length,avg:durs.reduce((a,b)=>a+b,0)/L.length,med:med(durs),quitMed:med(quits.map(s=>s.dur/60)),quits:quits.length,frus,bored,curve,bySlot,byMode,ends,
+  bg:L.reduce((a,s)=>a+s.bg,0)/L.length,days:new Set(L.map(s=>dayStr(-Math.floor((now-s.t0)/864e5)))).size}}
+function renderAtt(){const st=alogStats(),box=$("sAtt");if(!st){box.innerHTML='<p class="sub">Aún no hay partidas registradas. Juega unas cuantas y aquí verás tus patrones.</p>';return}
+ const f=x=>Math.round(x*10)/10;let html='<div class="row"><div class="stat"><b>'+st.n+'</b><small>partidas (30 días)</small></div><div class="stat"><b>'+f(st.med)+' min</b><small>duración típica</small></div><div class="stat"><b>'+st.days+'</b><small>días activos</small></div></div>';
+ /* curva de atención */
+ const cv=st.curve.map((b,i)=>b?{i,acc:b[0]+b[1]?b[0]/(b[0]+b[1]):null,rt:b[0]?b[2]/b[0]/1000:null,n:b[0]+b[1]}:null).filter(x=>x&&x.n>=3);
+ if(cv.length>=2){const Wd=320,H=110;let svg='<svg viewBox="0 0 '+Wd+' '+(H+20)+'" width="100%">';const bw=Wd/15;
+  cv.forEach(p=>{const hgt=p.acc*H;svg+='<rect x="'+(p.i*bw+2)+'" y="'+(H-hgt)+'" width="'+(bw-4)+'" height="'+hgt+'" rx="3" fill="'+(p.acc>=.8?"#3ddc84":p.acc>=.6?"#ffce3a":"#ff5470")+'"/><text x="'+(p.i*bw+bw/2)+'" y="'+(H+13)+'" font-size="8" text-anchor="middle" fill="currentColor" opacity=".6">'+(p.i===14?"15+":p.i+1)+'</text><text x="'+(p.i*bw+bw/2)+'" y="'+(H-hgt-3)+'" font-size="7" text-anchor="middle" fill="currentColor" opacity=".7">'+Math.round(p.acc*100)+'</text>'});
+  html+='<h3 style="margin-top:10px">📉 Aciertos según el minuto de partida</h3>'+svg+'</svg>';
+  const a0=cv.slice(0,3),a1=cv.slice(3);const avg=a=>a.reduce((x,p)=>x+p.acc,0)/a.length;
+  if(a1.length){const d=Math.round((avg(a1)-avg(a0))*100);html+='<p class="sub">'+(d<=-8?"⚠️ A partir del minuto 4 aciertas un "+(-d)+"% menos: ahí empieza a bajar tu atención.":d>=8?"📈 Mejoras con los minutos (+"+d+"%): te cuesta arrancar, pero luego entras en ritmo.":"Tu precisión se mantiene estable durante la partida 👍")+'</p>'}}
+ /* por qué terminas */
+ html+='<h3 style="margin-top:10px">🚪 Cómo terminan tus partidas</h3>'+Object.entries(st.ends).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="set"><span>'+esc(k)+'</span><b>'+v+" ("+Math.round(v/st.n*100)+"%)</b></div>").join("");
+ const ins=[];
+ if(st.quits){ins.push("Cuando abandonas, sueles hacerlo hacia el <b>minuto "+f(st.quitMed)+"</b>.");
+  if(st.frus)ins.push("😤 <b>"+st.frus+"</b> de "+st.quits+" abandonos fueron justo después de fallar 2 o más seguidas → <b>frustración</b>. Prueba Fácil o el modo tranquilo con palabras nuevas.");
+  if(st.bored)ins.push("😴 <b>"+st.bored+"</b> abandonos fueron acertando casi todo → <b>aburrimiento</b>, demasiado fácil. Sube a Normal/Difícil o cambia de tema.")}
+ if(st.bg>=1)ins.push("📱 Sales de la app una media de <b>"+f(st.bg)+"</b> veces por partida: las notificaciones u otras apps te interrumpen.");
+ const sl=Object.entries(st.bySlot).filter(([k,o])=>o.n>=2).map(([k,o])=>[k,o.d/o.n/60,o.t?o.ok/o.t:0]).sort((a,b)=>b[1]-a[1]);
+ if(sl.length>=2)ins.push("🕐 Aguantas más por la <b>"+sl[0][0]+"</b> ("+f(sl[0][1])+" min de media) y menos por la "+sl[sl.length-1][0]+" ("+f(sl[sl.length-1][1])+" min).");
+ const md=Object.entries(st.byMode).filter(([k,o])=>o.n>=2).map(([k,o])=>[k,o.d/o.n/60]).sort((a,b)=>b[1]-a[1]);
+ if(md.length)ins.push("🎮 El modo que más te retiene: <b>"+esc(md[0][0])+"</b> ("+f(md[0][1])+" min de media).");
+ html+='<h3 style="margin-top:10px">🔎 Lo que dicen tus datos</h3><div class="tip">'+(ins.length?ins.map(x=>"• "+x).join("<br>"):"Juega unas partidas más para ver patrones.")+'</div>';
+ box.innerHTML=html}
+$("sAttCopy").onclick=()=>{const data=JSON.stringify({version:1,exportado:new Date().toISOString(),meta_min:S.set.goalMin,racha:S.streak,partidas:S.alog});
+ try{navigator.clipboard.writeText(data).then(()=>toast("📋 Registro copiado: pégamelo en el chat y lo analizo")).catch(()=>{$("stCode")&&($("stCode").value=data);toast("No se pudo copiar automáticamente")})}catch(e){toast("No se pudo copiar")}};
+let attDelArm=0;$("sAttDel").onclick=()=>{if(Date.now()-attDelArm>4000){attDelArm=Date.now();$("sAttDel").textContent="¿Seguro? Pulsa otra vez";return}S.alog=[];save();$("sAttDel").textContent="🗑 Borrar registro";renderAtt();toast("Registro borrado")};
+
+/* ---------- botones ---------- */
+$("bSession").onclick=()=>start("session");
+$("hBoss").onclick=()=>start("boss");
+$("hChest").onclick=openChest;
+document.querySelectorAll(".mode[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="listen"&&!voiceOK())return toast("🔇 Necesitas una voz alemana instalada (mira Ajustes)");start(m)});
+$("mThemes").onclick=renderThemes;$("mChat").onclick=openChat;
+$("bWords").onclick=()=>{wFilter="all";renderWords()};$("bStats").onclick=renderStats;$("bSettings").onclick=renderSettings;
+["wBack","sBack","tBack","chBack","stBack","oHome"].forEach(id=>$(id).onclick=renderHome);
+$("pQuit").onclick=()=>{if(S.alogCur&&G&&!G.done&&!(G.ok>0))alogEnd("abandonó");if(G&&G.ok>0&&!G.done)end();else{clearInterval(tick);G=null;renderHome()}};
+
+dayCheck();streakCheck();renderHome();setTimeout(()=>{onboarding();syncNative()},1200);
+</script>
+</body>
+</html>
