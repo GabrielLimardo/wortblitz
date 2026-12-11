@@ -1,6 +1,6 @@
 # TRASPASO — WortBlitz (contexto completo para otra IA o desarrollador)
 
-> Léelo entero antes de tocar código. Última versión: **v1.5** (versionCode 6). Fecha: 2026-12-11.
+> Léelo entero antes de tocar código. Última versión: **v1.6** (versionCode 7). Fecha: 2026-12-11.
 
 ## 1. Qué es y para quién
 - Juego para aprender **alemán básico hablado**, hecho para **Gabriel** (hispanohablante, vive en Zaragoza). Responde siempre **en español**.
@@ -28,6 +28,7 @@
 | Repetición espaciada | `INT=[0,6e5,864e5,3d,7d,16d,40d]`, `grade(k,ok,kind)`, `resting(w)` |
 | Comparación tolerante | `function norm(s)` |
 | Zombie Wörter | funciones `z*` (`zStart, zKill, zFail, zEnd, zInput, zEnter, zMsg, zSize, zRefill, zBagPick`) |
+| Zombis de frases (v1.6) | `sW, gradeS, zSentPick, zSentRefill, sDistract`; tipo `"frase"` en `zSpawn`/`zKill`/`zFail`; registro propio `S.sw` |
 | Registro de atención | `alogStart/alogAns/alogEnd`, `alogStats()`, `renderAtt()` |
 | Meta diaria / notificaciones / widget | `goalMet()`, `streakDone()`, Capacitor LocalNotifications, `WidgetBridge` |
 
@@ -50,6 +51,8 @@
 - Zombi "eco" fallaba sin palabras conocidas → requiere ≥3 conocidas.
 - En Capacitor `registerPlugin` no existe en JS plano → usar fallback `Capacitor.nativePromise`.
 
+- **Zombis de frases (v1.6)**: desde la noche 3 sale como máximo 1 zombi `frase` a la vez (frase en español → escribes la alemana de `SENT`). Su progreso va en `S.sw[frase]={ok,ko,tw,b,due}`, **separado de `S.w`**: no cuenta para el descanso de palabras, ni para `mastCount`/cobertura, ni da bono de "palabra nueva". Descansa con la misma regla (3 escritas bien). En Fácil las opciones son otras frases del mismo tipo (pregunta/afirmación) y longitud parecida. La pista (tocar) muestra la frase por palabras y da ½ puntos. Las falladas no entran en el "Repaso de fallos" de palabras.
+
 ## 6. Estado y límites
 - Probado con jsdom (lienzo y Capacitor simulados) y en Chrome móvil simulado. **No probado en un Android real** (widget y notificaciones solo compilados y con manifest verificado).
 - Chat Lena, sincronización en la nube y dictado solo funcionan dentro de Claude.
@@ -57,7 +60,7 @@
 - El % de "alemán cotidiano que entiendes" es aproximado.
 
 ## 7. Ideas pendientes (sin confirmar por el usuario)
-Zombis de frases, zombis solo audio, zombis de conjugación, plurales y casos, diálogos de supervivencia, mini lecturas, ampliar vocabulario a ~1000 palabras.
+Zombis solo audio, zombis de conjugación, plurales y casos, diálogos de supervivencia, mini lecturas, ampliar vocabulario a ~1000 palabras.
 
 ## 8. Cómo trabajar con Gabriel
 Español, directo y breve (lo usa desde el móvil). Prueba antes de entregar. Entrega siempre el cambio completo (APK/archivo), no fragmentos. No cambies las reglas de la sección 4 sin preguntarle.

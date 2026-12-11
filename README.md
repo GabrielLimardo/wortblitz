@@ -10,6 +10,7 @@ Juego open source para aprender alemán básico hablado (pensado para hispanohab
 
 ## Características
 - 🧟 **Zombie Wörter**: tower defense en el que escribes la palabra en alemán para eliminar zombis. Fácil (opción múltiple), Normal (escribir) y Difícil (con artículo). Elige categoría.
+- 💬 Zombis de frases (desde la noche 3): escribe la frase completa en alemán.
 - 🧠 Repetición espaciada: las palabras que escribes bien varias veces "descansan" un tiempo.
 - 🎯 Sesión del día, misiones, ligas, racha por minutos diarios (10/15/30/60+).
 - 🎨 Artículo blitz, ⌨️ escribir de memoria, 🎧 escuchar, 🗣️ hablar, 🧩 ordenar frases, 🔁 conjugar.

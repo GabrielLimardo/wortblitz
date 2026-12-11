@@ -1494,7 +1494,7 @@ function zbFix(){const d=defaults().zb;S.zb=Object.assign(d,S.zb||{});
  if(S.zb.up&&!S.zb.refunded){let r=0;for(const k in S.zb.up){const l=+S.zb.up[k]||0;for(let i=0;i<l;i++)r+=(OLD_UP_COST[k]||0)*(i+1)}S.zb.refunded=true;if(r>0){S.zb.coins+=r;setTimeout(()=>toast("🪙 Te devolvemos "+r+" monedas de las antiguas mejoras de poder"),800)}}
  S.zb.up={};S.zb.skin=Object.assign({weapon:"gun",zpack:"classic",wall:"wood",castle:"castle",fx:"goo",sky:"night"},S.zb.skin||{});
  if(!Array.isArray(S.zb.owned))S.zb.owned=[];["gun","classic","wood","castle","goo","night"].forEach(x=>{if(!S.zb.owned.includes(x))S.zb.owned.push(x)});
- S.zb.bestBy=Object.assign({easy:0,normal:0,hard:0},S.zb.bestBy||{})}
+ S.zb.bestBy=Object.assign({easy:0,normal:0,hard:0},S.zb.bestBy||{});if(!S.sw||typeof S.sw!=="object")S.sw={}}
 zbFix();
 function zPool(cat){if(cat!=="all")return ALL().filter(w=>w.c===cat);
  const m=new Map();poolMain().forEach(w=>m.set(w.de,w));const target=Math.min(W.length,Math.max(40,Math.round(m.size*1.3)));
@@ -1503,6 +1503,18 @@ function zPool(cat){if(cat!=="all")return ALL().filter(w=>w.c===cat);
 function zRefill(){const act=Z.pool.filter(w=>!resting(w));const nb=shuffle((act.length>=6?act:Z.pool).slice());const rc=new Set(Z.recent);nb.sort((x,y)=>(rc.has(x.de)?1:0)-(rc.has(y.de)?1:0));Z.bag=Z.bag.concat(nb)}
 function zBagPick(pred){const alive=new Set(Z.en.map(e=>e.w.de));const f=()=>Z.bag.findIndex(w=>pred(w)&&!alive.has(w.de));
  if(!Z.bag.length)zRefill();let i=f();if(i<0){zRefill();i=f()}return i<0?null:Z.bag.splice(i,1)[0]}
+/* ===== zombis de FRASES: frases completas de SENT. Registro propio (S.sw): NO tocan el progreso de palabras (S.w) ===== */
+const sW=s=>({de:s[0],es:s[1],c:"s",g:"",sent:1});
+const sRest=k=>{const r=S.sw&&S.sw[k];return !!(r&&(r.tw||0)>=3&&r.due>Date.now())};
+function gradeS(k,ok,typed){const r=S.sw[k]||(S.sw[k]={ok:0,ko:0,tw:0,b:0,due:0});
+ if(ok){r.ok++;if(typed)r.tw++;r.b=Math.min(6,r.b+1);r.due=Date.now()+INT[r.b]}else{r.ko++;r.tw=0;r.b=0;r.due=Date.now()}}
+function zSentRefill(){const act=SENT.filter(x=>!sRest(x[0]));Z.sbag=Z.sbag.concat(shuffle((act.length>=8?act:SENT).slice()))}
+function zSentPick(){const alive=new Set(Z.en.map(e=>e.w.de));const f=()=>Z.sbag.findIndex(x=>!alive.has(x[0]));
+ if(!Z.sbag.length)zSentRefill();let i=f();if(i<0){zSentRefill();i=f()}return i<0?null:sW(Z.sbag.splice(i,1)[0])}
+/* distractores de frase: otras frases del mismo tipo (pregunta/afirmación) y longitud parecida */
+function sDistract(w,n){const q=x=>/\?$/.test(x)?"q":/!$/.test(x)?"e":"s",wc=x=>x.split(" ").length;
+ let pool=SENT.filter(x=>x[0]!==w.de&&norm(x[0])!==norm(w.de));const same=pool.filter(x=>q(x[0])===q(w.de));if(same.length>=n)pool=same;
+ return pool.map(x=>[x,Math.abs(wc(x[0])-wc(w.de))+Math.random()*2]).sort((a,b)=>a[1]-b[1]).slice(0,n).map(a=>sW(a[0]))}
 function renderZset(){zbFix();const zb=S.zb;
  $("zsBest").textContent=zb.best;$("zsCoins").textContent=zb.coins;$("zsKills").textContent=zb.kills;
  document.querySelectorAll("#zDiff button").forEach(b=>{b.classList.toggle("on",b.dataset.d===zb.diff);b.onclick=()=>{zb.diff=b.dataset.d;save();renderZset()}});
@@ -1540,7 +1552,7 @@ try{window.addEventListener("resize",zResize);if(window.visualViewport){visualVi
 const segOf=x=>Math.max(0,Math.min(SEG-1,Math.floor(x/(Z.W/SEG))));
 function zStart(){cancelAnimationFrame(zRaf);zbFix();const zb=S.zb;const pool=zPool(zb.cat);if(!pool.length)return toast("No hay palabras en esa categoría");
  const segMax=40,coreMax=100;
- Z={diff:zb.diff,mc:zb.diff==="easy",pool,bag:[],words:pool.filter(w=>w.c!=="f"),phr:pool.filter(w=>w.c==="f"),en:[],parts:[],floats:[],shots:[],fx:[],night:0,toSpawn:0,spawnT:0,
+ Z={diff:zb.diff,mc:zb.diff==="easy",pool,bag:[],words:pool.filter(w=>w.c!=="f"),phr:pool.filter(w=>w.c==="f"),sbag:[],en:[],parts:[],floats:[],shots:[],fx:[],night:0,toSpawn:0,spawnT:0,
   segMax,seg:Array(SEG).fill(segMax),reinf:0,coreMax,core:coreMax,gold:15,heat:0,nCore:100,nWall:0,towers:Array(SEG).fill(null),stun:0,
   score:0,combo:0,maxCombo:0,kills:0,heads:0,coins0:zb.coins,miss:[],recent:[],paused:false,banner:"",bannerT:0,shake:0,last:0,done:false,
   hints:0,bombs:0,optFor:-1,xp0:S.xp,lvl0:lvl(),x2:false,W:360,H:420,wallY:300,coreY:380,id:0,between:false,sel:null,tab:"tower",
@@ -1557,20 +1569,22 @@ function zFall(){const base=Z.mc?Math.max(5.5,12.5-Z.night*.6):Math.max(7,17-Z.n
 function zSpawn(){const n=Z.night,r=Math.random(),alive=new Set(Z.en.map(e=>e.w.de));let type="normal",w=null;
  const pickFrom=list=>{const s=new Set(list);return zBagPick(x=>s.has(x))||pickW(list,Z.recent)};
  if(n>=3&&r<.11&&(Z.phr.length||Z.words.some(x=>x.de.length>=8))){type="tank";w=Z.phr.length?pickFrom(Z.phr):pickFrom(Z.words.filter(x=>x.de.length>=8))}
- else if(n>=2&&r<.31){const sh=Z.words.filter(x=>x.de.length<=5);if(sh.length>=3){type="runner";w=pickFrom(sh)}}
+ else if(n>=3&&r<.22&&SENT.length>=8&&!Z.en.some(x=>x.type==="frase")){const fw=zSentPick();if(fw){type="frase";w=fw}}
+ if(!w&&n>=2&&r<.31){const sh=Z.words.filter(x=>x.de.length<=5);if(sh.length>=3){type="runner";w=pickFrom(sh)}}
  else if(n>=2&&r<.51){const nn=Z.words.filter(x=>x.g&&x.g!=="pl");if(nn.length>=3){type="art";w=pickFrom(nn)}}
  else if(n>=2&&r<.63&&voiceOK()){const kn=Z.words.filter(x=>!isNew(x.de));if(kn.length>=3){type="eco";w=pickFrom(kn)}}
- if(!w)w=pickFrom(Z.words);Z.recent.push(w.de);if(Z.recent.length>6)Z.recent.shift();
+ if(!w)w=pickFrom(Z.words);if(type!=="frase"){Z.recent.push(w.de);if(Z.recent.length>6)Z.recent.shift()}
  const gold=n>=4&&Math.random()<.02;
- const fresh=isNew(w.de);const lab=(fresh?"✨ ":"")+(type==="art"?"🎨 ¿der/die/das? "+w.de:type==="eco"?"🔊 escucha…":w.es);let lw=120;
+ const fresh=type!=="frase"&&isNew(w.de);let lab=(type==="frase"?"💬 ":"")+(fresh?"✨ ":"")+(type==="art"?"🎨 ¿der/die/das? "+w.de:type==="eco"?"🔊 escucha…":w.es);let lw=120;
  try{zCtx.font="600 15px Inter, sans-serif";lw=zCtx.measureText(lab).width+22;const hw=(type==="art"?disp(w):w.de).split("").join(" ");zCtx.font="600 12px Inter, sans-serif";lw=Math.max(lw,zCtx.measureText(hw).width+18)}catch(e){}
- const t=zFall()*(type==="runner"?.58:type==="tank"?1.8:1);
+ if(type==="frase"){lw=Math.max(150,Z.W-24);try{zCtx.font="600 15px Inter, sans-serif";let L=lab;while(L.length>8&&zCtx.measureText(L).width>lw-18)L=L.slice(0,-2);if(L!==lab)lab=L.replace(/\s*$/,"")+"…"}catch(e){}}
+ const t=zFall()*(type==="runner"?.58:type==="tank"?1.8:type==="frase"?1.6+w.de.length*.03:1);
  const x=Math.max(lw/2+6,Math.min(Z.W-lw/2-6,30+Math.random()*(Z.W-60)));
- const zp=Z.sk.z;const emo=type==="runner"?zp[3]:type==="tank"?zp[4]:type==="eco"?zp[5]:rnd(zp[2]);
+ const zp=Z.sk.z;const emo=type==="runner"?zp[3]:type==="tank"||type==="frase"?zp[4]:type==="eco"?zp[5]:rnd(zp[2]);
  const e={id:++Z.id,w,type,lab,lw,x,y:-26,v:(Z.wallY-20)/t,emo:gold?"💛":emo,gold,born:performance.now(),bad:false,hint:0,fresh,wob:Math.random()*6,st:"walk",
-  dps:({normal:3,runner:2.2,art:3,eco:3,tank:7}[type])*(1+n*.07)};
- Z.en.push(e);if(type==="eco")setTimeout(()=>speak(disp(w),true),150);if(type==="tank"){Z.banner="🧌 ¡TANQUE!";Z.bannerT=1}if(gold){Z.banner="💛 ¡ZOMBI DORADO!";Z.bannerT=1.2}}
-function zAnswers(e){if(e.type==="art")return[norm(disp(e.w))];if(Z.diff==="hard"&&e.w.g)return[norm(disp(e.w))];return e.w.g?[norm(e.w.de),norm(disp(e.w))]:[norm(e.w.de)]}
+  dps:({normal:3,runner:2.2,art:3,eco:3,tank:7,frase:5}[type])*(1+n*.07)};
+ Z.en.push(e);if(type==="eco")setTimeout(()=>speak(disp(w),true),150);if(type==="tank"){Z.banner="🧌 ¡TANQUE!";Z.bannerT=1}if(type==="frase"){Z.banner="💬 ¡FRASE!";Z.bannerT=1}if(gold){Z.banner="💛 ¡ZOMBI DORADO!";Z.bannerT=1.2}}
+function zAnswers(e){if(e.type==="frase")return[norm(e.w.de)];if(e.type==="art")return[norm(disp(e.w))];if(Z.diff==="hard"&&e.w.g)return[norm(disp(e.w))];return e.w.g?[norm(e.w.de),norm(disp(e.w))]:[norm(e.w.de)]}
 const ARTS=["der","die","das"];
 const needArt=e=>e.type==="art"||(Z.diff==="hard"&&!!e.w.g);
 function zMsg(t,e,c){const last=Z.lastMsg||-1e9;if(performance.now()-last<900)return;Z.lastMsg=performance.now();Z.floats.push({t,x:e?e.x:Z.W/2,y:e?Math.max(30,e.y-40):Z.wallY-60,life:1.6,c:c||"#ffce3a",big:1})}
@@ -1596,25 +1610,26 @@ function zRenderOpts(){if(!Z||!Z.mc)return;const t=zTarget();const box=$("zOpts"
  const orc=towerAt(segOf(t.x),"oracle");const elimN=Math.max(t.hint>=2?2:0,orc>=2?2:orc);const key=t.id+"_"+elimN;if(Z.optFor===key)return;Z.optFor=key;let items,label,correct;
  if(t.type==="art"){items=["m","f","n"];correct=t.w.g;label=g=>'<span style="color:'+GCOL[g]+'">'+ART[g]+"</span>";box.className="zopts three"}
  else if(t.type==="eco"){items=[t.w,...distract(t.w,3,"es")];correct=t.w;label=x=>esc(x.es);box.className="zopts";speak(disp(t.w),true)}
+ else if(t.type==="frase"){items=[t.w,...sDistract(t.w,3)];correct=t.w;label=x=>esc(x.de);box.className="zopts"}
  else{items=[t.w,...distract(t.w,3,"de")];correct=t.w;label=x=>dispH(x);box.className="zopts"}
  box.innerHTML="";let removed=0;const lim=items.length>3?elimN:Math.min(1,elimN);
  shuffle(items.slice()).forEach(x=>{const b=document.createElement("button");b.className="opt";b.innerHTML=label(x);
   if(x!==correct&&removed<lim){b.style.visibility="hidden";removed++}
   b.onclick=()=>{if(!Z||Z.paused||Z.between||!Z.en.includes(t))return;if(x===correct){b.classList.add("ok");zKill(t,false)}else{b.classList.add("bad");b.disabled=true;zWrong(t)}};box.appendChild(b)})}
-function zFail(e){if(!e.bad&&Z.bag&&!Z.bag.includes(e.w))Z.bag.splice(Math.min(6,Z.bag.length),0,e.w);if(!e.bad){e.bad=true;grade(e.w.de,false,Z.mc?"mc":"type");if(!Z.miss.includes(e.w.de))Z.miss.push(e.w.de)}}
+function zFail(e){if(e.type==="frase"){if(!e.bad){e.bad=true;gradeS(e.w.de,false,false);const sn=SENT.find(x=>x[0]===e.w.de);if(sn&&!Z.sbag.includes(sn))Z.sbag.splice(Math.min(3,Z.sbag.length),0,sn);if(!Z.miss.includes(e.w.de))Z.miss.push(e.w.de)}return}if(!e.bad&&Z.bag&&!Z.bag.includes(e.w))Z.bag.splice(Math.min(6,Z.bag.length),0,e.w);if(!e.bad){e.bad=true;grade(e.w.de,false,Z.mc?"mc":"type");if(!Z.miss.includes(e.w.de))Z.miss.push(e.w.de)}}
 function zWrong(e){zFail(e);Z.combo=0;Z.fever=0;e.y=Math.min(e.y+30,Z.wallY-14);e.v*=1.12;sBad();vib([30,30,30]);Z.shake=.2;
  Z.floats.push({t:"✖ "+disp(e.w)+" = "+e.w.es,x:Z.W/2,y:Z.wallY-70,life:1.8,c:"#ff5470",big:1});save();zHud()}
 function zKill(e,art,auto){Z.en=Z.en.filter(x=>x!==e);Z.kills++;S.zb.kills++;
- const age=(performance.now()-e.born)/1000;const head=!auto&&!e.bad&&age<(Z.mc?1.6:e.type==="tank"?6:2.8);
+ const age=(performance.now()-e.born)/1000;const head=!auto&&!e.bad&&age<(Z.mc?1.6:e.type==="tank"?6:e.type==="frase"?9:2.8);
  if(!auto){Z.combo++;Z.maxCombo=Math.max(Z.maxCombo,Z.combo)}
- const ws=S.w[e.w.de],wb=ws?ws.b:0,wm=auto?1:1+(3-Math.min(wb,3))*.2;
- const base={normal:10,runner:15,art:15,eco:15,tank:40}[e.type];const mult=Math.min(5,1+Math.floor(Z.combo/5));
+ const ws=S.w[e.w.de],wb=ws?ws.b:0,wm=(auto||e.type==="frase")?1:1+(3-Math.min(wb,3))*.2;
+ const base={normal:10,runner:15,art:15,eco:15,tank:40,frase:35}[e.type];const mult=Math.min(5,1+Math.floor(Z.combo/5));
  if(!auto&&!e.bad){if(Z.combo>=10&&!(Z.fever>0)){Z.fever=8;Z.banner="🔥 ¡FRENESÍ! x2";Z.bannerT=1.3;vib([40,40,40,40,80]);[523,659,784,1046,1318].forEach((f,i)=>setTimeout(()=>beep(f,.12,"square",.05),i*70))}else if(Z.fever>0)Z.fever=Math.min(10,Z.fever+1.2)}
  let pts=auto?3:base*mult+(art?5:0)+(head?5:0);if(Z.fever>0&&!auto)pts*=2;if(Z.diff==="hard")pts=Math.round(pts*1.3);if(Z.x2)pts*=2;if(e.bad)pts=Math.round(pts/3);
- let gold={normal:2,runner:3,art:3,eco:3,tank:8}[e.type]+(head?1:0)+(Z.diff==="hard"?1:0);if(e.gold)gold+=25;if(auto)gold=1;
+ let gold={normal:2,runner:3,art:3,eco:3,tank:8,frase:6}[e.type]+(head?1:0)+(Z.diff==="hard"?1:0);if(e.gold)gold+=25;if(auto)gold=1;
  pts=Math.round(pts*wm*(Z.mc?.7:1)*(e.hint>=3&&!e.freeRev?.5:1));gold=Math.max(1,Math.round(gold*wm*(e.hint>=3&&!e.freeRev?.5:1)));let coins=(e.type==="tank"?1:0)+(head?1:0)+(e.gold?8:0);if(Z.mc)coins=Math.floor(coins/2);
  Z.score+=pts;Z.gold+=gold;S.zb.coins+=coins;if(!auto)addXp(pts);
- const typed=!Z.mc&&e.hint<2;if(!auto&&!e.bad)grade(e.w.de,true,typed?"type":"mc");if(!auto&&typed&&!e.bad)emit("typeOk");emit("zKill");if(!auto)emit("combo",Z.combo);if(head){Z.heads++;emit("zHead")}
+ const typed=!Z.mc&&e.hint<2;if(!auto&&!e.bad){if(e.type==="frase")gradeS(e.w.de,true,typed);else grade(e.w.de,true,typed?"type":"mc")}if(!auto&&typed&&!e.bad)emit("typeOk");emit("zKill");if(!auto)emit("combo",Z.combo);if(head){Z.heads++;emit("zHead")}
  Z.shots.push({x:e.x,y:e.y,life:.18,auto});
  for(let i=0;i<(e.type==="tank"||e.gold?55:26);i++){const a=Math.random()*6.28,s=50+Math.random()*190;Z.parts.push({x:e.x,y:e.y-10,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,life:.6+Math.random()*.5,c:e.gold?"#ffd700":rnd(Z.sk.f[2]),sz:Z.sk.f[3]})}
  Z.floats.push({t:(head?"🎯 ¡A LA CABEZA! ":"")+(auto?"🎯 Cañón ":"")+(wm>=1.4?"🆕 ":"")+"+"+pts+"  🔶"+gold,x:e.x,y:e.y-22,life:1.1,c:head?"#ff8a3a":"#ffce3a"});
@@ -1625,7 +1640,7 @@ function zKill(e,art,auto){Z.en=Z.en.filter(x=>x!==e);Z.kills++;S.zb.kills++;
  if(e.type==="tank"||e.gold){confetti();sWin();if(e.gold){toast("💛 ¡Zombi dorado! +"+gold+" 🔶 +"+coins+" 🪙")}}
  if(!auto&&Z.combo>0&&Z.combo%10===0)toast("🔥 ¡"+Z.combo+" seguidas! Imparable");
  save();zHud()}
-function zCoreHit(e){Z.en=Z.en.filter(x=>x!==e);zFail(e);Z.fever=0;const dmg=e.type==="tank"?35:15;Z.core-=dmg;Z.combo=0;
+function zCoreHit(e){Z.en=Z.en.filter(x=>x!==e);zFail(e);Z.fever=0;const dmg=e.type==="tank"?35:e.type==="frase"?25:15;Z.core-=dmg;Z.combo=0;
  Z.floats.push({t:"🏰 -"+dmg+"  "+disp(e.w)+" = "+e.w.es,x:Z.W/2,y:Z.coreY-40,life:2.6,c:"#ff5470",big:1});Z.shake=.6;beep(60,.5,"sawtooth",.1);vib([90,40,90]);speak(disp(e.w),true);
  save();zHud();if(Z.core<=0)zEnd()}
 function zHint(){if(!Z||Z.done||Z.between||Z.hints<=0)return;const t=zTarget();if(!t)return;Z.hints--;t.hint=2;beep(660,.1,"triangle");zHud()}
@@ -1738,7 +1753,7 @@ function zDraw(){const c=zCtx;if(!c||!c.fillRect)return;const Wd=Z.W,H=Z.H,wy=Z.
   const lh=e.hint&&!Z.mc?44:28;c.fillStyle=tgt?"rgba(255,206,58,.22)":e.st==="in"?"rgba(90,20,30,.92)":"rgba(20,26,22,.92)";rr(c,x-e.lw/2,y-6,e.lw,lh,10);c.fill();
   c.lineWidth=tgt?3:2;c.strokeStyle=tgt?"#ffce3a":e.gold?"#ffd700":e.type==="art"?"#ffffff":e.w.g?GCOL[e.w.g]:"#7ed957";c.stroke();c.lineWidth=1;
   c.fillStyle="#f3f1ff";c.font="600 15px Inter, sans-serif";c.fillText(e.lab,x,y+8);
-  if(e.hint&&!Z.mc){const d=e.type==="art"?disp(e.w):e.w.de;const shown=e.hint>=3?d.length:e.hint>=2?Math.ceil(d.length/2):1;const h=d.split("").map((ch,i)=>ch===" "?" ":i<shown?ch:"_").join(" ");c.fillStyle="#ffce3a";c.font="600 12px Inter, sans-serif";c.fillText(h,x,y+27)}}
+  if(e.hint&&!Z.mc){const d=e.type==="art"?disp(e.w):e.w.de;const shown=e.hint>=3?d.length:e.hint>=2?Math.ceil(d.length/2):1;let h;if(e.type==="frase"){const ws=d.split(" "),k=e.hint>=3?ws.length:e.hint>=2?Math.ceil(ws.length/2):1;h=ws.map((x,i)=>i<k?x:x.replace(/\S/g,"_")).join(" ")}else h=d.split("").map((ch,i)=>ch===" "?" ":i<shown?ch:"_").join(" ");c.fillStyle="#ffce3a";c.font="600 12px Inter, sans-serif";c.fillText(h,x,y+27)}}
  Z.shots.forEach(s=>{c.strokeStyle=s.auto?"rgba(255,206,58,"+s.life*5+")":Z.sk.w[3];c.globalAlpha=Math.min(1,s.life*5);c.lineWidth=3;c.beginPath();c.moveTo(Wd/2+46,Z.coreY);c.lineTo(s.x,s.y);c.stroke();c.lineWidth=1;c.globalAlpha=1});
  Z.fx.forEach(f=>{c.strokeStyle=f.c;c.globalAlpha=Math.min(1,f.life*4);c.lineWidth=2;c.beginPath();c.moveTo(f.x1,f.y1);const mx=(f.x1+f.x2)/2+(Math.random()-.5)*30,my=(f.y1+f.y2)/2;c.lineTo(mx,my);c.lineTo(f.x2,f.y2);c.stroke();c.lineWidth=1;c.globalAlpha=1});
  Z.parts.forEach(p=>{c.globalAlpha=Math.max(0,Math.min(1,p.life));c.fillStyle=p.c;c.fillRect(p.x,p.y,p.sz||4,p.sz||4)});c.globalAlpha=1;
@@ -1756,10 +1771,10 @@ function zEnd(){if(!Z||Z.done)return;Z.done=true;cancelAnimationFrame(zRaf);$("m
  if(chests)b.push(["🎁","+"+chests+" cofre"+(chests>1?"s":"")]);if(lvl()>Z.lvl0)b.push(["🆙","¡Subes a nivel "+lvl()+"!"]);
  {const cv=covToday();b.push(["🧠","entiendes ~"+cv.c+"% del alemán"+(cv.d>0?" (+"+cv.d+" hoy)":"")])}
  $("oBadges").innerHTML=b.map(x=>'<span class="badge">'+x[0]+" "+esc(x[1])+"</span>").join("")+'<p class="sub" style="margin-top:8px">Gasta tus 🪙 en mejoras permanentes y aspectos en la pantalla de Zombie Wörter.</p>';
- const by=BY();$("oMiss").innerHTML=Z.miss.length?Z.miss.map(k=>{const w=by[k];return w?'<div class="li" data-s="'+esc(disp(w))+'"><span class="d">'+dispH(w)+'</span><span class="r">'+esc(w.es)+' 🔊</span></div>':""}).join(""):'<div class="li">¡Ningún zombi llegó a la muralla! 🎉</div>';
+ const by=BY();SENT.forEach(x=>{if(!by[x[0]])by[x[0]]=sW(x)});$("oMiss").innerHTML=Z.miss.length?Z.miss.map(k=>{const w=by[k];return w?'<div class="li" data-s="'+esc(disp(w))+'"><span class="d">'+dispH(w)+'</span><span class="r">'+esc(w.es)+' 🔊</span></div>':""}).join(""):'<div class="li">¡Ningún zombi llegó a la muralla! 🎉</div>';
  $("oMiss").querySelectorAll("[data-s]").forEach(e=>e.onclick=()=>speak(e.dataset.s,true));
  if(rec||chests){confetti();sWin()}
- const fx=$("oFix"),mw=Z.miss.map(k=>by[k]).filter(Boolean);fx.classList.toggle("hidden",!mw.length);fx.onclick=()=>start("fix",{words:mw});
+ const fx=$("oFix"),mw=Z.miss.map(k=>by[k]).filter(w=>w&&!w.sent);fx.classList.toggle("hidden",!mw.length);fx.onclick=()=>start("fix",{words:mw});
  $("oAgain").onclick=renderZset;$("oAgain").textContent="🧟 Volver a la fortaleza";show("over")}
 $("zIn").addEventListener("input",zInput);
 $("zIn").addEventListener("focus",()=>{zKbd=true;window.scrollTo(0,0);zResize();setTimeout(zResize,350)});
