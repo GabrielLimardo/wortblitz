@@ -53,6 +53,8 @@
 
 - **Zombis de frases (v1.6)**: desde la noche 3 sale como máximo 1 zombi `frase` a la vez (frase en español → escribes la alemana de `SENT`). Su progreso va en `S.sw[frase]={ok,ko,tw,b,due}`, **separado de `S.w`**: no cuenta para el descanso de palabras, ni para `mastCount`/cobertura, ni da bono de "palabra nueva". Descansa con la misma regla (3 escritas bien). En Fácil las opciones son otras frases del mismo tipo (pregunta/afirmación) y longitud parecida. La pista (tocar) muestra la frase por palabras y da ½ puntos. Las falladas no entran en el "Repaso de fallos" de palabras.
 
+- **Hueco al bajar el teclado (v1.6)**: si `#zIn` sigue enfocado pero el teclado se cierra (gesto atrás), `zSize()` detecta que `visualViewport.height` vuelve a ~la altura completa tras haberse encogido (`zKbdSeen`) y pone `zKbd=false`; sin hueco vacío. La regla 8 no cambia.
+
 ## 6. Estado y límites
 - Probado con jsdom (lienzo y Capacitor simulados) y en Chrome móvil simulado. **No probado en un Android real** (widget y notificaciones solo compilados y con manifest verificado).
 - Chat Lena, sincronización en la nube y dictado solo funcionan dentro de Claude.

@@ -1534,9 +1534,11 @@ function renderZset(){zbFix();const zb=S.zb;
  $("zSkins").querySelectorAll("button[data-id]").forEach(b=>b.onclick=()=>{const g=b.dataset.g,id=b.dataset.id,s=SKINS[g][id];
   if(!zb.owned.includes(id)){if(zb.coins<s[1])return;zb.coins-=s[1];zb.owned.push(id);sWin();confetti();toast("✨ ¡"+s[0]+" desbloqueado!")}zb.skin[g]=id;save();renderZset()});
  show("zset")}
-let zKbd=false,zFullH=0;
+let zKbd=false,zKbdSeen=false,zFullH=0;
 function zSize(){if(!Z)return;const sec=$("zomb");const vv=window.visualViewport;let vh=vv?vv.height:innerHeight;
  if(!zKbd)zFullH=Math.max(zFullH,vh,innerHeight);
+ /* teclado cerrado (gesto atrás) con el campo aún enfocado: la pantalla vuelve a su altura completa tras haberse encogido */
+ if(zKbd&&zFullH){if(vh<zFullH*.8)zKbdSeen=true;else if(zKbdSeen&&vh>zFullH*.9){zKbd=false;zKbdSeen=false}}
  /* si el teclado está abierto pero el navegador no encoge la pantalla (p. ej. dentro de otra app), usamos la fracción elegida */
  if(zKbd&&!Z.mc&&zFullH&&vh>zFullH*.8)vh=Math.round(zFullH*(S.set.kbh||.52));
  sec.style.height=Math.round(vh)+"px";sec.style.top=Math.round(vv?vv.offsetTop:0)+"px";
@@ -1777,8 +1779,8 @@ function zEnd(){if(!Z||Z.done)return;Z.done=true;cancelAnimationFrame(zRaf);$("m
  const fx=$("oFix"),mw=Z.miss.map(k=>by[k]).filter(w=>w&&!w.sent);fx.classList.toggle("hidden",!mw.length);fx.onclick=()=>start("fix",{words:mw});
  $("oAgain").onclick=renderZset;$("oAgain").textContent="🧟 Volver a la fortaleza";show("over")}
 $("zIn").addEventListener("input",zInput);
-$("zIn").addEventListener("focus",()=>{zKbd=true;window.scrollTo(0,0);zResize();setTimeout(zResize,350)});
-$("zIn").addEventListener("blur",()=>{zKbd=false;zResize();setTimeout(zResize,350)});
+$("zIn").addEventListener("focus",()=>{zKbd=true;zKbdSeen=false;window.scrollTo(0,0);zResize();setTimeout(zResize,350)});
+$("zIn").addEventListener("blur",()=>{zKbd=false;zKbdSeen=false;zResize();setTimeout(zResize,350)});
 $("zIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();zEnter()}});
 $("zUml").innerHTML=["ä","ö","ü","ß"].map(c=>'<button data-c="'+c+'">'+c+"</button>").join("");
 $("zUml").querySelectorAll("button").forEach(b=>b.onclick=e=>{e.preventDefault();const inp=$("zIn");const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+b.dataset.c+inp.value.slice(inp.selectionEnd??p);try{inp.focus();inp.setSelectionRange(p+1,p+1)}catch(er){}zInput()});
